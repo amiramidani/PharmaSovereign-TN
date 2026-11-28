@@ -1,3 +1,4 @@
+from .permissions import scope_queryset
 import strawberry
 import strawberry_django
 from asgiref.sync import sync_to_async
@@ -70,9 +71,14 @@ class NodeType:
 @strawberry.type
 class Query:
     @strawberry.field
-    async def pharmacy_nodes(self, governorate: str | None = None) -> list[NodeType]:
+    async def pharmacy_nodes(self, info: strawberry.Info, governorate: str | None = None) -> list[NodeType]:
         def fetch():
-            qs = PharmacyNode.objects.all().order_by("name")
+            qs = scope_queryset(
+                PharmacyNode.objects.all().order_by("name"),
+                info.context["request"].user,
+                "pk",
+                "governorate",
+            )
             if governorate:
                 qs = qs.filter(governorate__iexact=governorate)
             return list(qs)
@@ -83,15 +89,6 @@ class Query:
 schema = strawberry.Schema(query=Query)
 
 
-class PharmaGraphQLView(AsyncGraphQLView):
-    async def get_context(self, request, response):
-        # new loaders for every request, so nothing is cached between requests
-        return {
-            "request": request,
-            "response": response,
-            "readings_loader": DataLoader(load_fn=load_readings),
-            "batches_loader": DataLoader(load_fn=load_batches),
-        }
 class PharmaGraphQLView(AsyncGraphQLView):
     async def dispatch(self, request, *args, **kwargs):
         def check_token():

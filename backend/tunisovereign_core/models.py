@@ -33,7 +33,7 @@ class PharmacyNode(models.Model):
 
 
 class MedicineBatch(models.Model):
-    current_node = models.ForeignKey(PharmacyNode, on_delete=models.CASCADE, related_name="batches")
+    current_node = models.ForeignKey(PharmacyNode, on_delete=models.PROTECT, related_name="batches")
     gtin = models.CharField(max_length=14, help_text="GS1 product code")
     lot_number = models.CharField(max_length=32)
     expiry_date = models.DateField()
@@ -46,7 +46,7 @@ class MedicineBatch(models.Model):
 
 
 class ColdChainReading(models.Model):
-    batch = models.ForeignKey(MedicineBatch, on_delete=models.CASCADE, related_name="readings")
+    batch = models.ForeignKey(MedicineBatch, on_delete=models.PROTECT, related_name="readings")
     timestamp = models.DateTimeField(db_index=True)
     temperature_c = models.FloatField(help_text="Normal range is 2.0 to 8.0")
 
@@ -55,9 +55,9 @@ class ColdChainReading(models.Model):
 
 
 class CustodyTransfer(models.Model):
-    batch = models.ForeignKey(MedicineBatch, on_delete=models.CASCADE, related_name="transfers")
-    from_node = models.ForeignKey(PharmacyNode, on_delete=models.CASCADE, related_name="transfers_out")
-    to_node = models.ForeignKey(PharmacyNode, on_delete=models.CASCADE, related_name="transfers_in")
+    batch = models.ForeignKey(MedicineBatch, on_delete=models.PROTECT, related_name="transfers")
+    from_node = models.ForeignKey(PharmacyNode, on_delete=models.PROTECT, related_name="transfers_out")
+    to_node = models.ForeignKey(PharmacyNode, on_delete=models.PROTECT, related_name="transfers_in")
     timestamp = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -70,7 +70,7 @@ class AnomalyAndForecastEvent(models.Model):
         MEDIUM = "MEDIUM", "Medium"
         CRITICAL = "CRITICAL", "Critical Excursion / Diversion"
 
-    batch = models.ForeignKey(MedicineBatch, on_delete=models.CASCADE, related_name="anomalies")
+    batch = models.ForeignKey(MedicineBatch, on_delete=models.PROTECT, related_name="anomalies")
     detected_at = models.DateTimeField(auto_now_add=True)
     anomaly_type = models.CharField(max_length=64)
     severity = models.CharField(max_length=16, choices=Severity.choices)
@@ -91,10 +91,10 @@ class AgentLoopExecution(models.Model):
 
 
 class OnChainZKReceipt(models.Model):
-    agent_execution = models.OneToOneField(AgentLoopExecution, on_delete=models.CASCADE, related_name="zk_receipt")
+    agent_execution = models.OneToOneField(AgentLoopExecution, on_delete=models.PROTECT, related_name="zk_receipt")
     zk_commitment_hash = models.CharField(max_length=66, unique=True)
     public_inputs_json = models.JSONField(default=dict)
     tx_hash = models.CharField(max_length=66, unique=True)
     block_number = models.PositiveIntegerField()
     network_name = models.CharField(max_length=32, default="Foundry-Anvil-Local")
-    is_verified_on_chain = models.BooleanField(default=True)
+    is_verified_on_chain = models.BooleanField(default=False)

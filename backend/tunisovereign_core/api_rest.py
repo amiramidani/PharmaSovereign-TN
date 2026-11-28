@@ -3,6 +3,7 @@ from datetime import date
 from django.db import transaction
 from rest_framework import mixins, serializers, viewsets
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.exceptions import PermissionDenied
 
 from .models import (
     ColdChainReading,
@@ -11,7 +12,7 @@ from .models import (
     PharmacyNode,
     StakeholderUser,
 )
-from .permissions import HasRole, IsNationalAdmin
+from .permissions import HasRole, IsNationalAdmin, scope_queryset
 
 
 class IsPharmacistOrAdmin(HasRole):
@@ -28,6 +29,47 @@ class MedicineBatchSerializer(serializers.ModelSerializer):
     class Meta:
         model = MedicineBatch
         fields = "__all__"
+
+    def validate(self, attrs):
+        if self.instance is not None:
+            node = attrs.get("current_node")
+            if node is not None and node.pk != self.instance.current_node_id:
+                raise serializers.ValidationError(
+                    "Use the custody transfer endpoint to change the holder."
+                )
+
+            region = attrs.get("assigned_governorate")
+            if region is not None and region != self.instance.assigned_governorate:
+                raise serializers.ValidationError(
+                    "The governorate must follow the custody transfer."
+                )
+
+        return attrs
+
+    def create(self, validated_data):
+        user = self.context["request"].user
+        node = validated_data["current_node"]
+
+        if user.role == StakeholderUser.Role.PHARMACIST:
+            if user.pharmacy_node_id != node.pk:
+                raise PermissionDenied(
+                    "You cannot register batches for another pharmacy."
+                )
+
+        validated_data["assigned_governorate"] = node.governorate
+        return super().create(validated_data)
+
+    def update(self, instance, validated_data):
+        for field in (
+            "gtin", "lot_number",
+            "current_node", "assigned_governorate"
+        ):
+            if field in validated_data:
+                raise serializers.ValidationError(
+                    f"{field} cannot be modified directly."
+                )
+
+        return super().update(instance, validated_data)
 
     def validate_gtin(self, value):
         if not value.isdigit() or len(value) != 14:
@@ -70,7 +112,11 @@ class PharmacyNodeViewSet(viewsets.ModelViewSet):
         return [IsNationalAdmin()]
 
     def get_queryset(self):
-        qs = super().get_queryset()
+        qs = scope_queryset(
+            super().get_queryset(),
+            self.request.user,
+            "pk", "governorate"
+        )
         governorate = self.request.query_params.get("governorate")
         if governorate:
             qs = qs.filter(governorate__iexact=governorate)
@@ -78,6 +124,10 @@ class PharmacyNodeViewSet(viewsets.ModelViewSet):
 
 
 class MedicineBatchViewSet(viewsets.ModelViewSet):
+    http_method_names = [
+        "get", "post", "patch", "head", "options"
+    ]
+
     queryset = MedicineBatch.objects.all().order_by("expiry_date")
     serializer_class = MedicineBatchSerializer
 
@@ -87,7 +137,11 @@ class MedicineBatchViewSet(viewsets.ModelViewSet):
         return [IsPharmacistOrAdmin()]
 
     def get_queryset(self):
-        qs = super().get_queryset()
+        qs = scope_queryset(
+            super().get_queryset(),
+            self.request.user,
+            "current_node_id", "current_node__governorate"
+        )
         governorate = self.request.query_params.get("governorate")
         gtin = self.request.query_params.get("gtin")
         if governorate:
@@ -114,7 +168,11 @@ class CustodyTransferViewSet(
         return [IsAuthenticated()]
 
     def get_queryset(self):
-        qs = super().get_queryset()
+        qs = scope_queryset(
+            super().get_queryset(),
+            self.request.user,
+            "batch__current_node_id", "batch__current_node__governorate"
+        )
         batch = self.request.query_params.get("batch")
         if batch:
             qs = qs.filter(batch_id=batch)
@@ -122,10 +180,30 @@ class CustodyTransferViewSet(
 
     def perform_create(self, serializer):
         with transaction.atomic():
-            transfer = serializer.save()
-            batch = transfer.batch
+            data = serializer.validated_data
+            batch = MedicineBatch.objects.select_for_update().get(
+                pk=data["batch"].pk
+            )
+
+            if batch.current_node_id != data["from_node"].pk:
+                raise serializers.ValidationError(
+                    "The sender is no longer the current batch holder."
+                )
+
+            user = self.request.user
+            if user.role == StakeholderUser.Role.PHARMACIST:
+                if user.pharmacy_node_id != batch.current_node_id:
+                    from rest_framework.exceptions import PermissionDenied
+                    raise PermissionDenied(
+                        "You cannot transfer a batch held by another pharmacy."
+                    )
+
+            transfer = serializer.save(batch=batch)
             batch.current_node = transfer.to_node
-            batch.save(update_fields=["current_node"])
+            batch.assigned_governorate = transfer.to_node.governorate
+            batch.save(update_fields=[
+                "current_node", "assigned_governorate"
+            ])
 
 
 class ColdChainReadingViewSet(viewsets.ReadOnlyModelViewSet):
@@ -134,7 +212,11 @@ class ColdChainReadingViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        qs = super().get_queryset()
+        qs = scope_queryset(
+            super().get_queryset(),
+            self.request.user,
+            "batch__current_node_id", "batch__current_node__governorate"
+        )
         batch = self.request.query_params.get("batch")
         if batch:
             qs = qs.filter(batch_id=batch)

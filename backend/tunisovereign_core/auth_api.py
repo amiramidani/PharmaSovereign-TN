@@ -1,3 +1,5 @@
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import generics, serializers
 from rest_framework.permissions import AllowAny
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
@@ -13,6 +15,13 @@ class RegisterSerializer(serializers.ModelSerializer):
         model = StakeholderUser
         fields = ("username", "password", "email", "role", "governorate", "wallet_address")
         read_only_fields = ("role",)
+
+    def validate_password(self, value):
+        try:
+            validate_password(value)
+        except DjangoValidationError as exc:
+            raise serializers.ValidationError(exc.messages)
+        return value
 
     def create(self, validated_data):
         password = validated_data.pop("password")

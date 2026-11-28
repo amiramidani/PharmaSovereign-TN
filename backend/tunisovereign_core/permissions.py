@@ -23,3 +23,31 @@ class IsRegionalAuditor(HasRole):
 
 class IsNationalAdmin(HasRole):
     allowed_roles = (StakeholderUser.Role.NATIONAL_ADMIN,)
+
+class IsAgentService(HasRole):
+    allowed_roles = (StakeholderUser.Role.AGENT_SERVICE,)
+
+
+def scope_queryset(queryset, user, node_field, region_field):
+    if not user.is_authenticated:
+        return queryset.none()
+
+    if user.role in (
+        StakeholderUser.Role.NATIONAL_ADMIN,
+        StakeholderUser.Role.AGENT_SERVICE,
+    ):
+        return queryset
+
+    if user.role == StakeholderUser.Role.REGIONAL_AUDITOR:
+        return queryset.filter(
+            **{region_field + "__iexact": user.governorate}
+        )
+
+    if user.role == StakeholderUser.Role.PHARMACIST:
+        if not user.pharmacy_node_id:
+            return queryset.none()
+        return queryset.filter(
+            **{node_field: user.pharmacy_node_id}
+        )
+
+    return queryset.none()

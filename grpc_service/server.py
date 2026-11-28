@@ -10,6 +10,8 @@ from concurrent import futures
 from datetime import datetime
 
 import grpc
+import math
+from security import verify_packet
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "backend"))
@@ -26,7 +28,8 @@ from tunisovereign_core.models import ColdChainReading, MedicineBatch
 import tunisovereign_pb2
 import tunisovereign_pb2_grpc
 
-TEMP_MAX_C = 8.5
+TEMP_MIN_C = 2.0
+TEMP_MAX_C = 8.0
 
 
 class TelemetryIngestServicer(tunisovereign_pb2_grpc.TelemetryIngestServiceServicer):
@@ -35,9 +38,24 @@ class TelemetryIngestServicer(tunisovereign_pb2_grpc.TelemetryIngestServiceServi
         anomaly = False
 
         for packet in request_iterator:
+            if packet.metric_type != "TEMP":
+                continue
+
+            if not math.isfinite(packet.value):
+                continue
+
+            if not verify_packet(packet):
+                context.abort(
+                    grpc.StatusCode.UNAUTHENTICATED,
+                    "Invalid telemetry signature"
+                )
+
             try:
                 gtin, lot = packet.batch_code.split("|")
                 batch = MedicineBatch.objects.get(gtin=gtin, lot_number=lot)
+                if packet.governorate != batch.current_node.governorate:
+                    continue
+
                 ts = datetime.fromisoformat(packet.iso_timestamp)
                 if timezone.is_naive(ts):
                     ts = timezone.make_aware(ts)
@@ -48,7 +66,7 @@ class TelemetryIngestServicer(tunisovereign_pb2_grpc.TelemetryIngestServiceServi
                 batch=batch, timestamp=ts, temperature_c=packet.value
             )
             accepted += 1
-            if packet.value > TEMP_MAX_C:
+            if not TEMP_MIN_C <= packet.value <= TEMP_MAX_C:
                 anomaly = True
 
         return tunisovereign_pb2.IngestAck(
@@ -59,7 +77,7 @@ class TelemetryIngestServicer(tunisovereign_pb2_grpc.TelemetryIngestServiceServi
 
     def TriggerUrgentAudit(self, request, context):
         # The real audit (LangGraph + blockchain) comes in Week 3.
-        return tunisovereign_pb2.AuditResponse(status="AUDIT_QUEUED", tx_hash="")
+        context.abort(grpc.StatusCode.UNIMPLEMENTED, "Available in Week 3")
 
 
 def serve(port: int = 50051):
