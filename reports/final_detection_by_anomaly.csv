@@ -1,0 +1,31 @@
+method,anomaly_type,observations,detected,recall
+Hybrid OR,refrigeration_failure,256,255,0.99609375
+Hybrid OR,accidental_freezing,258,258,1.0
+Hybrid OR,thermal_drift,253,170,0.6719367588932806
+Hybrid OR,stuck_sensor,273,206,0.7545787545787546
+Hybrid OR,thermal_spike,18,18,1.0
+Hybrid OR,noisy_sensor,260,255,0.9807692307692307
+Fixed threshold,refrigeration_failure,256,255,0.99609375
+Fixed threshold,accidental_freezing,258,255,0.9883720930232558
+Fixed threshold,thermal_drift,253,54,0.2134387351778656
+Fixed threshold,stuck_sensor,273,0,0.0
+Fixed threshold,thermal_spike,18,18,1.0
+Fixed threshold,noisy_sensor,260,58,0.2230769230769231
+Hybrid AND,refrigeration_failure,256,255,0.99609375
+Hybrid AND,accidental_freezing,258,255,0.9883720930232558
+Hybrid AND,thermal_drift,253,94,0.3715415019762846
+Hybrid AND,stuck_sensor,273,0,0.0
+Hybrid AND,thermal_spike,18,18,1.0
+Hybrid AND,noisy_sensor,260,71,0.27307692307692305
+IsolationForest,refrigeration_failure,256,92,0.359375
+IsolationForest,accidental_freezing,258,89,0.3449612403100775
+IsolationForest,thermal_drift,253,166,0.6561264822134387
+IsolationForest,stuck_sensor,273,206,0.7545787545787546
+IsolationForest,thermal_spike,18,18,1.0
+IsolationForest,noisy_sensor,260,255,0.9807692307692307
+Rolling Z-score,refrigeration_failure,256,38,0.1484375
+Rolling Z-score,accidental_freezing,258,41,0.15891472868217055
+Rolling Z-score,thermal_drift,253,82,0.3241106719367589
+Rolling Z-score,stuck_sensor,273,4,0.014652014652014652
+Rolling Z-score,thermal_spike,18,18,1.0
+Rolling Z-score,noisy_sensor,260,48,0.18461538461538463

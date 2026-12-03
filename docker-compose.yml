@@ -44,6 +44,9 @@ services:
 
   backend:
     build: .
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - ./reports:/app/reports:ro
     command: python backend/manage.py runserver 0.0.0.0:8000
     env_file:
       - .env
@@ -57,6 +60,9 @@ services:
 
   grpc-service:
     build: .
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - ./reports:/app/reports:ro
     command: python grpc_service/server.py
     env_file:
       - .env

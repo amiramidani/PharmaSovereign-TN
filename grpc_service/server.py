@@ -1,7 +1,7 @@
 """
 gRPC cold-chain ingestion server for PharmaSovereign-TN (Week 1 version).
 Saves each temperature packet as a ColdChainReading in PostgreSQL.
-The AI agent and ML scoring are added in later weeks.
+Week 2: automatic ML analysis and event persistence.
 """
 import os
 import sys
@@ -22,6 +22,12 @@ import django
 django.setup()
 
 from django.utils import timezone
+from django.db import transaction
+from tunisovereign_core.pharma_service import (
+    persist_reading_analysis,
+    get_engine,
+)
+
 
 from tunisovereign_core.models import ColdChainReading, MedicineBatch
 
@@ -62,12 +68,57 @@ class TelemetryIngestServicer(tunisovereign_pb2_grpc.TelemetryIngestServiceServi
             except (ValueError, MedicineBatch.DoesNotExist):
                 continue  # unknown batch or bad packet: skip it
 
-            ColdChainReading.objects.create(
-                batch=batch, timestamp=ts, temperature_c=packet.value
-            )
-            accepted += 1
-            if not TEMP_MIN_C <= packet.value <= TEMP_MAX_C:
-                anomaly = True
+            with transaction.atomic():
+
+                locked_batch = (
+                    MedicineBatch.objects.select_for_update()
+                    .get(pk=batch.pk)
+                )
+
+                if (
+                    packet.governorate
+                    != locked_batch.current_node.governorate
+                ):
+                    continue
+
+                reading = ColdChainReading.objects.filter(
+                    batch=locked_batch,
+                    timestamp=ts,
+                ).first()
+
+                if reading is not None:
+
+                    if float(reading.temperature_c) != float(packet.value):
+                        context.abort(
+                            grpc.StatusCode.ALREADY_EXISTS,
+                            "Conflicting reading for this timestamp",
+                        )
+
+                    outcome = persist_reading_analysis(reading.pk)
+
+                else:
+
+                    if ColdChainReading.objects.filter(
+                        batch=locked_batch,
+                        timestamp__gt=ts,
+                    ).exists():
+                        context.abort(
+                            grpc.StatusCode.FAILED_PRECONDITION,
+                            "Out-of-order telemetry",
+                        )
+
+                    reading = ColdChainReading.objects.create(
+                        batch=locked_batch,
+                        timestamp=ts,
+                        temperature_c=packet.value,
+                    )
+
+                    outcome = persist_reading_analysis(reading.pk)
+
+                    accepted += 1
+
+                if outcome["analysis"]["is_detected_anomaly"]:
+                    anomaly = True
 
         return tunisovereign_pb2.IngestAck(
             accepted_count=accepted,
@@ -81,6 +132,8 @@ class TelemetryIngestServicer(tunisovereign_pb2_grpc.TelemetryIngestServiceServi
 
 
 def serve(port: int = 50051):
+    get_engine()
+
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=8))
     tunisovereign_pb2_grpc.add_TelemetryIngestServiceServicer_to_server(
         TelemetryIngestServicer(), server

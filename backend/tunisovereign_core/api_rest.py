@@ -3,6 +3,8 @@ from datetime import date
 from django.db import transaction
 from rest_framework import mixins, serializers, viewsets
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.decorators import action
+from rest_framework.response import Response
 from rest_framework.exceptions import PermissionDenied
 
 from .models import (
@@ -13,6 +15,21 @@ from .models import (
     StakeholderUser,
 )
 from .permissions import HasRole, IsNationalAdmin, scope_queryset
+
+
+def valid_gtin14(value):
+    if not isinstance(value, str):
+        return False
+
+    if len(value) != 14 or not value.isascii() or not value.isdigit():
+        return False
+
+    total = sum(
+        int(digit) * (3 if i % 2 == 0 else 1)
+        for i, digit in enumerate(reversed(value[:-1]))
+    )
+
+    return (10 - total % 10) % 10 == int(value[-1])
 
 
 class IsPharmacistOrAdmin(HasRole):
@@ -72,8 +89,10 @@ class MedicineBatchSerializer(serializers.ModelSerializer):
         return super().update(instance, validated_data)
 
     def validate_gtin(self, value):
-        if not value.isdigit() or len(value) != 14:
-            raise serializers.ValidationError("GTIN must be exactly 14 digits.")
+        if not valid_gtin14(value):
+            raise serializers.ValidationError(
+                "GTIN must contain 14 digits with a valid GS1 checksum."
+            )
         return value
 
     def validate_expiry_date(self, value):
@@ -132,7 +151,7 @@ class MedicineBatchViewSet(viewsets.ModelViewSet):
     serializer_class = MedicineBatchSerializer
 
     def get_permissions(self):
-        if self.action in ("list", "retrieve"):
+        if self.action in ("list", "retrieve", "scan"):
             return [IsAuthenticated()]
         return [IsPharmacistOrAdmin()]
 
@@ -149,6 +168,47 @@ class MedicineBatchViewSet(viewsets.ModelViewSet):
         if gtin:
             qs = qs.filter(gtin=gtin)
         return qs
+
+
+    @action(
+        detail=False,
+        methods=["get"],
+        url_path="scan",
+        permission_classes=[IsAuthenticated],
+    )
+    def scan(self, request):
+        gtin = request.query_params.get("gtin", "")
+        lot = request.query_params.get("lot_number", "")
+
+        if not valid_gtin14(gtin):
+            raise serializers.ValidationError(
+                {"gtin": "Invalid GTIN checksum or format."}
+            )
+
+        if not lot or len(lot) > 32:
+            raise serializers.ValidationError(
+                {"lot_number": "A valid lot number is required."}
+            )
+
+        batch = self.get_queryset().filter(
+            gtin=gtin,
+            lot_number=lot,
+        ).first()
+
+        if batch is None:
+            return Response(
+                {"registered": False},
+                status=404,
+            )
+
+        expired = batch.expiry_date <= date.today()
+
+        return Response({
+            "registered": True,
+            "expired": expired,
+            "batch": self.get_serializer(batch).data,
+            "blockchain_verified": False,
+        })
 
 
 class CustodyTransferViewSet(

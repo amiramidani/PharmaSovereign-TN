@@ -1,0 +1,27 @@
+{
+    "evaluation_split": "test",
+    "observations": 16500,
+    "demand_forecast_metrics": {
+        "mae": 9.799823898112857,
+        "rmse": 22.928586116964084,
+        "wape_pct": 16.638242336069943
+    },
+    "horizon_hours": 24,
+    "scenario": "no_confirmed_replenishment",
+    "selected_demand_method": "HGB_leaves31_lr0.05_iter200",
+    "reference_shortages": 4260,
+    "predicted_shortages": 4262,
+    "observed_shortages": 2607,
+    "selected_metrics": {
+        "method": "HGB_leaves31_lr0.05_iter200",
+        "precision": 0.9535429375879868,
+        "recall": 0.9539906103286385,
+        "f1_score": 0.9537667214268951,
+        "deficit_mae": 2.830153171809593,
+        "deficit_rmse": 12.591225521503967,
+        "tn": 12042,
+        "fp": 198,
+        "fn": 196,
+        "tp": 4064
+    }
+}

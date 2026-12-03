@@ -1,0 +1,114 @@
+{
+    "evaluation_split": "test",
+    "synthetic_data": true,
+    "raw_test_rows": 16000,
+    "evaluated_detection_rows": 15904,
+    "test_batches": 8,
+    "selected_detection_config": {
+        "method": "Hybrid OR",
+        "z_threshold": 5.0,
+        "precision": 0.6270136307311028,
+        "recall": 0.864957264957265,
+        "f1_score": 0.7270114942528736,
+        "tn": 12144,
+        "fp": 602,
+        "fn": 158,
+        "tp": 1012
+    },
+    "detection_results": [
+        {
+            "method": "Hybrid OR",
+            "z_threshold": 5.0,
+            "precision": 0.6480758505298383,
+            "recall": 0.881638846737481,
+            "f1_score": 0.7470266795242687,
+            "tn": 13955,
+            "fp": 631,
+            "fn": 156,
+            "tp": 1162
+        },
+        {
+            "method": "Fixed threshold",
+            "z_threshold": null,
+            "precision": 1.0,
+            "recall": 0.48558421851289835,
+            "f1_score": 0.6537282941777324,
+            "tn": 14586,
+            "fp": 0,
+            "fn": 678,
+            "tp": 640
+        },
+        {
+            "method": "Hybrid AND",
+            "z_threshold": 2.0,
+            "precision": 0.8011560693641618,
+            "recall": 0.5257966616084977,
+            "f1_score": 0.6349060925332112,
+            "tn": 14414,
+            "fp": 172,
+            "fn": 625,
+            "tp": 693
+        },
+        {
+            "method": "IsolationForest",
+            "z_threshold": null,
+            "precision": 0.5700483091787439,
+            "recall": 0.6267071320182094,
+            "f1_score": 0.5970365016263101,
+            "tn": 13963,
+            "fp": 623,
+            "fn": 492,
+            "tp": 826
+        },
+        {
+            "method": "Rolling Z-score",
+            "z_threshold": 2.0,
+            "precision": 0.12955692652832304,
+            "recall": 0.17526555386949924,
+            "f1_score": 0.1489841986455982,
+            "tn": 13034,
+            "fp": 1552,
+            "fn": 1087,
+            "tp": 231
+        }
+    ],
+    "isolation_forest_scores": {
+        "roc_auc": 0.9377495663311963,
+        "average_precision": 0.5917814647139948
+    },
+    "forecasting_results": [
+        {
+            "method": "persistence",
+            "horizon_minutes": 15,
+            "observations": 15888,
+            "mae": 0.3026046072507552,
+            "rmse": 0.708502388540059
+        },
+        {
+            "method": "persistence",
+            "horizon_minutes": 30,
+            "observations": 15864,
+            "mae": 0.3461031265758951,
+            "rmse": 0.8178089868399143
+        },
+        {
+            "method": "persistence",
+            "horizon_minutes": 60,
+            "observations": 15816,
+            "mae": 0.43833295397066263,
+            "rmse": 1.007865186768071
+        }
+    ],
+    "early_warning_exploratory": {
+        "precision": 0.25925925925925924,
+        "recall": 0.16710875331564987,
+        "f1_score": 0.2032258064516129,
+        "tn": 14667,
+        "fp": 180,
+        "fn": 314,
+        "tp": 63,
+        "horizon_minutes": 30,
+        "method": "linear",
+        "observations": 15224
+    }
+}

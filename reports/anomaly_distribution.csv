@@ -1,0 +1,8 @@
+anomaly_type,train,validation
+accidental_freezing,0,216
+noisy_sensor,0,218
+normal,70000,12830
+refrigeration_failure,0,212
+stuck_sensor,0,260
+thermal_drift,0,245
+thermal_spike,0,19

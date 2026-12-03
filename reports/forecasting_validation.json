@@ -1,0 +1,29 @@
+{
+    "evaluation_split": "validation",
+    "selection_metric": "MAE",
+    "window": 12,
+    "interval_minutes": 5,
+    "best_by_horizon": [
+        {
+            "method": "persistence",
+            "horizon_minutes": 15,
+            "observations": 13902,
+            "mae": 0.2998379369874838,
+            "rmse": 0.7337985524420892
+        },
+        {
+            "method": "persistence",
+            "horizon_minutes": 30,
+            "observations": 13881,
+            "mae": 0.3439126143649593,
+            "rmse": 0.8064340257180935
+        },
+        {
+            "method": "persistence",
+            "horizon_minutes": 60,
+            "observations": 13839,
+            "mae": 0.43176689067129126,
+            "rmse": 0.9798321211413454
+        }
+    ]
+}

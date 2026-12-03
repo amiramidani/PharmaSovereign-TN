@@ -1,0 +1,19 @@
+{
+    "evaluation_split": "validation",
+    "training_rows": 72450,
+    "validation_rows": 16350,
+    "configurations_tested": 7,
+    "best_overall": {
+        "method": "HGB_leaves31_lr0.05_iter200",
+        "mae": 7.497231066905678,
+        "rmse": 16.75293786063921,
+        "wape_pct": 16.788776770119778
+    },
+    "best_machine_learning": {
+        "method": "HGB_leaves31_lr0.05_iter200",
+        "mae": 7.497231066905678,
+        "rmse": 16.75293786063921,
+        "wape_pct": 16.788776770119778
+    },
+    "forecast_horizon_hours": 24
+}

@@ -6,7 +6,13 @@ from strawberry import auto
 from strawberry.dataloader import DataLoader
 from strawberry.django.views import AsyncGraphQLView
 
-from .models import ColdChainReading, MedicineBatch, PharmacyNode
+from .models import (
+    ColdChainReading,
+    MedicineBatch,
+    PharmacyNode,
+    CustodyTransfer,
+)
+from uuid import UUID
 from django.http import JsonResponse
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
@@ -35,12 +41,42 @@ async def load_batches(node_ids):
     return await sync_to_async(fetch)()
 
 
+async def load_transfers(batch_ids):
+    def fetch():
+        rows = {i: [] for i in batch_ids}
+
+        qs = CustodyTransfer.objects.filter(
+            batch_id__in=batch_ids
+        ).order_by("timestamp", "pk")
+
+        for transfer in qs:
+            rows[transfer.batch_id].append(transfer)
+
+        return [rows[i] for i in batch_ids]
+
+    return await sync_to_async(fetch)()
+
+
 # ---- GraphQL types ---------------------------------------------------------
 
 @strawberry_django.type(ColdChainReading)
 class ReadingType:
     timestamp: auto
     temperature_c: auto
+
+
+@strawberry_django.type(CustodyTransfer)
+class TransferType:
+    id: auto
+    timestamp: auto
+
+    @strawberry.field(name="fromNodeId")
+    def resolve_from_node_id(self) -> UUID:
+        return self.from_node_id
+
+    @strawberry.field(name="toNodeId")
+    def resolve_to_node_id(self) -> UUID:
+        return self.to_node_id
 
 
 @strawberry_django.type(MedicineBatch)
@@ -54,6 +90,15 @@ class BatchType:
     @strawberry.field
     async def latest_readings(self, info: strawberry.Info) -> list[ReadingType]:
         return await info.context["readings_loader"].load(self.id)
+
+
+    @strawberry.field
+    async def custody_lineage(
+        self, info: strawberry.Info
+    ) -> list[TransferType]:
+        return await info.context[
+            "transfers_loader"
+        ].load(self.id)
 
 
 @strawberry_django.type(PharmacyNode)
@@ -113,4 +158,5 @@ class PharmaGraphQLView(AsyncGraphQLView):
             "response": response,
             "readings_loader": DataLoader(load_fn=load_readings),
             "batches_loader": DataLoader(load_fn=load_batches),
+            "transfers_loader": DataLoader(load_fn=load_transfers),
         }

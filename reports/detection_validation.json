@@ -1,0 +1,72 @@
+{
+    "evaluation_split": "validation",
+    "configurations_tested": 20,
+    "best_overall": {
+        "method": "Hybrid OR",
+        "z_threshold": 5.0,
+        "precision": 0.6270136307311028,
+        "recall": 0.864957264957265,
+        "f1_score": 0.7270114942528736,
+        "tn": 12144,
+        "fp": 602,
+        "fn": 158,
+        "tp": 1012
+    },
+    "best_by_method": [
+        {
+            "method": "Hybrid OR",
+            "z_threshold": 5.0,
+            "precision": 0.6270136307311028,
+            "recall": 0.864957264957265,
+            "f1_score": 0.7270114942528736,
+            "tn": 12144,
+            "fp": 602,
+            "fn": 158,
+            "tp": 1012
+        },
+        {
+            "method": "Fixed threshold",
+            "z_threshold": null,
+            "precision": 1.0,
+            "recall": 0.43846153846153846,
+            "f1_score": 0.6096256684491979,
+            "tn": 12746,
+            "fp": 0,
+            "fn": 657,
+            "tp": 513
+        },
+        {
+            "method": "Hybrid AND",
+            "z_threshold": 2.0,
+            "precision": 0.7882513661202186,
+            "recall": 0.4931623931623932,
+            "f1_score": 0.6067297581493165,
+            "tn": 12591,
+            "fp": 155,
+            "fn": 593,
+            "tp": 577
+        },
+        {
+            "method": "IsolationForest",
+            "z_threshold": null,
+            "precision": 0.5629139072847682,
+            "recall": 0.6538461538461539,
+            "f1_score": 0.604982206405694,
+            "tn": 12152,
+            "fp": 594,
+            "fn": 405,
+            "tp": 765
+        },
+        {
+            "method": "Rolling Z-score",
+            "z_threshold": 2.0,
+            "precision": 0.1322314049586777,
+            "recall": 0.17777777777777778,
+            "f1_score": 0.15165876777251186,
+            "tn": 11381,
+            "fp": 1365,
+            "fn": 962,
+            "tp": 208
+        }
+    ]
+}

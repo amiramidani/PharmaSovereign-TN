@@ -41,3 +41,28 @@ python simulator\tunisian_simulator.py
 
 ## Status
 - Week 1: models, JWT roles, REST, GraphQL, gRPC + simulator (done)
+
+
+## PharmaSovereign-TN - Weeks 1 and 2
+
+### Technical documentation
+
+- [Weeks 1 and 2 delivery guide](docs/WEEK1_WEEK2_DELIVERY.md)
+- [Week 1 audit](docs/WEEK1_AUDIT.md)
+- [Week 2 report](docs/WEEK2_REPORT.md)
+- [Updated UML class diagram](docs/uml/01_class_diagram.md)
+- [Pharmaceutical traceability](docs/uml/02_traceability_sequence.md)
+- [Machine learning and MCP sequences](docs/uml/03_ml_mcp_sequence.md)
+
+### Implemented pharmaceutical components
+
+- Cold-chain anomaly detection and forecasting
+- Medicine inventory and 24-hour shortage forecasting
+- REST, GraphQL and gRPC integration
+- Five pharmaceutical MCP tools
+- Two MCP resources
+- Three pharmaceutical agent skills
+- PostgreSQL persistence and integrity constraints
+
+See the delivery guide for startup commands,
+evaluation results, limitations and handover notes.

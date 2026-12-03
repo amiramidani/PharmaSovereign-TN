@@ -21,7 +21,7 @@ from security import sign_packet
 
 load_dotenv(os.path.join(ROOT, ".env"))
 
-BATCH_CODE = "06130000123456|LOT-001"
+BATCH_CODE = "06130000123455|LOT-001"
 GOVERNORATE = "Tunis"
 
 # random.seed(42)  # same seed = same data every run (reproducible)

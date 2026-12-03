@@ -56,7 +56,7 @@ for lot, node_name in [
     node = nodes[node_name]
 
     MedicineBatch.objects.get_or_create(
-        gtin="06130000123456",
+        gtin="06130000123455",
         lot_number=lot,
         defaults={
             "current_node": node,
