@@ -1,60 +1,325 @@
-import os
+"""PharmaSovereign-TN - Weeks 1 and 2 demonstration."""
+
+import json
 import sys
-import streamlit as st
+from pathlib import Path
+
 import pandas as pd
-import numpy as np
+import streamlit as st
 
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from agent.langgraph_agent import run_sovereign_agent_loop
-from backend.tunisovereign_core.ml_anomaly import TunisianTelemetryAnomalyEngine
+ROOT = Path(__file__).resolve().parents[1]
 
-st.set_page_config(page_title="TuniSovereign-AI Command Center (ISG Tunis DS2)", layout="wide")
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "backend"))
 
-st.title("TuniSovereign-AI: Multi-Protocol Django 6, LangGraph, MCP & ZK Blockchain Cockpit")
-st.caption("Higher Institute of Management of Tunis (ISG Tunis) — 3-BI & 3-BIS Capstone (Chaouki Bayoudhi)")
+from tunisovereign_core.pharma_darja import (
+    DarjaPharmaIntentParserSkill,
+)
 
-col1, col2, col3, col4 = st.columns(4)
-col1.metric("Active Tunisian Governorates", "8 Hubs", "Kasserine, Sidi Bouzid, Gafsa...")
-col2.metric("Multi-Protocol Ingress", "REST + GraphQL + gRPC", "Django 6 Core")
-col3.metric("Agent & MCP Architecture", "LangGraph + FastMCP", "3 Modular Skills")
-col4.metric("Blockchain & ZK Layer", "Foundry Anvil / Amoy", "Zero-Leakage Proofs")
+REPORTS = ROOT / "reports"
+FIGURES = REPORTS / "figures"
 
-st.subheader("1. Interactive Tunisian Darja Agent Loop, MCP & ZK Smart-Contract Simulator")
-with st.form("darja_agent_form"):
-    c1, c2 = st.columns(2)
-    darja_text = c1.text_input(
-        "Farmer / Pharmacist / Citizen Message (Tunisian Darja / French):",
-        "Ya khouya fi Kasserine el sonda habtet 28% wel skhana 37 darja, lazmenna maa urgent!",
+st.set_page_config(
+    page_title="PharmaSovereign-TN",
+    page_icon="💊",
+    layout="wide",
+)
+
+st.title("PharmaSovereign-TN")
+
+st.caption(
+    "ISG Tunis | DS2 2026-2027 | Track 2"
+)
+
+st.info(
+    "Weeks 1 and 2 - Pharmaceutical monitoring "
+    "and machine learning demonstration."
+)
+
+st.warning(
+    "The evaluation datasets are synthetic. "
+    "Results do not represent current real-world medicine shortages."
+)
+
+
+def read_json(name):
+
+    path = REPORTS / name
+
+    if not path.is_file():
+        return None
+
+    with path.open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+def show_figure(name, caption):
+
+    path = FIGURES / name
+
+    if path.is_file():
+        st.image(str(path), caption=caption)
+    else:
+        st.warning("Figure unavailable: " + name)
+
+
+def show_table(name):
+
+    path = REPORTS / name
+
+    if path.is_file():
+        st.dataframe(
+            pd.read_csv(path),
+            use_container_width=True,
+        )
+
+
+pages = [
+    "Overview",
+    "Cold-chain monitoring",
+    "Inventory and shortages",
+    "Darja intent parser",
+    "Technical architecture",
+]
+
+page = st.sidebar.radio("Navigation", pages)
+
+if page == "Overview":
+
+    st.header("Project overview")
+
+    st.write(
+        "Pharmaceutical traceability, temperature "
+        "monitoring and shortage forecasting."
     )
-    node_code = c2.text_input("Resource Node / Clinic / Plot Code:", "KAS-SBEITLA-PLOT-04")
-    s1, s2, s3 = st.columns(3)
-    moisture = s1.slider("Telemetry Soil Moisture / Stock Level (%)", 15.0, 80.0, 28.4)
-    temp_c = s2.slider("Ambient / Cold-Chain Temperature (C)", 2.0, 45.0, 37.2)
-    flow = s3.slider("Flow / Dispensation Rate (Units/min)", 20.0, 240.0, 182.0)
-    submitted = st.form_submit_button("Run Stateful LangGraph Loop + FastMCP + ZK Settlement")
 
-if submitted:
-    res = run_sovereign_agent_loop({
-        "thread_id": "ds2-live-thread-001",
-        "node_code": node_code,
-        "darja_input": darja_text,
-        "moisture_pct": moisture,
-        "temp_c": temp_c,
-        "flow_l_min": flow,
-        "parsed_intent": {},
-        "anomaly_report": {},
-        "mcp_allocation": {},
-        "zk_receipt": {},
-        "skills_trace": [],
-        "final_explanation": "",
-    })
-    st.success(res["final_explanation"])
-    j1, j2, j3 = st.columns(3)
-    j1.json(res["parsed_intent"])
-    j2.json(res["mcp_allocation"])
-    j3.json(res["zk_receipt"])
+    c1, c2, c3 = st.columns(3)
 
-st.subheader("2. IsolationForest Anomaly Detection Benchmark (Precision / Recall / F1)")
-engine = TunisianTelemetryAnomalyEngine()
-metrics = engine.fit_and_evaluate_synthetic_benchmark()
-st.dataframe(pd.DataFrame([metrics]), use_container_width=True)
+    c1.metric("Synthetic inventory records", "109,500")
+    c2.metric("Medicine identifiers", "30")
+    c3.metric("Pharmacy nodes", "5")
+
+    summary = read_json(
+        "shortage_test_summary.json"
+    )
+
+    if summary:
+
+        metrics = summary["selected_metrics"]
+        demand = summary["demand_forecast_metrics"]
+
+        c1, c2, c3 = st.columns(3)
+
+        c1.metric(
+            "Shortage F1-score",
+            f"{metrics['f1_score'] * 100:.2f}%",
+        )
+
+        c2.metric(
+            "Demand WAPE",
+            f"{demand['wape_pct']:.2f}%",
+        )
+
+        c3.metric(
+            "Forecast horizon",
+            f"{summary['horizon_hours']} hours",
+        )
+
+    st.subheader("Completed components")
+
+    st.markdown(
+        "- Django REST and GraphQL\n"
+        "- PostgreSQL and Redis\n"
+        "- Signed gRPC telemetry\n"
+        "- Pharmaceutical machine learning\n"
+        "- FastMCP tools and resources\n"
+        "- Pharmaceutical Agent Skills"
+    )
+
+elif page == "Cold-chain monitoring":
+
+    st.header("Cold-chain monitoring")
+
+    st.caption(
+        "Saved offline evaluations. "
+        "No model is retrained by this dashboard."
+    )
+
+    show_figure(
+        "01_detection_comparison.png",
+        "Anomaly detection method comparison",
+    )
+
+    show_figure(
+        "02_confusion_matrix.png",
+        "Final anomaly classification results",
+    )
+
+    show_figure(
+        "03_anomaly_recall.png",
+        "Detection performance by anomaly category",
+    )
+
+    show_figure(
+        "04_forecasting_errors.png",
+        "Temperature forecasting errors",
+    )
+
+    show_table("detection_comparison.csv")
+
+elif page == "Inventory and shortages":
+
+    st.header("Inventory and shortage forecasting")
+
+    summary = read_json(
+        "shortage_test_summary.json"
+    )
+
+    if summary:
+
+        metrics = summary["selected_metrics"]
+
+        c1, c2, c3 = st.columns(3)
+
+        c1.metric(
+            "Precision",
+            f"{metrics['precision'] * 100:.2f}%",
+        )
+
+        c2.metric(
+            "Recall",
+            f"{metrics['recall'] * 100:.2f}%",
+        )
+
+        c3.metric(
+            "F1-score",
+            f"{metrics['f1_score'] * 100:.2f}%",
+        )
+
+        st.write(
+            "Evaluation observations:",
+            summary["observations"],
+        )
+
+        st.write(
+            "Scenario:",
+            summary["scenario"],
+        )
+
+        st.write(
+            "Model:",
+            summary["selected_demand_method"],
+        )
+
+    show_table("shortage_test_comparison.csv")
+
+    for name, caption in [
+        (
+            "05_inventory_shortage_regions.png",
+            "Synthetic shortages by region",
+        ),
+        (
+            "06_inventory_medicines_at_risk.png",
+            "Medicine identifiers at risk",
+        ),
+        (
+            "07_inventory_monthly_shortages.png",
+            "Monthly shortages",
+        ),
+        (
+            "08_inventory_demand_supply.png",
+            "Demand and supply",
+        ),
+        (
+            "09_inventory_time_series.png",
+            "Inventory time series",
+        ),
+        (
+            "10_shortage_model_comparison.png",
+            "Shortage model comparison",
+        ),
+        (
+            "11_shortage_confusion_matrix.png",
+            "Shortage confusion matrix",
+        ),
+        (
+            "12_shortage_deficit_errors.png",
+            "Deficit estimation errors",
+        ),
+        (
+            "13_inventory_demand_forecast.png",
+            "Demand forecasting",
+        ),
+        (
+            "14_shortage_validation_vs_test.png",
+            "Validation and final test performance",
+        ),
+    ]:
+        show_figure(name, caption)
+
+elif page == "Darja intent parser":
+
+    st.header("Pharmaceutical Darja parser")
+
+    st.caption(
+        "Local rule-based demonstration. "
+        "No database write, inventory transfer "
+        "or blockchain transaction is performed."
+    )
+
+    with st.form("darja_form"):
+
+        text = st.text_area(
+            "Enter a pharmaceutical request",
+            value="Choufli stock mta3 dwa",
+            max_chars=2000,
+        )
+
+        submitted = st.form_submit_button(
+            "Analyze intent"
+        )
+
+    if submitted:
+
+        try:
+
+            result = (
+                DarjaPharmaIntentParserSkill()
+                .execute(text)
+            )
+
+            st.json(result)
+
+            if result["requires_clarification"]:
+                st.warning(
+                    "Additional information is required."
+                )
+
+        except ValueError as exc:
+            st.error(str(exc))
+
+elif page == "Technical architecture":
+
+    st.header("Technical architecture")
+
+    st.markdown(
+        "### Backend\n"
+        "- Django 6 and PostgreSQL\n"
+        "- JWT role-based access\n"
+        "- REST and GraphQL APIs\n"
+        "- HMAC authenticated gRPC telemetry\n\n"
+        "### Machine learning\n"
+        "- IsolationForest and rolling Z-score\n"
+        "- Hybrid thermal anomaly detection\n"
+        "- Temperature forecasting\n"
+        "- 24-hour pharmaceutical demand forecasting\n\n"
+        "### MCP tools\n"
+        "- get_medicine_stock\n"
+        "- forecast_medicine_shortage\n"
+        "- verify_medicine_batch\n"
+        "- get_cold_chain_alerts\n"
+        "- get_critical_shortages\n\n"
+        "### Next phases\n"
+        "- Week 3: LangGraph, LLM and blockchain\n"
+        "- Week 4: complete interactive command center"
+    )

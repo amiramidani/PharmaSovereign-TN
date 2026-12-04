@@ -68,3 +68,23 @@ to the subsequent blockchain implementation.
 
 Private material must not be exposed by dashboards
 or public MCP resources.
+
+## DarjaPharmaIntentParserSkill
+
+- Input: Tunisian Darja, Arabizi, Arabic or French text.
+- Output: structured pharmaceutical intent.
+- Supported intents: stock, shortage, batch verification,
+  cold-chain analysis and transfer requests.
+- Unknown or ambiguous requests require clarification.
+- No automatic inventory or blockchain modification.
+- Rule-based parsing; Groq integration belongs to Week 3.
+
+REST endpoint: POST /api/v1/darja-intent/
+
+Example JSON body:
+
+    {"text": "Choufli stock mta3 dwa"}
+
+JWT authentication and role permissions are required.
+The endpoint records the intake in PostgreSQL.
+It does not run the complete autonomous agent.

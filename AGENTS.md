@@ -16,13 +16,14 @@ anomaly detection and shortage forecasting.
 - Pharmaceutical demand forecasting at 24 hours.
 - Shortage and deficit estimation.
 - FastMCP pharmaceutical inventory server.
-- Three reusable pharmaceutical agent skills.
+- Four reusable pharmaceutical agent skills.
 
 ## Agent skills
 
 1. GS1BarcodeAndLotVerifierSkill
 2. ColdChainThermalDriftSkill
 3. ZKBatchCustodyProverSkill
+4. DarjaPharmaIntentParserSkill
 
 Implementation:
 

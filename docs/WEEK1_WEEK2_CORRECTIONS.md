@@ -109,3 +109,83 @@ Replace the development placeholder in `.env`.
 The simulator and server must use the same secret.
 
 Never commit the real `.env` file.
+
+## Final reproducibility corrections C9-C15
+
+### C9 - ML dependencies
+
+- Exact ML dependency versions pinned.
+- Saved models loaded successfully after Docker rebuild.
+- No unnecessary model retraining.
+
+### C10 - Reproducible database bootstrap
+
+- Canonical pharmacy UUIDs reused from the inventory CSV.
+- Transactional seed.
+- Existing conflicting identities protected.
+- Four reproducibility tests.
+- Idempotent inventory import.
+
+### C11 - Pharmaceutical Darja skill
+
+- Fourth pharmaceutical agent skill.
+- Tunisian Darja, Arabizi, Arabic and French.
+- Deterministic intent parsing.
+- Seventeen additional unit tests.
+- Unknown and ambiguous intentions require clarification.
+
+### C12 - Secure Darja REST endpoint
+
+- POST /api/v1/darja-intent/
+- JWT authentication and role permissions.
+- Geographic scope validation.
+- PostgreSQL intent persistence.
+- Ten integration tests.
+- No automatic transfer or blockchain execution.
+
+### C13 - Pharmaceutical dashboard
+
+- Five pharmaceutical demonstration pages.
+- Saved scientific evaluation reports.
+- Local Darja parser demonstration.
+- No agricultural agent execution.
+- No model retraining in the dashboard.
+
+### C14 - ML and MCP validation
+
+- Saved ML models reused.
+- Inventory service integration verified.
+- Real MCP protocol tests passed.
+
+### C15 - Independent clean installation
+
+- Independent Docker project.
+- Fresh environment from .env.example.
+- Fresh PostgreSQL database.
+- Django migrations applied.
+- Five pharmacies and five medicine batches.
+- Four demonstration accounts.
+- 109500 synthetic inventory snapshots.
+- Seven Docker services checked.
+- Internal Django backend hostname authorized.
+- Dashboard functional verification.
+- Original database record counts preserved.
+
+### Automated validation
+
+- 115 ML, simulator and skill unit tests.
+- 57 Django functional and integration tests.
+- 172 cumulative automated tests.
+- Additional MCP and dashboard integration checks.
+- Django system checks passed.
+- No pending migrations detected.
+
+### Remaining limitations
+
+- Inventory evaluation data is synthetic.
+- Shortage F1 of 95.38 percent is scenario-specific.
+- Darja parsing is currently rule-based.
+- Agricultural legacy modules remain temporarily.
+- Full LangGraph and Groq integration belongs to Week 3.
+- Actual blockchain anchoring belongs to Week 3.
+- The complete interactive dashboard belongs to Week 4.

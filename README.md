@@ -75,3 +75,66 @@ See [the corrections and technical handover guide](docs/WEEK1_WEEK2_CORRECTIONS.
 This document explains the additional API, GraphQL,
 Agent Skills, simulator and integration improvements
 completed before Week 3.
+
+## Fresh installation and reproducible demonstration
+
+Run all commands from the repository root.
+
+1. Configure the local environment:
+
+       test -f .env || cp .env.example .env
+
+   Replace development secrets before deployment.
+
+2. Build the Docker images:
+
+       docker compose build backend grpc-service dashboard
+
+3. Start PostgreSQL and Redis:
+
+       docker compose up -d db redis
+
+4. Once PostgreSQL is ready, apply migrations:
+
+       docker compose run --rm --no-deps backend python backend/manage.py migrate
+
+5. Create the demonstration data:
+
+       docker compose run --rm --no-deps -T backend python backend/manage.py shell < scripts/seed_demo.py
+
+6. Import the synthetic pharmaceutical inventory:
+
+       docker compose run --rm --no-deps -T backend python backend/manage.py shell < scripts/import_inventory.py
+
+7. Start backend and gRPC:
+
+       docker compose up -d backend grpc-service
+
+8. Run the telemetry simulator:
+
+       docker compose run --rm --no-deps -T -e GRPC_TARGET=grpc-service:50051 backend python simulator/tunisian_simulator.py
+
+9. Start the remaining services:
+
+       docker compose up -d anvil-blockchain n8n-boundary dashboard
+
+Expected inventory:
+
+- 5 pharmacy nodes.
+- 30 synthetic medicine GTINs.
+- 109500 daily inventory snapshots.
+
+The seed uses the canonical UUIDs from the inventory CSV.
+Existing conflicting identities are rejected, not overwritten.
+Repeated seed and import operations must not create duplicates.
+
+The dashboard displays pharmaceutical evaluation reports and a local Darja parser demonstration.
+
+The saved ML models and versioned datasets are reused.
+Retraining is not required for the standard demonstration.
+
+### Reproducibility tests
+
+       docker compose run --rm --no-deps backend python backend/manage.py test tunisovereign_core.test_pharma_bootstrap --noinput
+
+These tests use a separate Django test database.

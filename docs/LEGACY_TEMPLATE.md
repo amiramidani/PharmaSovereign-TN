@@ -45,3 +45,22 @@ business results.
 - Never present simulated transactions as verified blockchain receipts.
 - Never mix synthetic inventories with real pharmaceutical data.
 - Preserve the validated Week 1 and Week 2 services.
+
+## Pharmaceutical dashboard transition
+
+The default Streamlit command center now displays
+pharmaceutical evaluation reports and a read-only
+Darja parsing demonstration.
+
+It no longer imports or executes the agricultural agent.
+
+The historical agricultural modules remain temporarily
+available for compatibility with existing template imports.
+
+They must not be presented as pharmaceutical features.
+
+Their final removal is planned after the Week 3
+LangGraph pharmaceutical agent replaces all dependencies.
+
+No legacy simulated blockchain receipt constitutes
+evidence of an actual blockchain transaction.

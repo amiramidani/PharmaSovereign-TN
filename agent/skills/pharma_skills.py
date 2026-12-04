@@ -231,3 +231,6 @@ class ZKBatchCustodyProverSkill:
                 "salt": salt,
             },
         }
+
+
+from tunisovereign_core.pharma_darja import DarjaPharmaIntentParserSkill

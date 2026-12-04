@@ -1,3 +1,4 @@
+from tunisovereign_core.pharma_darja_api import DarjaIntentView
 from django.contrib import admin
 from django.urls import include, path
 from django.views.decorators.csrf import csrf_exempt
@@ -24,6 +25,7 @@ router.register("anomalies", AnomalyEventViewSet)
 router.register("zk-receipts", ZKReceiptViewSet)
 
 urlpatterns = [
+    path("api/v1/darja-intent/", DarjaIntentView.as_view()),
     path("admin/", admin.site.urls),
     path("api/auth/register/", RegisterView.as_view()),
     path("api/auth/login/", LoginView.as_view()),
