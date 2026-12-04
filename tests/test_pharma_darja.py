@@ -1,4 +1,10 @@
 import unittest
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+sys.path.insert(0, str(ROOT / "backend"))
 
 from tunisovereign_core.pharma_darja import (
     DarjaPharmaIntentParserSkill,
@@ -90,6 +96,51 @@ class PharmaDarjaTests(unittest.TestCase):
         r = self.skill.execute("transfert 50 unites")
         self.assertFalse(r["action_executed"])
         self.assertTrue(r["requires_human_review"])
+
+
+
+    def test_shortage_stock_overlap(self):
+        r = self.skill.execute("Rupture de stock a Sfax")
+        self.assertEqual(r["intent"], "CHECK_SHORTAGE")
+        self.assertEqual(r["governorates"], ["Sfax"])
+
+    def test_missing_stock(self):
+        r = self.skill.execute("Manque de stock")
+        self.assertEqual(r["intent"], "CHECK_SHORTAGE")
+
+    def test_darja_shortage_stock(self):
+        r = self.skill.execute("Fama na9s fel stock")
+        self.assertEqual(r["intent"], "CHECK_SHORTAGE")
+
+    def test_duplicate_lot_prefix(self):
+        r = self.skill.execute("thabetli lot LOT-002")
+        self.assertEqual(r["intent"], "VERIFY_BATCH")
+        self.assertEqual(r["lot_number"], "LOT-002")
+
+    def test_lot_number_preserved(self):
+        r = self.skill.execute("verifier LOT-003")
+        self.assertEqual(r["lot_number"], "LOT-003")
+
+    def test_transfer_with_lot(self):
+        r = self.skill.execute(
+            "na9el 20 boites mta3 00000009000018 "
+            "lot LOT-001 l Sfax"
+        )
+        self.assertEqual(r["intent"], "REQUEST_TRANSFER")
+        self.assertEqual(r["quantity"], 20)
+        self.assertEqual(r["lot_number"], "LOT-001")
+        self.assertEqual(r["gtin"], "00000009000018")
+        self.assertEqual(r["governorates"], ["Sfax"])
+        self.assertFalse(r["action_executed"])
+
+    def test_transfer_still_requires_missing_quantity(self):
+        r = self.skill.execute("transfert LOT-001")
+        self.assertEqual(r["intent"], "REQUEST_TRANSFER")
+        self.assertTrue(r["requires_clarification"])
+
+    def test_unrelated_intents_remain_ambiguous(self):
+        r = self.skill.execute("temperature et stock")
+        self.assertEqual(r["intent"], "AMBIGUOUS")
 
 
 if __name__ == "__main__":

@@ -189,3 +189,19 @@ Never commit the real `.env` file.
 - Full LangGraph and Groq integration belongs to Week 3.
 - Actual blockchain anchoring belongs to Week 3.
 - The complete interactive dashboard belongs to Week 4.
+
+## C16 - Final Darja regression fixes
+
+- Shortage intent takes priority over stock keyword overlap.
+- Transfer intent takes priority over batch keyword overlap.
+- Duplicate LOT prefixes corrected.
+- Genuine unrelated ambiguous intentions remain ambiguous.
+- Standalone Python test imports corrected.
+- Eight additional regression tests.
+- 25 dedicated Darja parser tests.
+- No automatic pharmaceutical action executed.
+
+Expected automated test totals:
+- 123 unit tests.
+- 57 Django functional and integration tests.
+- 180 automated tests in total.

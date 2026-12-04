@@ -102,10 +102,24 @@ class DarjaPharmaIntentParserSkill:
             ):
                 matches.append(intent)
 
-        # Multiple intentions require clarification.
-        if len(matches) == 1:
-            intent = matches[0]
-        elif len(matches) > 1:
+        # Resolve domain-specific keyword overlaps.
+        effective_matches = list(matches)
+
+        if (
+            "CHECK_SHORTAGE" in effective_matches
+            and "CHECK_STOCK" in effective_matches
+        ):
+            effective_matches.remove("CHECK_STOCK")
+
+        if (
+            "REQUEST_TRANSFER" in effective_matches
+            and "VERIFY_BATCH" in effective_matches
+        ):
+            effective_matches.remove("VERIFY_BATCH")
+
+        if len(effective_matches) == 1:
+            intent = effective_matches[0]
+        elif len(effective_matches) > 1:
             intent = "AMBIGUOUS"
         else:
             intent = "UNKNOWN"
@@ -133,7 +147,13 @@ class DarjaPharmaIntentParserSkill:
         lot_number = None
 
         if lot and re.search(r"\d", lot.group(1)):
-            lot_number = "LOT-" + lot.group(1).upper()
+            lot_number = lot.group(1).upper()
+
+            while lot_number.startswith("LOT-LOT-"):
+                lot_number = lot_number[4:]
+
+            if not lot_number.startswith("LOT-"):
+                lot_number = "LOT-" + lot_number
 
         regions = [
             region
