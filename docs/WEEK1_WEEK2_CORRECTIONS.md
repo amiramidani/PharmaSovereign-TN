@@ -90,3 +90,22 @@ verification.
 
 The full Week 3 agent and blockchain integration remain
 to be implemented.
+
+
+## gRPC configuration
+
+After cloning, copy `.env.example` to `.env`
+if no local environment file exists.
+
+The GRPC_HMAC_SECRET variable is required by
+the telemetry simulator and gRPC server.
+
+Generate a unique secret with:
+
+    python3 -c "import secrets; print(secrets.token_hex(32))"
+
+Replace the development placeholder in `.env`.
+
+The simulator and server must use the same secret.
+
+Never commit the real `.env` file.
