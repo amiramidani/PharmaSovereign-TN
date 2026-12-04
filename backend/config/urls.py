@@ -5,6 +5,8 @@ from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenRefreshView
 
 from tunisovereign_core.api_rest import (
+    AnomalyEventViewSet,
+    ZKReceiptViewSet,
     ColdChainReadingViewSet,
     CustodyTransferViewSet,
     MedicineBatchViewSet,
@@ -18,6 +20,8 @@ router.register("pharmacy-nodes", PharmacyNodeViewSet)
 router.register("batches", MedicineBatchViewSet)
 router.register("custody-transfers", CustodyTransferViewSet)
 router.register("readings", ColdChainReadingViewSet)
+router.register("anomalies", AnomalyEventViewSet)
+router.register("zk-receipts", ZKReceiptViewSet)
 
 urlpatterns = [
     path("admin/", admin.site.urls),

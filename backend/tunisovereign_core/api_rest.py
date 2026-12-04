@@ -281,3 +281,145 @@ class ColdChainReadingViewSet(viewsets.ReadOnlyModelViewSet):
         if batch:
             qs = qs.filter(batch_id=batch)
         return qs
+
+
+# Pharmaceutical anomaly and blockchain audit endpoints.
+
+from .models import AnomalyAndForecastEvent, OnChainZKReceipt
+
+
+class CanReadZKReceipts(HasRole):
+    allowed_roles = (
+        StakeholderUser.Role.NATIONAL_ADMIN,
+        StakeholderUser.Role.AGENT_SERVICE,
+    )
+
+
+class AnomalyEventSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = AnomalyAndForecastEvent
+        fields = (
+            "id",
+            "batch",
+            "detected_at",
+            "anomaly_type",
+            "severity",
+            "isolation_forest_score",
+            "forecasted_deficit_24h",
+            "source_reading",
+            "rolling_zscore",
+            "thermal_excursion",
+            "ml_anomaly",
+            "detection_method",
+            "temperature_forecast_json",
+            "forecast_excursion_risk",
+        )
+        read_only_fields = fields
+
+
+class AnomalyEventViewSet(viewsets.ReadOnlyModelViewSet):
+
+    queryset = AnomalyAndForecastEvent.objects.all().order_by(
+        "-detected_at", "-pk"
+    )
+
+    serializer_class = AnomalyEventSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+
+        qs = scope_queryset(
+            super().get_queryset(),
+            self.request.user,
+            "batch__current_node_id",
+            "batch__current_node__governorate",
+        )
+
+        params = self.request.query_params
+
+        batch = params.get("batch")
+        severity = params.get("severity")
+        governorate = params.get("governorate")
+        anomaly_type = params.get("anomaly_type")
+
+        if batch:
+            if not batch.isascii() or not batch.isdigit():
+                raise serializers.ValidationError(
+                    {"batch": "Invalid batch identifier."}
+                )
+
+            if len(batch) > 18:
+                raise serializers.ValidationError(
+                    {"batch": "Invalid batch identifier."}
+                )
+
+            qs = qs.filter(batch_id=int(batch))
+
+        if severity:
+            if severity not in AnomalyAndForecastEvent.Severity.values:
+                raise serializers.ValidationError(
+                    {"severity": "Invalid severity."}
+                )
+
+            qs = qs.filter(severity=severity)
+
+        if governorate:
+            qs = qs.filter(
+                batch__current_node__governorate__iexact=governorate
+            )
+
+        if anomaly_type:
+            qs = qs.filter(anomaly_type=anomaly_type)
+
+        return qs
+
+
+class ZKReceiptSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = OnChainZKReceipt
+        fields = (
+            "id",
+            "agent_execution",
+            "zk_commitment_hash",
+            "public_inputs_json",
+            "tx_hash",
+            "block_number",
+            "network_name",
+            "is_verified_on_chain",
+        )
+        read_only_fields = fields
+
+
+class ZKReceiptViewSet(viewsets.ReadOnlyModelViewSet):
+
+    queryset = OnChainZKReceipt.objects.all().order_by(
+        "-block_number", "-pk"
+    )
+
+    serializer_class = ZKReceiptSerializer
+    permission_classes = [
+        IsAuthenticated,
+        CanReadZKReceipts,
+    ]
+
+    def get_queryset(self):
+
+        qs = super().get_queryset()
+        verified = self.request.query_params.get("verified")
+
+        if verified is not None:
+
+            value = verified.lower()
+
+            if value not in ("true", "false"):
+                raise serializers.ValidationError(
+                    {"verified": "Expected true or false."}
+                )
+
+            qs = qs.filter(
+                is_verified_on_chain=(value == "true")
+            )
+
+        return qs

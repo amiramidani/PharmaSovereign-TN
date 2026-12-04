@@ -79,3 +79,24 @@ The dashboard consumes pharmaceutical services,
 saved evaluation reports and agent execution traces.
 
 The dashboard must clearly identify synthetic data.
+
+
+## Legacy template migration
+
+The agricultural starter modules are deprecated.
+
+The active pharmaceutical MCP implementation is
+`mcp_server/pct_inventory_mcp.py`.
+
+The active pharmaceutical skills are implemented in
+`agent/skills/pharma_skills.py`.
+
+Do not use agricultural quota calculations for pharmaceutical
+decisions.
+
+Do not interpret simulated transactions as blockchain receipts.
+
+The Week 3 pharmaceutical agent must replace the legacy agent
+before obsolete modules are removed.
+
+See `docs/LEGACY_TEMPLATE.md`.

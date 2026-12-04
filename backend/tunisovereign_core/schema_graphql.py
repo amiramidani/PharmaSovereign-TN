@@ -8,6 +8,10 @@ from strawberry.django.views import AsyncGraphQLView
 
 from .models import (
     ColdChainReading,
+    AnomalyAndForecastEvent,
+    AgentLoopExecution,
+    OnChainZKReceipt,
+    StakeholderUser,
     MedicineBatch,
     PharmacyNode,
     CustodyTransfer,
@@ -59,6 +63,152 @@ async def load_transfers(batch_ids):
 
 # ---- GraphQL types ---------------------------------------------------------
 
+
+async def load_anomalies(batch_ids):
+
+    def fetch():
+
+        from django.db.models import F, Window
+        from django.db.models.functions import RowNumber
+
+        rows = {i: [] for i in batch_ids}
+
+        qs = (
+            AnomalyAndForecastEvent.objects
+            .filter(batch_id__in=batch_ids)
+            .annotate(
+                row_number=Window(
+                    expression=RowNumber(),
+                    partition_by=[F("batch_id")],
+                    order_by=[
+                        F("detected_at").desc(),
+                        F("pk").desc(),
+                    ],
+                )
+            )
+            .filter(row_number__lte=10)
+            .order_by("-detected_at", "-pk")
+        )
+
+        for event in qs:
+            rows[event.batch_id].append(event)
+
+        return [rows[i] for i in batch_ids]
+
+    return await sync_to_async(fetch)()
+
+
+
+async def load_agent_executions(event_ids):
+
+    def fetch():
+
+        rows = {i: [] for i in event_ids}
+
+        qs = (
+            AgentLoopExecution.objects
+            .filter(anomaly_event_id__in=event_ids)
+            .order_by("-created_at", "-pk")
+        )
+
+        for execution in qs:
+            rows[execution.anomaly_event_id].append(execution)
+
+        return [rows[i] for i in event_ids]
+
+    return await sync_to_async(fetch)()
+
+
+async def load_zk_receipts(execution_ids):
+
+    def fetch():
+
+        rows = {
+            receipt.agent_execution_id: receipt
+            for receipt in OnChainZKReceipt.objects.filter(
+                agent_execution_id__in=execution_ids
+            )
+        }
+
+        return [rows.get(i) for i in execution_ids]
+
+    return await sync_to_async(fetch)()
+
+
+def can_read_agent_audit(info):
+
+    user = info.context["request"].user
+
+    return user.is_authenticated and user.role in (
+        StakeholderUser.Role.NATIONAL_ADMIN,
+        StakeholderUser.Role.AGENT_SERVICE,
+    )
+
+
+@strawberry_django.type(OnChainZKReceipt)
+class ZKReceiptType:
+
+    id: auto
+    zk_commitment_hash: auto
+    tx_hash: auto
+    block_number: auto
+    network_name: auto
+    is_verified_on_chain: auto
+
+
+@strawberry_django.type(AgentLoopExecution)
+class AgentExecutionType:
+
+    id: auto
+    thread_id: auto
+    trigger_source: auto
+    final_recommendation: auto
+    confidence_score: auto
+    created_at: auto
+
+    @strawberry.field
+    async def zk_receipt(
+        self, info: strawberry.Info
+    ) -> ZKReceiptType | None:
+
+        if not can_read_agent_audit(info):
+            return None
+
+        return await info.context[
+            "zk_receipts_loader"
+        ].load(self.id)
+
+
+@strawberry_django.type(AnomalyAndForecastEvent)
+class AnomalyType:
+
+    id: auto
+    detected_at: auto
+    anomaly_type: auto
+    severity: auto
+    isolation_forest_score: auto
+    forecasted_deficit_24h: auto
+    rolling_zscore: auto
+    thermal_excursion: auto
+    ml_anomaly: auto
+    detection_method: auto
+    forecast_excursion_risk: auto
+
+
+
+    @strawberry.field
+    async def agent_executions(
+        self, info: strawberry.Info
+    ) -> list[AgentExecutionType]:
+
+        if not can_read_agent_audit(info):
+            return []
+
+        return await info.context[
+            "agent_executions_loader"
+        ].load(self.id)
+
+
 @strawberry_django.type(ColdChainReading)
 class ReadingType:
     timestamp: auto
@@ -98,6 +248,17 @@ class BatchType:
     ) -> list[TransferType]:
         return await info.context[
             "transfers_loader"
+        ].load(self.id)
+
+
+
+    @strawberry.field
+    async def anomalies(
+        self, info: strawberry.Info
+    ) -> list[AnomalyType]:
+
+        return await info.context[
+            "anomalies_loader"
         ].load(self.id)
 
 
@@ -159,4 +320,7 @@ class PharmaGraphQLView(AsyncGraphQLView):
             "readings_loader": DataLoader(load_fn=load_readings),
             "batches_loader": DataLoader(load_fn=load_batches),
             "transfers_loader": DataLoader(load_fn=load_transfers),
+            "anomalies_loader": DataLoader(load_fn=load_anomalies),
+            "agent_executions_loader": DataLoader(load_fn=load_agent_executions),
+            "zk_receipts_loader": DataLoader(load_fn=load_zk_receipts),
         }

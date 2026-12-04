@@ -85,7 +85,7 @@ class GS1BarcodeAndLotVerifierSkill:
 
             return result
 
-        expired = batch.expiry_date < reference
+        expired = batch.expiry_date <= reference
 
         result.update({
             "batch_id": batch.pk,

@@ -119,6 +119,15 @@ class AnomalyAndForecastEvent(models.Model):
 
 
 class AgentLoopExecution(models.Model):
+
+    anomaly_event = models.ForeignKey(
+        "AnomalyAndForecastEvent",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="agent_executions",
+    )
+
     thread_id = models.CharField(max_length=64, db_index=True)
     trigger_source = models.CharField(max_length=64)
     darja_transcript = models.TextField(blank=True)

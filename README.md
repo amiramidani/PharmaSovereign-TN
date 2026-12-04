@@ -66,3 +66,12 @@ python simulator\tunisian_simulator.py
 
 See the delivery guide for startup commands,
 evaluation results, limitations and handover notes.
+
+
+## Weeks 1 and 2 - Complementary corrections
+
+See [the corrections and technical handover guide](docs/WEEK1_WEEK2_CORRECTIONS.md).
+
+This document explains the additional API, GraphQL,
+Agent Skills, simulator and integration improvements
+completed before Week 3.
