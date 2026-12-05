@@ -27,21 +27,12 @@ Secrets are read from `.env` (see `.env.example`).
 - gRPC: `protos/tunisovereign.proto`, server on port 50051, fed by `simulator/tunisian_simulator.py`
 
 ## Run locally
-```
-copy .env.example .env
-docker compose up -d db redis anvil-blockchain n8n-boundary
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-python backend\manage.py migrate
-python backend\manage.py runserver
-python grpc_service\server.py
-python simulator\tunisian_simulator.py
-```
 
-## Status
-- Week 1: models, JWT roles, REST, GraphQL, gRPC + simulator (done)
+Use the Docker-based fresh installation guide below.
 
+Project branches must be cloned with their Solidity dependency:
+
+    git submodule update --init contracts/lib/openzeppelin-contracts
 
 ## PharmaSovereign-TN - Weeks 1 and 2
 
@@ -138,3 +129,91 @@ Retraining is not required for the standard demonstration.
        docker compose run --rm --no-deps backend python backend/manage.py test tunisovereign_core.test_pharma_bootstrap --noinput
 
 These tests use a separate Django test database.
+
+
+## Week 3 - Agent and blockchain
+
+Implemented components:
+
+- Multilingual Ollama Qwen 2.5 3B pharmaceutical agent.
+- Cyclic LangGraph with bounded MCP retry.
+- Emergency Rebalancing Planner for synthetic scenarios.
+- Pharmaceutical policy and scoped data access.
+- Persistent PostgreSQL human approval checkpoints.
+- Administrative intent-to-custody binding.
+- SHA-256 commitments and verified blockchain receipts.
+- Transaction reservation, monitoring and recovery.
+- Administrative audit events.
+- Secure agent and anchor REST APIs.
+- Separately validated ERC-1155 digital custody extension.
+
+### Week 3 documentation
+
+- [Technical delivery and handover](docs/WEEK3_DELIVERY.md)
+- [Updated domain model](docs/uml/01_class_diagram.md)
+- [Agent workflow](docs/uml/04_week3_agent_workflow.md)
+- [Blockchain and approval sequences](docs/uml/05_week3_blockchain_sequence.md)
+- [ERC-1155 demonstration evidence](reports/week3_erc1155_demo.json)
+
+### Local LLM
+
+Install Ollama on the host:
+
+    ollama pull qwen2.5:3b
+
+Configure the backend environment:
+
+    OLLAMA_BASE_URL=http://host.docker.internal:11434
+    OLLAMA_MODEL=qwen2.5:3b
+
+Do not commit .env or private commitment secrets.
+
+### Agent endpoints
+
+- POST /api/v1/pharma-agent/
+- POST /api/v1/darja-intent/
+- GET and POST /api/v1/anchor-requests/
+- Administrative review, start, approve, reject, resume,
+  submit and monitor actions.
+- GET /api/v1/zk-receipts/
+
+Example authenticated agent payload:
+
+```json
+{
+    "text": "Thabetli stock GTIN 00000009000018 fi Sfax",
+    "synthetic": true,
+    "as_of": "2025-12-30",
+    "enable_rebalancing": false
+}
+```
+
+Synthetic mode requires national administrator access.
+
+### Solidity validation
+
+    git submodule update --init contracts/lib/openzeppelin-contracts
+    bash scripts/test_pharma_solidity.sh
+
+The combined Solidity suite contains 29 tests.
+
+### Important limitations
+
+The operational blockchain workflow uses PharmaSovereignLedger.
+PharmaCustodyToken was demonstrated separately on an isolated
+Anvil network and is not yet integrated with the operational
+Django custody path.
+
+The cryptographic mechanism is a salted SHA-256 commitment,
+not a generated zero-knowledge proof.
+
+Insufficient pharmaceutical evidence blocks operational
+blockchain submission.
+
+Never replay historical transfers as new operations.
+
+Do not use docker compose down -v to troubleshoot this project.
+Preserve PostgreSQL and Anvil persistent volumes.
+
+See the Week 3 delivery report for detailed results,
+fresh-environment requirements and Week 4 handover notes.

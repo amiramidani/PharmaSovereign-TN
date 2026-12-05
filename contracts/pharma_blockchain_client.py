@@ -143,7 +143,7 @@ class PharmaBlockchainClient:
             raw
         ).call()
 
-    def anchor(self, commitment):
+    def submit_anchor(self, commitment):
 
         raw = validate_commitment(commitment)
 
@@ -164,10 +164,65 @@ class PharmaBlockchainClient:
             .transact({"from": self.sender})
         )
 
+        return Web3.to_hex(tx_hash)
+
+
+    def anchor(self, commitment):
+
+        """Compatibility wrapper for synchronous anchoring."""
+
+        tx_hash = self.submit_anchor(commitment)
+
         return self.verify_receipt(
             commitment,
             tx_hash,
         )
+
+    def recover_anchor(self, commitment):
+
+        raw = validate_commitment(commitment)
+
+        if not self.is_anchored(commitment):
+            return None
+
+        events = self.contract.events.CustodyAnchored().get_logs(
+            from_block=0,
+            to_block="latest",
+            argument_filters={
+                "commitmentHash": raw,
+            },
+        )
+
+        if len(events) != 1:
+            raise RuntimeError(
+                "Expected exactly one custody anchor event"
+            )
+
+        event = events[0]
+
+        if event.get("removed", False):
+            raise RuntimeError("Removed blockchain event")
+
+        tx_hash = Web3.to_hex(
+            event["transactionHash"]
+        )
+
+        result = self.verify_receipt(
+            commitment,
+            tx_hash,
+        )
+
+        if result["is_verified_on_chain"] is not True:
+            raise RuntimeError(
+                "Recovered receipt is not verified"
+            )
+
+        if result["tx_hash"] != tx_hash:
+            raise RuntimeError(
+                "Recovered transaction mismatch"
+            )
+
+        return result
 
     def verify_receipt(self, commitment, tx_hash):
 

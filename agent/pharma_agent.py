@@ -1,6 +1,7 @@
 from typing import TypedDict
 
 from langgraph.graph import StateGraph, START, END
+from langgraph.types import interrupt
 
 from agent.pharma_llm import PharmaLLM
 from agent.pharma_recommendation import generate_recommendation
@@ -22,6 +23,9 @@ class PharmaAgentState(TypedDict, total=False):
     retryable_context_error: bool
     rebalancing: dict
     rebalancing_status: str
+    anchor_request_id: int
+    anchor_inspection: dict
+    anchor_route: str
 
 
 def build_pharma_agent(
@@ -30,6 +34,8 @@ def build_pharma_agent(
     context_service=None,
     rebalancing_service=None,
     safety_service=None,
+    anchor_inspector=None,
+    pause_for_approval=False,
 ):
 
     llm = llm if llm is not None else PharmaLLM()
@@ -341,6 +347,90 @@ def build_pharma_agent(
                 ],
             }
 
+    def inspect_anchor(state):
+
+        result = anchor_inspector(
+            state["anchor_request_id"]
+        )
+
+        return {
+            "anchor_inspection": result,
+            "status": result["status"],
+            "action_executed": False,
+            "requires_human_review": (
+                result["requires_human_approval"]
+            ),
+            "trace": ["ANCHOR_INSPECTION"],
+        }
+
+    def wait_for_anchor_approval(state):
+
+        if state["anchor_inspection"]["requires_human_approval"]:
+
+            acknowledgement = interrupt({
+                "type": "HUMAN_APPROVAL_REQUIRED",
+                "request_id": state["anchor_request_id"],
+            })
+
+            if acknowledgement != "RECHECK_DATABASE":
+                raise ValueError("Invalid resume acknowledgement")
+
+        result = anchor_inspector(
+            state["anchor_request_id"]
+        )
+
+        if result["requires_human_approval"]:
+            raise PermissionError(
+                "Persisted human decision required"
+            )
+
+        return {
+            "anchor_inspection": result,
+            "status": result["status"],
+            "requires_human_review": False,
+            "action_executed": False,
+            "trace": state["trace"] + [
+                "HUMAN_DECISION_RECHECKED"
+            ],
+        }
+
+    def route_anchor(state):
+
+        result = state["anchor_inspection"]
+
+        if result["requires_human_approval"]:
+            return "awaiting_approval"
+
+        if result["requires_reconciliation"]:
+            return "reconciliation_required"
+
+        if result["anchor_candidate"]:
+            return "anchor_candidate"
+
+        if result["status"] == "ANCHORED":
+            return "already_anchored"
+
+        return "blocked"
+
+    def anchor_decision(state):
+
+        decision = route_anchor(state)
+
+        return {
+            "anchor_route": decision,
+            "action_executed": False,
+            "trace": state["trace"] + [
+                "ANCHOR_ROUTE_" + decision.upper()
+            ],
+        }
+
+    def entry_route(state):
+
+        if "anchor_request_id" in state:
+            return "anchor_inspection"
+
+        return "intake"
+
     graph = StateGraph(PharmaAgentState)
 
     graph.add_node("intake", intake)
@@ -349,7 +439,64 @@ def build_pharma_agent(
     graph.add_node("human_review", human_review)
     graph.add_node("ready", ready)
 
-    graph.add_edge(START, "intake")
+    if anchor_inspector is not None:
+
+        graph.add_node(
+            "anchor_inspection",
+            inspect_anchor,
+        )
+
+        graph.add_node(
+            "anchor_decision",
+            anchor_decision,
+        )
+
+        graph.add_conditional_edges(
+            START,
+            entry_route,
+            {
+                "intake": "intake",
+                "anchor_inspection": "anchor_inspection",
+            },
+        )
+
+        if pause_for_approval:
+
+            if checkpointer is None:
+                raise ValueError(
+                    "Persistent checkpointer required"
+                )
+
+            graph.add_node(
+                "wait_for_anchor_approval",
+                wait_for_anchor_approval,
+            )
+
+            graph.add_edge(
+                "anchor_inspection",
+                "wait_for_anchor_approval",
+            )
+
+            graph.add_edge(
+                "wait_for_anchor_approval",
+                "anchor_decision",
+            )
+
+        else:
+
+            graph.add_edge(
+                "anchor_inspection",
+                "anchor_decision",
+            )
+
+        graph.add_edge(
+            "anchor_decision",
+            END,
+        )
+
+    else:
+
+        graph.add_edge(START, "intake")
     graph.add_edge("intake", "validate")
 
     graph.add_conditional_edges(

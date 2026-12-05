@@ -8,3 +8,12 @@ venv
 *.pyo
 .DS_Store
 .pytest_cache
+
+# Local deployment and private backup files
+**/*.local.json
+**/*.env.local
+**/*.pem
+**/*.key
+**/*.dump
+**/*.p12
+**/*.pfx

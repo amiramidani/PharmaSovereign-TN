@@ -294,3 +294,142 @@ def run_secure_agent(
         )
 
     return result
+
+
+def run_secure_anchor_review(
+    user,
+    request_id,
+    *,
+    checkpointer=None,
+):
+    """Review a persisted anchor request without executing it."""
+
+    from agent.pharma_anchor_guard import inspect_anchor_request
+
+    from tunisovereign_core.pharma_anchor_service import (
+        require_administrator,
+    )
+
+    actor = require_administrator(user)
+
+    if type(request_id) is not int or request_id <= 0:
+        raise ValueError("Invalid anchor request identifier")
+
+    def authorized_inspection(identifier):
+
+        current_actor = require_administrator(actor)
+
+        return inspect_anchor_request(
+            current_actor,
+            identifier,
+        )
+
+    graph = build_pharma_agent(
+        anchor_inspector=authorized_inspection,
+        checkpointer=checkpointer,
+    )
+
+    graph_input = {
+        "anchor_request_id": request_id,
+    }
+
+    if checkpointer is None:
+
+        result = graph.invoke(graph_input)
+
+    else:
+
+        from agent.pharma_checkpoint import anchor_thread_id
+
+        config = {
+            "configurable": {
+                "thread_id": anchor_thread_id(
+                    actor.pk,
+                    request_id,
+                ),
+            },
+        }
+
+        result = graph.invoke(
+            graph_input,
+            config=config,
+        )
+
+    require_administrator(actor)
+
+    result["action_executed"] = False
+
+    return result
+
+
+def decide_secure_anchor_request(user, request_id, decision):
+    """Persist an explicit human decision and review the graph."""
+
+    from django.db import transaction
+
+    from tunisovereign_core.pharma_anchor_service import (
+        require_administrator,
+        approve_anchor_request,
+        reject_anchor_request,
+    )
+
+    actor = require_administrator(user)
+
+    if type(request_id) is not int or request_id <= 0:
+        raise ValueError("Invalid anchor request identifier")
+
+    if decision not in ("APPROVE", "REJECT"):
+        raise ValueError("Explicit human decision required")
+
+    with transaction.atomic():
+
+        if decision == "APPROVE":
+            request = approve_anchor_request(
+                actor,
+                request_id,
+            )
+
+        else:
+            request = reject_anchor_request(
+                actor,
+                request_id,
+            )
+
+        result = run_secure_anchor_review(
+            actor,
+            request.pk,
+        )
+
+        if result.get("action_executed") is not False:
+            raise RuntimeError(
+                "Unexpected blockchain execution"
+            )
+
+        result["human_decision"] = decision
+
+        return result
+
+
+def run_persistent_anchor_review(user, request_id):
+    """Review an anchor request with persistent graph checkpoints."""
+
+    from agent.pharma_checkpoint import (
+        pharma_checkpoint_store,
+    )
+
+    from tunisovereign_core.pharma_anchor_service import (
+        require_administrator,
+    )
+
+    actor = require_administrator(user)
+
+    if type(request_id) is not int or request_id <= 0:
+        raise ValueError("Invalid anchor request identifier")
+
+    with pharma_checkpoint_store() as saver:
+
+        return run_secure_anchor_review(
+            actor,
+            request_id,
+            checkpointer=saver,
+        )

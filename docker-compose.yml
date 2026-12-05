@@ -36,8 +36,6 @@ services:
       - "0.0.0.0"
       - "--port"
       - "8545"
-      - "--block-time"
-      - "2"
       - "--chain-id"
       - "31337"
       - "--state"
@@ -78,11 +76,14 @@ services:
     volumes:
       - ./artifacts:/app/artifacts:ro
       - ./reports:/app/reports:ro
+      - ./contracts/out:/app/contracts/out:ro
+      - ./contracts/deployments:/app/contracts/deployments:ro
     command: python backend/manage.py runserver 0.0.0.0:8000
     env_file:
       - .env
     environment:
       POSTGRES_HOST: db
+      PYTHONPATH: /app:/app/backend:/app/grpc_service
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:

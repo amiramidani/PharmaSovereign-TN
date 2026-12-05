@@ -88,6 +88,22 @@ def prepare_anchor_request(
     if transfer.from_node_id == transfer.to_node_id:
         raise ValueError("Invalid custody transfer")
 
+    intent = execution.parsed_intent_json
+
+    if not isinstance(intent, dict):
+        raise ValueError("Invalid agent execution intent")
+
+    if intent.get("intent") != "REQUEST_TRANSFER":
+        raise ValueError("Agent execution is not a transfer request")
+
+    execution_transfer_id = intent.get("transfer_id")
+
+    if (
+        type(execution_transfer_id) is not int
+        or execution_transfer_id != transfer.pk
+    ):
+        raise ValueError("Agent execution transfer mismatch")
+
     request, created = (
         CustodyAnchorRequest.objects.get_or_create(
             transfer=transfer,
@@ -117,6 +133,41 @@ def approve_anchor_request(user, request_id):
 
     if request.status != CustodyAnchorRequest.Status.PENDING:
         raise ValueError("Request is not pending")
+
+    execution = AgentLoopExecution.objects.select_for_update().get(
+        pk=request.agent_execution_id
+    )
+
+    transfer = CustodyTransfer.objects.select_for_update().get(
+        pk=request.transfer_id
+    )
+
+    batch = transfer.batch.__class__.objects.select_for_update().get(
+        pk=transfer.batch_id
+    )
+
+    intent = execution.parsed_intent_json
+
+    if not isinstance(intent, dict):
+        raise ValueError("Invalid agent execution intent")
+
+    if intent.get("intent") != "REQUEST_TRANSFER":
+        raise PermissionError("Transfer intent required")
+
+    if (
+        type(intent.get("transfer_id")) is not int
+        or intent["transfer_id"] != transfer.pk
+    ):
+        raise ValueError("Agent execution transfer mismatch")
+
+    if transfer.from_node_id == transfer.to_node_id:
+        raise ValueError("Invalid custody transfer")
+
+    if batch.expiry_date <= timezone.localdate():
+        raise ValueError("Expired or expiring medicine batch")
+
+    if batch.current_node_id != transfer.from_node_id:
+        raise ValueError("Batch custody location mismatch")
 
     salt = derive_private_salt(
         request.transfer_id

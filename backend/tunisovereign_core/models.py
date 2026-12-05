@@ -318,3 +318,63 @@ class CustodyAnchorRequest(models.Model):
                 fields=["status", "created_at"]
             )
         ]
+
+
+class CustodyAnchorAuditEvent(models.Model):
+    """Administrative anchor audit event."""
+
+    class Phase(models.TextChoices):
+        STARTED = "STARTED", "Operation started"
+        FINISHED = "FINISHED", "Operation finished"
+
+    correlation_id = models.UUIDField(
+        db_index=True
+    )
+
+    actor_id = models.PositiveBigIntegerField(
+        db_index=True
+    )
+
+    request_id = models.PositiveBigIntegerField(
+        null=True,
+        blank=True,
+        db_index=True,
+    )
+
+    operation = models.CharField(
+        max_length=24
+    )
+
+    phase = models.CharField(
+        max_length=8,
+        choices=Phase.choices,
+    )
+
+    http_status = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    class Meta:
+
+        ordering = ["-created_at", "-pk"]
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=["correlation_id", "phase"],
+                name="unique_anchor_audit_phase",
+            )
+        ]
+
+        indexes = [
+            models.Index(
+                fields=["actor_id", "created_at"]
+            ),
+            models.Index(
+                fields=["operation", "created_at"]
+            ),
+        ]

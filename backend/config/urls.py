@@ -16,7 +16,12 @@ from tunisovereign_core.api_rest import (
 from tunisovereign_core.auth_api import LoginView, RegisterView
 from tunisovereign_core.schema_graphql import PharmaGraphQLView, schema
 
+from tunisovereign_core.pharma_anchor_api import (
+    PharmaAnchorRequestViewSet,
+)
+
 router = DefaultRouter()
+
 router.register("pharmacy-nodes", PharmacyNodeViewSet)
 router.register("batches", MedicineBatchViewSet)
 router.register("custody-transfers", CustodyTransferViewSet)
@@ -24,7 +29,17 @@ router.register("readings", ColdChainReadingViewSet)
 router.register("anomalies", AnomalyEventViewSet)
 router.register("zk-receipts", ZKReceiptViewSet)
 
+router.register(
+    "anchor-requests",
+    PharmaAnchorRequestViewSet,
+    basename="pharma-anchor-request",
+)
+
+
+from tunisovereign_core.pharma_agent_api import PharmaAgentView
+
 urlpatterns = [
+    path("api/v1/pharma-agent/", PharmaAgentView.as_view()),
     path("api/v1/darja-intent/", DarjaIntentView.as_view()),
     path("admin/", admin.site.urls),
     path("api/auth/register/", RegisterView.as_view()),
