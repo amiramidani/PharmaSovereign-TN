@@ -236,3 +236,85 @@ class MedicineInventorySnapshot(models.Model):
             f"{self.pharmacy_node.name} | "
             f"{self.gtin} | {self.date}"
         )
+
+class CustodyAnchorRequest(models.Model):
+
+    class Status(models.TextChoices):
+        PENDING = "PENDING", "Pending human approval"
+        APPROVED = "APPROVED", "Approved"
+        SUBMITTED = "SUBMITTED", "Blockchain submitted"
+        ANCHORED = "ANCHORED", "Blockchain verified"
+        REJECTED = "REJECTED", "Rejected"
+        ERROR = "ERROR", "Requires reconciliation"
+
+    transfer = models.OneToOneField(
+        CustodyTransfer,
+        on_delete=models.PROTECT,
+        related_name="anchor_request",
+    )
+
+    agent_execution = models.OneToOneField(
+        AgentLoopExecution,
+        on_delete=models.PROTECT,
+        related_name="custody_anchor_request",
+    )
+
+    approved_by = models.ForeignKey(
+        StakeholderUser,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="approved_custody_anchors",
+    )
+
+    status = models.CharField(
+        max_length=16,
+        choices=Status.choices,
+        default=Status.PENDING,
+        db_index=True,
+    )
+
+    commitment_hash = models.CharField(
+        max_length=66,
+        unique=True,
+        null=True,
+        blank=True,
+    )
+
+    tx_hash = models.CharField(
+        max_length=66,
+        unique=True,
+        null=True,
+        blank=True,
+    )
+
+    contract_address = models.CharField(
+        max_length=42,
+        blank=True,
+    )
+
+    chain_id = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+    )
+
+    approved_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True,
+    )
+
+    class Meta:
+
+        indexes = [
+            models.Index(
+                fields=["status", "created_at"]
+            )
+        ]

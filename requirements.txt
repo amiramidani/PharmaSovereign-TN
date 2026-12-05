@@ -29,3 +29,9 @@ matplotlib==3.10.8
 joblib==1.6.0
 scipy==1.18.1
 threadpoolctl==3.8.0
+
+# Week 3 - Agent and persistent checkpoints
+groq==1.7.0
+langchain-groq==1.2.1
+langgraph-checkpoint-postgres==3.2.1
+psycopg-pool==3.3.3

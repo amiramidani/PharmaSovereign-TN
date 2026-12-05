@@ -14,9 +14,40 @@ services:
     ports:
       - "127.0.0.1:6379:6379"
 
-  anvil-blockchain:
+  anvil-state-init:
     image: ghcr.io/foundry-rs/foundry:latest
-    entrypoint: ["anvil", "--host", "0.0.0.0", "--port", "8545", "--block-time", "2"]
+    user: "0:0"
+    entrypoint:
+      - sh
+      - -c
+      - "chown 1000:1000 /anvil-data && chmod 750 /anvil-data"
+    volumes:
+      - pharma_anvil_state:/anvil-data
+    restart: "no"
+
+  anvil-blockchain:
+    depends_on:
+      anvil-state-init:
+        condition: service_completed_successfully
+    image: ghcr.io/foundry-rs/foundry:latest
+    entrypoint:
+      - anvil
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8545"
+      - "--block-time"
+      - "2"
+      - "--chain-id"
+      - "31337"
+      - "--state"
+      - "/anvil-data/state.json"
+      - "--state-interval"
+      - "30"
+      - "--preserve-historical-states"
+    stop_grace_period: 60s
+    volumes:
+      - pharma_anvil_state:/anvil-data
     ports:
       - "127.0.0.1:8545:8545"
 
@@ -73,3 +104,6 @@ services:
     depends_on:
       - db
       - redis
+
+volumes:
+  pharma_anvil_state:
