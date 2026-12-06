@@ -1,7 +1,11 @@
+import os
+from getpass import getpass
 import requests
 
 BASE = "http://127.0.0.1:8000"
-PASSWORD = "PharmaDemo2026!Local"
+PASSWORD = os.environ.get("PHARMA_DEMO_PASSWORD") or getpass("Local demo password: ")
+if not PASSWORD:
+    raise SystemExit("Demo password required")
 
 accounts = [
     ("demo_pharmacist", "PHARMACIST", 1),

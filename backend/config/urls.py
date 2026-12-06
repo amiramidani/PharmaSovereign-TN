@@ -38,8 +38,12 @@ router.register(
 
 from tunisovereign_core.pharma_agent_api import PharmaAgentView
 
+from tunisovereign_core.pharma_transfer_proposal import ProposalView, ProposalDecisionView
+
 urlpatterns = [
     path("api/v1/pharma-agent/", PharmaAgentView.as_view()),
+    path("api/v1/transfer-proposals/", ProposalView.as_view()),
+    path("api/v1/transfer-proposals/<int:execution_id>/decision/", ProposalDecisionView.as_view()),
     path("api/v1/darja-intent/", DarjaIntentView.as_view()),
     path("admin/", admin.site.urls),
     path("api/auth/register/", RegisterView.as_view()),

@@ -435,80 +435,81 @@ class PharmaAPITests(TransactionTestCase):
 
     def test_09_custody_transfer(self):
 
-        client = self.client_for(self.pharmacist)
-
-        response = client.post(
-            "/api/v1/custody-transfers/",
-            {
-                "batch": self.batch_b.pk,
-                "from_node": str(self.node_b.pk),
-                "to_node": str(self.node_a.pk),
-            },
-            format="json",
-        )
-
-        self.assertEqual(response.status_code, 403)
-
         payload = {
             "batch": self.batch_a.pk,
             "from_node": str(self.node_a.pk),
             "to_node": str(self.node_b.pk),
         }
 
-        response = client.post(
-            "/api/v1/custody-transfers/",
-            payload,
-            format="json",
+        initial_count = CustodyTransfer.objects.count()
+
+        for user in (
+            self.pharmacist,
+            self.admin,
+            self.auditor,
+        ):
+            with self.subTest(role=user.role):
+
+                client = self.client_for(user)
+
+                response = client.post(
+                    "/api/v1/custody-transfers/",
+                    payload,
+                    format="json",
+                )
+
+                self.assertEqual(
+                    response.status_code,
+                    403,
+                    response.content,
+                )
+
+                self.batch_a.refresh_from_db()
+
+                self.assertEqual(
+                    self.batch_a.current_node_id,
+                    self.node_a.pk,
+                )
+
+                self.assertEqual(
+                    self.batch_a.assigned_governorate,
+                    "Tunis",
+                )
+
+                self.assertEqual(
+                    CustodyTransfer.objects.count(),
+                    initial_count,
+                )
+
+        historical_transfer = CustodyTransfer.objects.create(
+            batch=self.batch_a,
+            from_node=self.node_b,
+            to_node=self.node_a,
         )
-
-        self.assertEqual(
-            response.status_code,
-            201,
-            response.content,
-        )
-
-        self.batch_a.refresh_from_db()
-
-        self.assertEqual(
-            self.batch_a.current_node_id,
-            self.node_b.pk,
-        )
-
-        self.assertEqual(
-            self.batch_a.assigned_governorate,
-            "Sfax",
-        )
-
-        self.assertEqual(
-            CustodyTransfer.objects.filter(
-                batch=self.batch_a
-            ).count(),
-            1,
-        )
-
-        response = client.post(
-            "/api/v1/custody-transfers/",
-            payload,
-            format="json",
-        )
-
-        self.assertIn(response.status_code, (400, 403))
 
         admin_client = self.client_for(self.admin)
 
-        transfer = CustodyTransfer.objects.get(
-            batch=self.batch_a
+        url = (
+            f"/api/v1/custody-transfers/"
+            f"{historical_transfer.pk}/"
         )
 
-        response = admin_client.delete(
-            f"/api/v1/custody-transfers/{transfer.pk}/"
-        )
+        response = admin_client.get(url)
+        self.assertEqual(response.status_code, 200)
 
+        response = admin_client.delete(url)
         self.assertEqual(response.status_code, 405)
 
-        print("[PASS] Custody transfer and holder update")
-        print("[PASS] Unauthorized and repeated transfer rejected")
-        print("[PASS] Custody audit trail protected from deletion")
+        self.assertTrue(
+            CustodyTransfer.objects.filter(
+                pk=historical_transfer.pk
+            ).exists()
+        )
+
+        print("[PASS] Direct custody transfer blocked")
+        print("[PASS] Pharmacist and admin bypass prevented")
+        print("[PASS] Batch holder preserved")
+        print("[PASS] Historical custody audit preserved")
 
     def test_10_graphql_nested_data(self):
 
@@ -635,3 +636,164 @@ class PharmaAPITests(TransactionTestCase):
         self.assertEqual(data["pharmacyNodes"], [])
 
         print("[PASS] GraphQL geographic filter cannot bypass permissions")
+
+
+    def test_12_agentic_barcode_scan(self):
+
+        from unittest.mock import patch
+
+        from .models import (
+            AgentLoopExecution,
+            OnChainZKReceipt,
+        )
+
+        client = self.client_for(self.pharmacist)
+        endpoint = "/api/v1/batches/scan/"
+
+        payload = {
+            "gtin": self.gtin,
+            "lot_number": self.batch_a.lot_number,
+        }
+
+        initial_executions = AgentLoopExecution.objects.count()
+        initial_transfers = CustodyTransfer.objects.count()
+        initial_receipts = OnChainZKReceipt.objects.count()
+
+        # GET remains read-only.
+        response = client.get(endpoint, payload)
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertEqual(
+            AgentLoopExecution.objects.count(),
+            initial_executions,
+        )
+
+        # Mock the external MCP boundary only.
+        # The secure graph and RBAC remain active.
+        with patch(
+            "agent.pharma_mcp_client.PharmaMCPClient.call",
+            return_value={
+                "registered": True,
+                "batch_id": str(self.batch_a.pk),
+                "gtin": self.gtin,
+                "lot_number": self.batch_a.lot_number,
+                "governorate": "Tunis",
+                "expiry_date": self.batch_a.expiry_date.isoformat(),
+            },
+        ) as mcp:
+
+            invalid = client.post(
+                endpoint,
+                {"gtin": "123", "lot_number": "INVALID"},
+                format="json",
+            )
+
+            self.assertEqual(invalid.status_code, 400)
+
+            forbidden = client.post(
+                endpoint,
+                {
+                    "gtin": self.gtin,
+                    "lot_number": self.batch_b.lot_number,
+                },
+                format="json",
+            )
+
+            self.assertEqual(forbidden.status_code, 404)
+
+            unknown = client.post(
+                endpoint,
+                {
+                    "gtin": self.gtin,
+                    "lot_number": "UNKNOWN-LOT",
+                },
+                format="json",
+            )
+
+            self.assertEqual(unknown.status_code, 404)
+
+            mcp.assert_not_called()
+
+            self.assertEqual(
+                AgentLoopExecution.objects.count(),
+                initial_executions,
+            )
+
+            response = client.post(
+                endpoint,
+                payload,
+                format="json",
+            )
+
+            self.assertEqual(
+                response.status_code,
+                201,
+                response.content,
+            )
+
+            body = response.json()
+
+            self.assertTrue(body["registered"])
+            self.assertFalse(body["expired"])
+            self.assertFalse(body["blockchain_verified"])
+            self.assertFalse(body["action_executed"])
+
+            self.assertEqual(
+                body["parsed_intent"]["intent"],
+                "VERIFY_BATCH",
+            )
+
+            self.assertEqual(
+                body["parsed_intent"]["gtin"],
+                self.gtin,
+            )
+
+            self.assertEqual(
+                body["parsed_intent"]["lot_number"],
+                self.batch_a.lot_number,
+            )
+
+            self.assertIn(
+                "verify_medicine_batch",
+                body["mcp_tools_invoked"],
+            )
+
+            mcp.assert_called_once()
+
+            execution = AgentLoopExecution.objects.get(
+                pk=body["execution_id"]
+            )
+
+            self.assertEqual(
+                execution.trigger_source,
+                "GS1_SCAN_REST",
+            )
+
+        self.assertEqual(
+            AgentLoopExecution.objects.count(),
+            initial_executions + 1,
+        )
+
+        self.batch_a.refresh_from_db()
+
+        self.assertEqual(
+            self.batch_a.current_node_id,
+            self.node_a.pk,
+        )
+
+        self.assertEqual(
+            CustodyTransfer.objects.count(),
+            initial_transfers,
+        )
+
+        self.assertEqual(
+            OnChainZKReceipt.objects.count(),
+            initial_receipts,
+        )
+
+        print("[PASS] Agentic GS1 scan")
+        print("[PASS] MCP tool invocation")
+        print("[PASS] GS1 audit trace")
+        print("[PASS] Invalid and unauthorized scans rejected")
+        print("[PASS] No custody or blockchain modification")

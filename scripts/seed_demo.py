@@ -2,7 +2,9 @@ from datetime import timedelta
 from pathlib import Path
 from uuid import UUID
 import csv
-from django.db import transaction
+import os
+import secrets
+from django.db import connection, transaction
 from django.utils import timezone
 from tunisovereign_core.models import (
     StakeholderUser,
@@ -105,7 +107,19 @@ with transaction.atomic():
         )
 
         if created:
-            user.set_password("PharmaDemo2026!Local")
+            password = os.environ.get("PHARMA_DEMO_PASSWORD")
+            if not password:
+                with connection.cursor() as cursor:
+                    cursor.execute("SELECT current_database()")
+                    database = cursor.fetchone()[0]
+                if database != "test_tunisovereign_db":
+                    raise RuntimeError(
+                        "Set PHARMA_DEMO_PASSWORD before creating demo accounts"
+                    )
+                password = secrets.token_urlsafe(32)
+            if len(password) < 16:
+                raise ValueError("Demo password must contain at least 16 characters")
+            user.set_password(password)
             user.save()
 
     # Creation des lots fictifs

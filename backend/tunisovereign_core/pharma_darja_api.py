@@ -1,11 +1,9 @@
-from uuid import uuid4
-
 from rest_framework import serializers, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 
-from .models import AgentLoopExecution, StakeholderUser
+from .models import StakeholderUser
 from .permissions import HasRole
 from .pharma_darja import DarjaPharmaIntentParserSkill
 
@@ -64,17 +62,6 @@ class DarjaIntentView(APIView):
 
         user = request.user
 
-        # Store authenticated scope, not scope claimed by the text.
-        parsed["request_scope"] = {
-            "user_id": str(user.pk),
-            "role": user.role,
-            "governorate": user.governorate,
-            "pharmacy_node_id": (
-                str(user.pharmacy_node_id)
-                if user.pharmacy_node_id else None
-            ),
-        }
-
         if user.role == StakeholderUser.Role.PHARMACIST:
 
             if not user.pharmacy_node_id:
@@ -92,30 +79,14 @@ class DarjaIntentView(APIView):
                     status=status.HTTP_403_FORBIDDEN,
                 )
 
-        parsed["processing_status"] = "INTAKE_ONLY"
+        from .pharma_agent_api import execute_pharma_agent
 
-        execution = AgentLoopExecution.objects.create(
-            thread_id=uuid4().hex,
-            trigger_source="DARJA_REST_INTAKE",
-            darja_transcript=text,
-            parsed_intent_json=parsed,
-            mcp_tools_invoked=[],
-            skills_executed=[
-                DarjaPharmaIntentParserSkill.skill_name
-            ],
-            final_recommendation=(
-                "Intent recorded. Agent execution pending."
-            ),
-            confidence_score=0.0,
-        )
-
-        return Response(
+        return execute_pharma_agent(
+            request,
             {
-                "execution_id": execution.pk,
-                "thread_id": execution.thread_id,
-                "parsed_intent": parsed,
-                "status": "INTAKE_ONLY",
-                "action_executed": False,
+                "text": text,
+                "synthetic": False,
+                "as_of": None,
+                "enable_rebalancing": False,
             },
-            status=status.HTTP_201_CREATED,
         )

@@ -14,7 +14,7 @@ from langgraph.checkpoint.postgres import PostgresSaver
 
 
 @contextmanager
-def pharma_checkpoint_store():
+def pharma_checkpoint_store(*, thread_id=None):
 
     database = connections["default"].settings_dict
 
@@ -34,6 +34,16 @@ def pharma_checkpoint_store():
         prepare_threshold=0,
     ) as connection:
 
+        if thread_id is not None:
+            if not isinstance(thread_id, str) or not thread_id:
+                raise ValueError("Invalid checkpoint thread")
+            locked = connection.execute(
+                "SELECT pg_try_advisory_lock(hashtextextended(%s, 0)) AS locked",
+                (thread_id,),
+            ).fetchone()["locked"]
+            if not locked:
+                raise ValueError("Checkpoint workflow already in progress")
+        # PostgreSQL releases the session lock when the connection closes.
         saver = PostgresSaver(connection)
 
         yield saver

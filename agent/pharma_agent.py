@@ -254,6 +254,10 @@ def build_pharma_agent(
 
     def route_after_analysis(state):
 
+        if (state.get("status") == "ANALYSIS_ERROR"
+                and state.get("context_attempts", 0) < 2):
+            return "recheck_evidence"
+
         if (
             rebalancing_service is not None
             and safety_service is not None
@@ -270,6 +274,18 @@ def build_pharma_agent(
             return "rebalancing"
 
         return "end"
+
+    def recheck_evidence(state):
+        # Discard invalid evidence and retrieve it again, without changing
+        # the authenticated intent, scope or execution permissions.
+        return {
+            "context": {},
+            "analysis": {},
+            "mcp_tools_invoked": [],
+            "action_executed": False,
+            "requires_human_review": True,
+            "trace": state["trace"] + ["BUSINESS_EVIDENCE_RECHECK"],
+        }
 
     def rebalancing(state):
 
@@ -546,6 +562,8 @@ def build_pharma_agent(
             "retry_context",
             "retrieve_context",
         )
+        graph.add_node("recheck_evidence", recheck_evidence)
+        graph.add_edge("recheck_evidence", "retrieve_context")
 
         if (
             rebalancing_service is not None
@@ -567,6 +585,7 @@ def build_pharma_agent(
                 route_after_analysis,
                 {
                     "rebalancing": "rebalancing",
+                    "recheck_evidence": "recheck_evidence",
                     "end": END,
                 },
             )
@@ -587,9 +606,9 @@ def build_pharma_agent(
 
         else:
 
-            graph.add_edge(
-                "analyze_context",
-                END,
+            graph.add_conditional_edges(
+                "analyze_context", route_after_analysis,
+                {"recheck_evidence": "recheck_evidence", "end": END},
             )
 
     else:

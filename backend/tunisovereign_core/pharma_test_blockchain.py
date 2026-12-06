@@ -5,6 +5,7 @@ Never use this client in application execution paths.
 """
 
 import json
+import os
 
 from django.db import connection
 from web3 import Web3
@@ -33,9 +34,12 @@ class IsolatedPharmaBlockchainClient(
                 "Isolated Django test database required"
             )
 
+        if os.environ.get("PHARMA_ISOLATED_TEST_RPC", "http://host.docker.internal:18545") not in {"http://host.docker.internal:18545", "http://host.docker.internal:18548"}:
+            raise RuntimeError("Only dedicated test endpoints allowed")
+
         self.w3 = Web3(
             Web3.HTTPProvider(
-                "http://host.docker.internal:18545",
+                os.environ.get("PHARMA_ISOLATED_TEST_RPC", "http://host.docker.internal:18545"),
                 request_kwargs={"timeout": 30},
             )
         )

@@ -1,0 +1,29 @@
+text,intent,split,language,family,source,negation,historical_parser,supervised,qwen,hybrid,clarification,llm_error,seconds
+"bonjour, vérifie le lot et affiche aussi le stock disponible",AMBIGUOUS,test,french,F155,synthetic_template_v1,False,AMBIGUOUS,AMBIGUOUS,CHECK_STOCK,AMBIGUOUS,True,,10.376
+svp vérifie le lot et affiche aussi le stock disponible,AMBIGUOUS,test,french,F155,synthetic_template_v1,False,AMBIGUOUS,AMBIGUOUS,CHECK_STOCK,AMBIGUOUS,True,,2.932
+3aychek thabetli LOT-366 w 9olli ken bech youfa el stock ghodwa,AMBIGUOUS,test,arabizi,F152,synthetic_template_v1,False,AMBIGUOUS,CHECK_SHORTAGE,VERIFY_BATCH,AMBIGUOUS,True,,3.586
+بالله نحب نحول الدوا ونتأكد من الحرارة زادة,AMBIGUOUS,test,arabic,F153,synthetic_template_v1,False,UNKNOWN,AMBIGUOUS,CHECK_COLD_CHAIN,AMBIGUOUS,True,,3.188
+"hello, was the batch LOT-823 exposed to freezing?",CHECK_COLD_CHAIN,test,english,F103,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH,CHECK_COLD_CHAIN,AMBIGUOUS,True,,3.315
+please was the batch LOT-822 exposed to freezing?,CHECK_COLD_CHAIN,test,english,F103,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH,CHECK_COLD_CHAIN,AMBIGUOUS,True,,3.25
+bellehi donne historique des capteurs frigorifiques LOT-816,CHECK_COLD_CHAIN,test,mixed,F102,synthetic_template_v1,False,VERIFY_BATCH,CHECK_COLD_CHAIN,UNKNOWN,AMBIGUOUS,True,,3.396
+3aychek el courant t9atta3 w el vaccin 9a3ed barra LOT-802,CHECK_COLD_CHAIN,test,arabizi,F100,synthetic_template_v1,False,VERIFY_BATCH,CHECK_COLD_CHAIN,CHECK_SHORTAGE,AMBIGUOUS,True,,3.068
+عيشك الناس قاعدة تطلب برشة والدوا قرب يوفى,CHECK_SHORTAGE,test,arabic,F049,synthetic_template_v1,False,UNKNOWN,CHECK_COLD_CHAIN,REQUEST_TRANSFER,AMBIGUOUS,True,,2.942
+"svp ken ma jetch livraison ghodwa, el dwa ykafi?",CHECK_SHORTAGE,test,arabizi,F048,synthetic_template_v1,False,UNKNOWN,CHECK_SHORTAGE,REQUEST_TRANSFER,AMBIGUOUS,True,,3.13
+svp nheb tableau des produits bientôt épuisés fi Sousse,CHECK_SHORTAGE,test,mixed,F050,synthetic_template_v1,False,UNKNOWN,CHECK_STOCK,CHECK_STOCK,CHECK_STOCK,False,,2.872
+bellehi nheb tableau des produits bientôt épuisés fi Monastir,CHECK_SHORTAGE,test,mixed,F050,synthetic_template_v1,False,UNKNOWN,CHECK_STOCK,CHECK_STOCK,CHECK_STOCK,False,,3.171
+svp mezel fama chwaya mel heparine walla lkol tbe3?,CHECK_STOCK,test,arabizi,F022,synthetic_template_v1,False,UNKNOWN,CHECK_SHORTAGE,CHECK_SHORTAGE,AMBIGUOUS,True,,3.617
+"bonjour, donne le niveau du stock restant dans Beja",CHECK_STOCK,test,french,F025,synthetic_template_v1,False,CHECK_STOCK,CHECK_SHORTAGE,CHECK_STOCK,AMBIGUOUS,True,,2.896
+aaychek nheb nechri amoxicilline est ce disponible?,CHECK_STOCK,test,latin,F024,synthetic_template_v1,False,CHECK_STOCK,CHECK_STOCK,CHECK_STOCK,AMBIGUOUS,True,,3.179
+عيشك قداش عنا علبة في الرفوف توا؟,CHECK_STOCK,test,arabic,F023,synthetic_template_v1,False,CHECK_STOCK,CHECK_STOCK,CHECK_STOCK,AMBIGUOUS,True,,2.565
+please move 12 medicine units from this batch LOT-204 00000009000025 to Tozeur,REQUEST_TRANSFER,test,english,F129,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER,REQUEST_TRANSFER,AMBIGUOUS,True,,3.425
+bellehi je demande redistribution vers dépôt Gabes pour LOT-198,REQUEST_TRANSFER,test,mixed,F128,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER,REQUEST_TRANSFER,AMBIGUOUS,True,,2.663
+move 5 medicine units from this batch LOT-203 00000009000018 to Gafsa,REQUEST_TRANSFER,test,english,F129,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER,REQUEST_TRANSFER,AMBIGUOUS,True,,3.536
+svp khalli 12 unités yemchiw l Beja men LOT-183 00000009000025,REQUEST_TRANSFER,test,arabizi,F126,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER,REQUEST_TRANSFER,REQUEST_TRANSFER,False,,3.685
+svp non surtout pas de transfert de LOT-561,UNKNOWN,test,mixed,F180,synthetic_template_v1,True,REQUEST_TRANSFER,UNKNOWN,REQUEST_TRANSFER,AMBIGUOUS,True,,2.442
+mat7awelch el dwa lel depot Ben Arous,UNKNOWN,test,arabizi,F178,synthetic_template_v1,True,UNKNOWN,REQUEST_TRANSFER,CHECK_STOCK,AMBIGUOUS,True,,2.807
+مانيش موافق على نقل الدفعة LOT-553,UNKNOWN,test,arabic,F179,synthetic_template_v1,True,REQUEST_TRANSFER,VERIFY_BATCH,REQUEST_TRANSFER,AMBIGUOUS,True,,2.655
+svp je refuse que le lot LOT-568 soit déplacé,UNKNOWN,test,french,F181,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH,REQUEST_TRANSFER,AMBIGUOUS,True,,2.669
+ما نيش متأكد من تاريخ الصلاحية متاع LOT-625,VERIFY_BATCH,test,arabic,F075,synthetic_template_v1,False,VERIFY_BATCH,CHECK_COLD_CHAIN,CHECK_SHORTAGE,AMBIGUOUS,True,,2.916
+3aychek chrit dwa w nheb net2aked men originalité LOT-620,VERIFY_BATCH,test,arabizi,F074,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH,CHECK_SHORTAGE,AMBIGUOUS,True,,2.648
+"bonjour, est-ce que cette référence 00000009000025 est enregistrée ?",VERIFY_BATCH,test,french,F077,synthetic_template_v1,False,UNKNOWN,UNKNOWN,CHECK_STOCK,AMBIGUOUS,True,,3.095
+svp est-ce que cette référence 00000009000018 est enregistrée ?,VERIFY_BATCH,test,french,F077,synthetic_template_v1,False,UNKNOWN,VERIFY_BATCH,CHECK_STOCK,AMBIGUOUS,True,,2.88

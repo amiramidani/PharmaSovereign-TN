@@ -71,7 +71,9 @@ def run_anchor_approval_workflow(
         request_id,
     )
 
-    with pharma_checkpoint_store() as saver:
+    with pharma_checkpoint_store(
+        thread_id=config["configurable"]["thread_id"],
+    ) as saver:
 
         graph = build_pharma_agent(
             anchor_inspector=authorized_inspection,

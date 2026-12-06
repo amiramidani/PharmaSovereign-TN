@@ -119,6 +119,12 @@ def run_secure_agent(
     enable_rebalancing=False,
 ):
 
+    import os
+
+    if llm is None and os.getenv("PHARMA_DARJA_HYBRID") == "1":
+        from agent.pharma_darja_hybrid import HybridPharmaLLM
+        llm = HybridPharmaLLM()
+
     access = resolve_access(user)
 
     service = AuthorizedContext(

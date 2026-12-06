@@ -18,7 +18,9 @@ class PharmaMCPClient:
         "get_critical_shortages",
     }
 
-    def __init__(self, allowed_node_ids=None):
+    def __init__(self, allowed_node_ids=None, *, timeout_seconds=180):
+
+        self.timeout_seconds = timeout_seconds
 
         self.allowed_node_ids = (
             None if allowed_node_ids is None
@@ -86,6 +88,6 @@ class PharmaMCPClient:
         return asyncio.run(
             asyncio.wait_for(
                 self._call(name, arguments),
-                timeout=180,
+                timeout=self.timeout_seconds,
             )
         )

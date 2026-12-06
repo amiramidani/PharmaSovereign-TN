@@ -99,138 +99,151 @@ class PharmaAgentView(APIView):
 
         data = serializer.validated_data
 
-        user = request.user
+        return execute_pharma_agent(request, data)
 
-        if not user.is_active:
-            return Response(
-                {"detail": "Access denied."},
-                status=status.HTTP_403_FORBIDDEN,
-            )
 
-        if data["synthetic"] and user.role != "NATIONAL_ADMIN":
+def execute_pharma_agent(
+    request,
+    data,
+    *,
+    llm=None,
+    trigger_source="PHARMA_AGENT_REST",
+):
+    """Shared authenticated pharmaceutical execution."""
 
-            return Response(
-                {"detail": "Simulation requires national administrator."},
-                status=status.HTTP_403_FORBIDDEN,
-            )
+    user = request.user
 
-        reference_date = data.get("as_of")
-
-        try:
-
-            access = resolve_access(user)
-
-            result = run_secure_agent(
-                user,
-                data["text"],
-                synthetic=data["synthetic"],
-                as_of=(
-                    reference_date.isoformat()
-                    if reference_date else None
-                ),
-                enable_rebalancing=data["enable_rebalancing"],
-            )
-
-            if resolve_access(user) != access:
-                raise PermissionError("Access changed")
-
-            if result.get("action_executed") is not False:
-                raise RuntimeError("Unexpected agent action")
-
-        except PermissionError:
-
-            return Response(
-                {"detail": "Agent operation not authorized."},
-                status=status.HTTP_403_FORBIDDEN,
-            )
-
-        except Exception as error:
-
-            logger.warning(
-                "Pharmaceutical agent failed: %s",
-                type(error).__name__,
-            )
-
-            return Response(
-                {
-                    "detail": "Agent temporarily unavailable.",
-                    "action_executed": False,
-                },
-                status=status.HTTP_503_SERVICE_UNAVAILABLE,
-            )
-
-        parsed = result.get("parsed_intent") or {}
-
-        allowed_fields = (
-            "intent",
-            "governorates",
-            "gtin",
-            "lot_number",
-            "quantity",
-            "requires_clarification",
-            "requires_human_review",
-            "provider",
-            "model",
+    if not user.is_active:
+        return Response(
+            {"detail": "Access denied."},
+            status=status.HTTP_403_FORBIDDEN,
         )
 
-        public_intent = {
-            key: parsed[key]
-            for key in allowed_fields
-            if key in parsed
-        }
+    if data["synthetic"] and user.role != "NATIONAL_ADMIN":
 
-        public_intent["request_scope"] = {
-            "user_id": str(user.pk),
-            "role": user.role,
-            "governorate": user.governorate,
-            "pharmacy_node_id": (
-                str(user.pharmacy_node_id)
-                if user.pharmacy_node_id else None
+        return Response(
+            {"detail": "Simulation requires national administrator."},
+            status=status.HTTP_403_FORBIDDEN,
+        )
+
+    reference_date = data.get("as_of")
+
+    try:
+
+        access = resolve_access(user)
+
+        result = run_secure_agent(
+            user,
+            data["text"],
+            synthetic=data["synthetic"],
+            as_of=(
+                reference_date.isoformat()
+                if reference_date else None
             ),
-        }
-
-        public_intent["processing_status"] = result.get(
-            "status", "UNKNOWN"
+            enable_rebalancing=data["enable_rebalancing"],
+            **({"llm": llm} if llm is not None else {}),
         )
 
-        public_intent["synthetic"] = data["synthetic"]
+        if resolve_access(user) != access:
+            raise PermissionError("Access changed")
 
-        public_intent["action_executed"] = False
+        if result.get("action_executed") is not False:
+            raise RuntimeError("Unexpected agent action")
 
-        recommendation = str(
-            result.get("recommendation") or ""
+    except PermissionError:
+
+        return Response(
+            {"detail": "Agent operation not authorized."},
+            status=status.HTTP_403_FORBIDDEN,
         )
 
-        tools = result.get("mcp_tools_invoked") or []
+    except Exception as error:
 
-        execution = AgentLoopExecution.objects.create(
-            thread_id=uuid4().hex,
-            trigger_source="PHARMA_AGENT_REST",
-            darja_transcript=data["text"],
-            parsed_intent_json=public_intent,
-            mcp_tools_invoked=tools,
-            skills_executed=result.get("skills_executed") or [],
-            final_recommendation=recommendation,
-            confidence_score=0.0,
+        logger.warning(
+            "Pharmaceutical agent failed: %s",
+            type(error).__name__,
         )
 
         return Response(
             {
-                "execution_id": execution.pk,
-                "thread_id": execution.thread_id,
-                "parsed_intent": public_intent,
-                "status": result.get("status"),
-                "recommendation": recommendation,
-                "mcp_tools_invoked": tools,
-                "analysis": result.get("analysis") or {},
-                "rebalancing": result.get("rebalancing") or {},
-                "policy": result.get("policy") or {},
-                "synthetic": data["synthetic"],
-                "requires_human_review": (
-                    result.get("requires_human_review", False)
-                    or public_intent.get("intent") == "REQUEST_TRANSFER"
-                ),
+                "detail": "Agent temporarily unavailable.",
                 "action_executed": False,
             },
-            status=status.HTTP_201_CREATED,
+            status=status.HTTP_503_SERVICE_UNAVAILABLE,
         )
+
+    parsed = result.get("parsed_intent") or {}
+
+    allowed_fields = (
+        "intent",
+        "governorates",
+        "gtin",
+        "lot_number",
+        "quantity",
+        "requires_clarification",
+        "requires_human_review",
+        "provider",
+        "model",
+    )
+
+    public_intent = {
+        key: parsed[key]
+        for key in allowed_fields
+        if key in parsed
+    }
+
+    public_intent["request_scope"] = {
+        "user_id": str(user.pk),
+        "role": user.role,
+        "governorate": user.governorate,
+        "pharmacy_node_id": (
+            str(user.pharmacy_node_id)
+            if user.pharmacy_node_id else None
+        ),
+    }
+
+    public_intent["processing_status"] = result.get(
+        "status", "UNKNOWN"
+    )
+
+    public_intent["synthetic"] = data["synthetic"]
+
+    public_intent["action_executed"] = False
+
+    recommendation = str(
+        result.get("recommendation") or ""
+    )
+
+    tools = result.get("mcp_tools_invoked") or []
+
+    execution = AgentLoopExecution.objects.create(
+        thread_id=uuid4().hex,
+        trigger_source=trigger_source,
+        darja_transcript=data["text"],
+        parsed_intent_json=public_intent,
+        mcp_tools_invoked=tools,
+        skills_executed=result.get("skills_executed") or [],
+        final_recommendation=recommendation,
+        confidence_score=0.0,
+    )
+
+    return Response(
+        {
+            "execution_id": execution.pk,
+            "thread_id": execution.thread_id,
+            "parsed_intent": public_intent,
+            "status": result.get("status"),
+            "recommendation": recommendation,
+            "mcp_tools_invoked": tools,
+            "analysis": result.get("analysis") or {},
+            "rebalancing": result.get("rebalancing") or {},
+            "policy": result.get("policy") or {},
+            "synthetic": data["synthetic"],
+            "requires_human_review": (
+                result.get("requires_human_review", False)
+                or public_intent.get("intent") == "REQUEST_TRANSFER"
+            ),
+            "action_executed": False,
+        },
+        status=status.HTTP_201_CREATED,
+    )
