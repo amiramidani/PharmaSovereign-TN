@@ -1,4 +1,4 @@
-"""PharmaSovereign-TN - Weeks 1 and 2 demonstration."""
+"""PharmaSovereign-TN - command center."""
 
 import json
 import sys
@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "backend"))
+sys.path.insert(0, str(ROOT / "dashboard"))
+
+from live_pages import LIVE_PAGES, login_box, render
 
 from tunisovereign_core.pharma_darja import (
     DarjaPharmaIntentParserSkill,
@@ -32,8 +35,8 @@ st.caption(
 )
 
 st.info(
-    "Weeks 1 and 2 - Pharmaceutical monitoring "
-    "and machine learning demonstration."
+    "Pharmaceutical monitoring, agent and "
+    "blockchain command center."
 )
 
 st.warning(
@@ -82,9 +85,14 @@ pages = [
     "Technical architecture",
 ]
 
-page = st.sidebar.radio("Navigation", pages)
+page = st.sidebar.radio("Navigation", pages + list(LIVE_PAGES))
+login_box()
 
-if page == "Overview":
+if page in LIVE_PAGES:
+
+    render(page)
+
+elif page == "Overview":
 
     st.header("Project overview")
 
@@ -319,7 +327,7 @@ elif page == "Technical architecture":
         "- verify_medicine_batch\n"
         "- get_cold_chain_alerts\n"
         "- get_critical_shortages\n\n"
-        "### Next phases\n"
-        "- Week 3: LangGraph, LLM and blockchain\n"
-        "- Week 4: complete interactive command center"
+        "### Agent and blockchain\n"
+        "- LangGraph agent with local LLM and policy gate\n"
+        "- Local Anvil ledger"
     )

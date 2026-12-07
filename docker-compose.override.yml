@@ -1,0 +1,8 @@
+services:
+  dashboard:
+    volumes:
+      - ./dashboard:/app/dashboard:ro
+      - ./reports:/app/reports:ro
+    environment:
+      BACKEND_URL: http://backend:8000
+      ANVIL_URL: http://anvil-blockchain:8545
