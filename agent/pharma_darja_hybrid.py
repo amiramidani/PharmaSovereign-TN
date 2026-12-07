@@ -79,16 +79,16 @@ def entities(text):
 def load_model():
     """Select a trusted local artifact; no arbitrary path or network download."""
     version = os.getenv('PHARMA_DARJA_MODEL', 'V1').strip().upper()
-    if version not in {'V1', 'V3'}:
-        raise ValueError('PHARMA_DARJA_MODEL must be V1 or V3')
+    if version not in {'V1', 'V3', 'V4'}:
+        raise ValueError('PHARMA_DARJA_MODEL must be V1, V3 or V4')
     return _load_model(version)
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=3)
 def _load_model(version):
     import joblib
     import sklearn
-    path = MODEL if version == 'V1' else MODEL.with_name('intent_model_v3_candidate.joblib')
+    path = MODEL if version == 'V1' else MODEL.with_name('intent_model_' + version.lower() + '_candidate.joblib')
     bundle = joblib.load(path)
     if bundle['sklearn_version'] != sklearn.__version__:
         raise RuntimeError('Retrain Darja model using the current scikit-learn environment')

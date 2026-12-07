@@ -70,9 +70,11 @@ class DarjaIntentView(APIView):
                     status=status.HTTP_403_FORBIDDEN,
                 )
 
+            from agent.pharma_darja_hybrid import regions_in
+
             if any(
                 region.casefold() != user.governorate.casefold()
-                for region in parsed["governorates"]
+                for region in set(parsed["governorates"]) | set(regions_in(text))
             ):
                 return Response(
                     {"detail": "Request outside geographic scope."},

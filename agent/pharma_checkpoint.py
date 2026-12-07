@@ -69,3 +69,19 @@ def anchor_thread_id(user_id, request_id):
         f"pharma:anchor:v1:"
         f"user:{user_id}:request:{request_id}"
     )
+
+
+def execution_thread_id(user_id, execution_id):
+    """Separate namespace from anchor approvals; only server-created UUIDs."""
+    from uuid import UUID
+    if type(user_id) is not int or user_id <= 0:
+        raise ValueError("Invalid user identity")
+    if not isinstance(execution_id, str) or len(execution_id) != 32:
+        raise ValueError("Invalid execution identity")
+    try:
+        identifier = UUID(hex=execution_id)
+    except (ValueError, AttributeError):
+        raise ValueError("Invalid execution identity") from None
+    if identifier.hex != execution_id or identifier.version != 4:
+        raise ValueError("Invalid execution identity")
+    return f"pharma:execution:v1:user:{user_id}:id:{execution_id}"

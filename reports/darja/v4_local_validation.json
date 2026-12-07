@@ -1,0 +1,16 @@
+{
+  "old": {
+    "validation_n": 147,
+    "read_n": 84,
+    "accepted": 6,
+    "correct": 6,
+    "false_accepts": 0
+  },
+  "new": {
+    "validation_n": 147,
+    "read_n": 84,
+    "accepted": 12,
+    "correct": 12,
+    "false_accepts": 0
+  }
+}

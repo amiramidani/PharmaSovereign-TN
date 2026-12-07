@@ -217,3 +217,12 @@ Preserve PostgreSQL and Anvil persistent volumes.
 
 See the Week 3 delivery report for detailed results,
 fresh-environment requirements and Week 4 handover notes.
+
+<!-- PHARMA V4 RELEASE -->
+## Livraison V4 — Weeks 1 à 3
+
+- [Guide de livraison et configuration](docs/final/00_RELEASE_V4.md)
+- [UML et séquences à jour](docs/uml/06_v4_current_models_and_sequences.md)
+- [Preuves et résultats de validation](reports/week3_hardening_validation.json)
+
+Les anciens documents restent disponibles comme historique. Les contrats renforcés ont été validés sur une chaîne isolée ; ne pas remplacer les artefacts d'un déploiement actif.

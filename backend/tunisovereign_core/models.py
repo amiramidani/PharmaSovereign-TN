@@ -117,6 +117,10 @@ class AnomalyAndForecastEvent(models.Model):
         null=True, blank=True
     )
 
+    # Separate provenance of rejected geographic observations; never a thermal reading.
+    diversion_fingerprint = models.CharField(max_length=64, unique=True, null=True, blank=True)
+    diversion_evidence_json = models.JSONField(default=dict, blank=True)
+
 
 class AgentLoopExecution(models.Model):
 

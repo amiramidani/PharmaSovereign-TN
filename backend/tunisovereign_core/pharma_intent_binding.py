@@ -131,6 +131,23 @@ def bind_transfer_intent(
     if batch.expiry_date <= timezone.localdate():
         raise ValueError("Expired batch")
 
+    # Legacy binding remains compatible when no proposal exists. If a proposal
+    # exists, an explicit decision and exact facility/lot/quantity match are
+    # mandatory; a rejected or pending proposal cannot be bypassed by this API.
+    if "custody_proposal" in intent:
+        proposal = intent["custody_proposal"]
+        expected = {
+            "status": "APPROVED_FOR_REVIEW",
+            "batch_id": batch.pk,
+            "source_id": str(transfer.from_node_id),
+            "destination_id": str(transfer.to_node_id),
+            "requested_quantity": quantity,
+            "requester_id": str(requester.pk),
+        }
+        if (not isinstance(proposal, dict)
+                or any(proposal.get(key) != value for key, value in expected.items())):
+            raise ValueError("Approved proposal evidence mismatch")
+
     existing_transfer = intent.get("transfer_id")
 
     if (

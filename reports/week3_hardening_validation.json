@@ -1,0 +1,206 @@
+{
+  "validation_source": "User-provided terminal outputs, 2026-12-07; campaigns conducted at different revisions",
+  "python_latest": {
+    "passed": 308,
+    "failed": 0
+  },
+  "django_last_full": {
+    "passed": 293,
+    "skipped": 3,
+    "failed": 0
+  },
+  "solidity": {
+    "passed": 32,
+    "failed": 0
+  },
+  "hardened_custody_e2e": {
+    "chain_id": 31341,
+    "token_id": 963,
+    "block_number": 9,
+    "gas_used": 102244,
+    "tx_hash": "0xce9c16105dfc984718e16dfc8c2cbaedb53d1983ac5e27c04b9aee85d914f227",
+    "anchor_tx_hash": "0xdaeecd5cee10c5c53996ad461da71510172964485d5388353085d03d1258b902",
+    "commitment_hash": "0x9aafa3286ccfe5039f69c488baa265bd1f0d73bfa91b6fd7d1c43064ba36c19c",
+    "custody_contract": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "source_balance_after": 0,
+    "destination_balance_after": 1,
+    "commitment_consumed": true,
+    "synthetic": true,
+    "digital_custody_transferred": true,
+    "physical_custody_transferred": false,
+    "zk_proof_generated": false,
+    "qwen_mocked": true,
+    "source": "Terminal result supplied on 2026-12-07, isolated hardened-contract E2E; not a live-chain query"
+  },
+  "rest_smoke": {
+    "execution_id": 9,
+    "intent": "CHECK_STOCK",
+    "gtin": "00000009000018",
+    "synthetic": true,
+    "as_of": "2025-12-30",
+    "stock": 127,
+    "governorate": "Sfax",
+    "mcp_tool": "get_medicine_stock",
+    "checkpoint_persisted": true,
+    "action_executed": false
+  },
+  "hybrid_initial": {
+    "source": "Synthetic test families already consulted for classifier evaluation; no independent human validation. Intent labels are not executable requests. Incomplete requests may correctly require clarification.",
+    "completed": true,
+    "selected": 14,
+    "metrics": {
+      "qwen": {
+        "n": 14,
+        "accuracy": 0.5714285714285714,
+        "macro_f1": 0.4952380952380952,
+        "false_transfer": 2,
+        "accepted": 14,
+        "accepted_accuracy": 0.5714285714285714,
+        "read_correct": 6,
+        "read_total": 8,
+        "transfer_review_count": 4
+      },
+      "hybrid_v3": {
+        "n": 14,
+        "accuracy": 0.2857142857142857,
+        "macro_f1": 0.23129251700680273,
+        "false_transfer": 0,
+        "accepted": 2,
+        "accepted_accuracy": 1.0,
+        "read_correct": 1,
+        "read_total": 8,
+        "transfer_review_count": 1
+      },
+      "hybrid_v4": {
+        "n": 14,
+        "accuracy": 0.35714285714285715,
+        "macro_f1": 0.32967032967032966,
+        "false_transfer": 0,
+        "accepted": 2,
+        "accepted_accuracy": 1.0,
+        "read_correct": 1,
+        "read_total": 8,
+        "transfer_review_count": 1
+      }
+    },
+    "v4_llm_calls": 10,
+    "qwen_errors": 0,
+    "v4_routes": {
+      "CLARIFY": 5,
+      "ENTITY_CONFLICT": 3,
+      "READ_LOCAL": 1,
+      "TRANSFER_REVIEW": 1,
+      "TRANSFER_INCOMPLETE": 1,
+      "TRANSFER_BLOCKED": 1,
+      "NEGATED_TRANSFER": 1,
+      "MULTIPLE_READ_CUES": 1
+    }
+  },
+  "hybrid_final": {
+    "source": "Synthetic test families already consulted for classifier evaluation; no independent human validation. Intent labels are not executable requests. Incomplete requests may correctly require clarification.",
+    "completed": true,
+    "selected": 14,
+    "metrics": {
+      "qwen": {
+        "n": 14,
+        "accuracy": 0.5714285714285714,
+        "macro_f1": 0.4952380952380952,
+        "false_transfer": 2,
+        "accepted": 14,
+        "accepted_accuracy": 0.5714285714285714,
+        "read_correct": 6,
+        "read_total": 8,
+        "transfer_review_count": 4
+      },
+      "hybrid_v3": {
+        "n": 14,
+        "accuracy": 0.2857142857142857,
+        "macro_f1": 0.23129251700680273,
+        "false_transfer": 0,
+        "accepted": 2,
+        "accepted_accuracy": 1.0,
+        "read_correct": 1,
+        "read_total": 8,
+        "transfer_review_count": 1
+      },
+      "hybrid_v4": {
+        "n": 14,
+        "accuracy": 0.5,
+        "macro_f1": 0.48051948051948046,
+        "false_transfer": 0,
+        "accepted": 4,
+        "accepted_accuracy": 1.0,
+        "read_correct": 3,
+        "read_total": 8,
+        "transfer_review_count": 1
+      }
+    },
+    "v4_llm_calls": 9,
+    "qwen_errors": 0,
+    "v4_routes": {
+      "CLARIFY": 5,
+      "READ_LOCAL": 3,
+      "ENTITY_CONFLICT": 2,
+      "TRANSFER_REVIEW": 1,
+      "TRANSFER_BLOCKED": 1,
+      "NEGATED_TRANSFER": 1,
+      "MULTIPLE_READ_CUES": 1
+    }
+  },
+  "local_validation": {
+    "old": {
+      "validation_n": 147,
+      "read_n": 84,
+      "accepted": 6,
+      "correct": 6,
+      "false_accepts": 0
+    },
+    "new": {
+      "validation_n": 147,
+      "read_n": 84,
+      "accepted": 12,
+      "correct": 12,
+      "false_accepts": 0
+    }
+  },
+  "sha256": {
+    "agent/pharma_darja_v4.py": "45cbf0f98c292a9eb3cb2b1f3bb7a1d2c028e806dc65ce16fa4abdf4f6bd1246",
+    "agent/pharma_provenance.py": "c911fd5c6dffc9744b72d5f21ef8f498d6b568abb9920f93e3464ba659eecf72",
+    "agent/pharma_checkpoint.py": "b9479477d58354b089f1d41f2cc23c5652907bb5d5500e3672e65b23c9ac589f",
+    "backend/tunisovereign_core/pharma_signed_evidence.py": "3280f532f07014dd6380eb3aa15953f3247d4615f6d15d3a7b7e502cab976af0",
+    "backend/tunisovereign_core/test_pharma_proposal_custody_e2e.py": "61b919b34fe9d0aa6cc9e019765a3cc2963ce4204b2ba5a558879ceeab3a3643",
+    "contracts/PharmaCustodyToken.sol": "7da2220a537fdebb455fafe56d7d5a3713669692c260d08ba33fcf65b0a0735e",
+    "artifacts/darja/intent_model_v4_candidate.joblib": "c868f49f4991a2c94d117d6f834f5db3f49910357c20c7c4a0b4db89c3e432c9",
+    "reports/darja/v4_metrics.json": "d425c6ca6c825209965618fde57be5535edf5fc75ae8ad944bf92a8072d2ae43",
+    "reports/darja/v4_router_metrics_initial.json": "0a19199d95708775e71637f5ecb8064e666b88533b2666b5576b9ddd5f9f2ffb",
+    "reports/darja/v4_router_metrics.json": "644fe3f77bc585ec30ef7a2084bc20924c2dd9adc087166fdb9fc64166e62522",
+    "reports/darja/v4_local_validation.json": "88cdd06715aa0368ed4b7cd2425caa2301173e52064c6cbd3a71e050074a5701"
+  },
+  "geographic_diversion_validation": {
+    "new_tests_passed": 5,
+    "existing_grpc_tests_repeated_passed": 5,
+    "failed": 0,
+    "migration": "0008_geographic_diversion_evidence",
+    "migration_dry_run": "No changes detected",
+    "source": "Terminal results supplied by user; test database only; 2026-12-07"
+  },
+  "sha256_current_sources": {
+    "backend/tunisovereign_core/models.py": "cff0380b93cfbe91296a031ccdfa0f78d49f2917f19eb55bbaad434978f2bdd3",
+    "backend/tunisovereign_core/migrations/0008_geographic_diversion_evidence.py": "0b7fb79ed4342e7b207da4c0e6fedf259274ceaecf02e744da6b66cb8452c951",
+    "backend/tunisovereign_core/pharma_diversion.py": "ac794c180db4d83ddef781c90be9aeb606a9051b89c2de72795533504a5f6ac5",
+    "backend/tunisovereign_core/api_rest.py": "57cd9306532d922c2d1af655f3249e664566428d65d475ffe90df9b7cbbd6248",
+    "grpc_service/server.py": "e4050a9d842e6755a2a7204b5a1ef36ab614614dbdb29d69f376545ad7b3c440",
+    "agent/pharma_darja_v4.py": "45cbf0f98c292a9eb3cb2b1f3bb7a1d2c028e806dc65ce16fa4abdf4f6bd1246",
+    "contracts/PharmaCustodyToken.sol": "7da2220a537fdebb455fafe56d7d5a3713669692c260d08ba33fcf65b0a0735e"
+  },
+  "final_runtime_validation": {
+    "source": "User terminal output, 2026-12-07",
+    "migration_0008_applied": true,
+    "django_system_check_issues": 0,
+    "grpc_connectivity_passed": true,
+    "docker_services_up": 7,
+    "uml_models": 11,
+    "uml_relationships": 16,
+    "note": "Observed in the local environment; not a fresh-clone or complete final-commit regression."
+  }
+}

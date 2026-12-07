@@ -33,6 +33,7 @@ from tunisovereign_core.pharma_service import (
 
 from tunisovereign_core.models import ColdChainReading, MedicineBatch
 from tunisovereign_core.pharma_grpc_trigger import dispatch_grpc_anomaly
+from tunisovereign_core.pharma_diversion import record_geographic_diversion
 
 logger = logging.getLogger(__name__)
 MAX_AGENT_BATCHES_PER_STREAM = 3
@@ -67,9 +68,6 @@ class TelemetryIngestServicer(tunisovereign_pb2_grpc.TelemetryIngestServiceServi
             try:
                 gtin, lot = packet.batch_code.split("|")
                 batch = MedicineBatch.objects.get(gtin=gtin, lot_number=lot)
-                if packet.governorate != batch.current_node.governorate:
-                    continue
-
                 ts = datetime.fromisoformat(packet.iso_timestamp)
                 if timezone.is_naive(ts):
                     ts = timezone.make_aware(ts)
@@ -83,10 +81,17 @@ class TelemetryIngestServicer(tunisovereign_pb2_grpc.TelemetryIngestServiceServi
                     .get(pk=batch.pk)
                 )
 
-                if (
-                    packet.governorate
-                    != locked_batch.current_node.governorate
-                ):
+                # HMAC was verified above. Reject malformed location claims.
+                if not packet.governorate.strip() or len(packet.governorate) > 64:
+                    continue
+
+                diversion = record_geographic_diversion(
+                    locked_batch, packet.governorate, ts
+                )
+                if diversion is not None:
+                    anomaly = True
+                    # Never treat an out-of-scope claim as a genuine cold-chain reading.
+                    # Do not send it through the thermal-only agent dispatcher.
                     continue
 
                 reading = ColdChainReading.objects.filter(

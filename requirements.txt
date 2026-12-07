@@ -35,3 +35,6 @@ groq==1.7.0
 langchain-groq==1.2.1
 langgraph-checkpoint-postgres==3.2.1
 psycopg-pool==3.3.3
+
+# Week 3 - signed pharmaceutical attestations
+cryptography>=41

@@ -360,6 +360,7 @@ class AnomalyEventSerializer(serializers.ModelSerializer):
             "detection_method",
             "temperature_forecast_json",
             "forecast_excursion_risk",
+            "diversion_evidence_json",
         )
         read_only_fields = fields
 

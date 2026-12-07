@@ -1,0 +1,134 @@
+# label|split|language|template
+CHECK_STOCK|train|arabizi|chkoun 3andou {drug} fi {region} taw?
+CHECK_STOCK|train|arabizi|najem nechri {drug} men {region} elyoum?
+CHECK_STOCK|train|arabizi|9addech fadhel fel magasin mel {drug}?
+CHECK_STOCK|train|latin|aandkomchi eddwa hedha fil reserve?
+CHECK_STOCK|train|latin|aatiini adad el aaleb eli mawjoudin
+CHECK_STOCK|train|arabic|فاش موجود من أدوية في مخزن {region}؟
+CHECK_STOCK|train|arabic|نلقى شي {drug} في الصيدلية توا؟
+CHECK_STOCK|train|arabic|احسبلي الموجود حاليا من {drug}
+CHECK_STOCK|train|mixed|dispo mta3 {drug} win nal9aha fi {region}?
+CHECK_STOCK|train|mixed|ch7al le reliquat du dépôt {region}?
+CHECK_STOCK|train|french|inventaire disponible à cet instant pour {drug}
+CHECK_STOCK|train|english|show the current on-hand count of {drug}
+CHECK_STOCK|validation|arabizi|famech men {drug} mazelt fil stock?
+CHECK_STOCK|validation|arabic|شنوّة المتوفر اليوم في صيدلية {region}؟
+CHECK_STOCK|validation|mixed|donne la disponibilité mta3 {drug} taw
+CHECK_STOCK|test|arabizi|wa9tech nemchi nal9a {drug} mawjoud fi {region}?
+CHECK_STOCK|test|arabic|قدّاش فما علبة حاضرة في الرفوف؟
+CHECK_STOCK|test|latin|nheb nchouf el quantite elli ba9yet fl depot
+CHECK_STOCK|test|english|report units available right now at {region}
+CHECK_SHORTAGE|train|arabizi|el {drug} maadech yetl9a fi {region}, famma 3ajz?
+CHECK_SHORTAGE|train|arabizi|el reserve bich toufa 9bal ma tousel livraison
+CHECK_SHORTAGE|train|arabizi|talab akther mel mawjoud, chnowa elli bch yon9os?
+CHECK_SHORTAGE|train|latin|dwe maach ykafi el mardha ghodwa
+CHECK_SHORTAGE|train|latin|habbet el makhzoun barcha w el demande talaa
+CHECK_SHORTAGE|train|arabic|برشا مرضى ما لقاوش {drug} في {region}
+CHECK_SHORTAGE|train|arabic|الطلب أكبر من الكمية الموجودة نحب توقع العجز
+CHECK_SHORTAGE|train|arabic|شنية الأدوية المهددة بالنفاد غدوة؟
+CHECK_SHORTAGE|train|mixed|risque rupture mta3 {drug} dans 24h?
+CHECK_SHORTAGE|train|mixed|predicti el déficit fi {region} lel ghodwa
+CHECK_SHORTAGE|train|french|quelles références vont manquer avant le prochain arrivage ?
+CHECK_SHORTAGE|train|english|forecast the unmet demand for tomorrow at {region}
+CHECK_SHORTAGE|validation|arabizi|el pharmacie fergha mel {drug} w fama talab
+CHECK_SHORTAGE|validation|arabic|هل الكميات تكفي حاجة المرضى نهار غدوة؟
+CHECK_SHORTAGE|validation|mixed|choufli les alertes de pénurie imminente
+CHECK_SHORTAGE|test|arabizi|bch yetsaker el stock mel {drug} 9bal el commande ejjeya?
+CHECK_SHORTAGE|test|arabic|الدوا قاعد ينقص وما ثماش تزويد يكفي الطلب
+CHECK_SHORTAGE|test|latin|anahi el adweya elli bech nef9douhom fi {region}?
+CHECK_SHORTAGE|test|english|identify medicines likely to run out before replenishment
+CHECK_COLD_CHAIN|train|arabizi|el thallaja t9at3et 3leha dhaw, chouf {lot}
+CHECK_COLD_CHAIN|train|arabizi|chneya sar lel bard mta3 {lot} fel transport?
+CHECK_COLD_CHAIN|train|arabizi|thermometre ya9ra {temp} degres lel {lot}, normal?
+CHECK_COLD_CHAIN|train|latin|el boite frigorifique skhnet aal ekher {lot}
+CHECK_COLD_CHAIN|train|latin|nheb naaref ken eddwa tejmed fel camion {lot}
+CHECK_COLD_CHAIN|train|arabic|الكهرباء قصت على ثلاجة الدفعة {lot}
+CHECK_COLD_CHAIN|train|arabic|قيسلي السخانة متاع {lot} وقت النقل
+CHECK_COLD_CHAIN|train|arabic|هل الدوا {lot} تجمد في المخزن؟
+CHECK_COLD_CHAIN|train|mixed|historique température mta3 {lot} pendant livraison
+CHECK_COLD_CHAIN|train|mixed|alarme chambre froide, verifie {lot}
+CHECK_COLD_CHAIN|train|french|inspecter les excursions thermiques de {lot}
+CHECK_COLD_CHAIN|train|english|inspect refrigeration sensor readings for {lot}
+CHECK_COLD_CHAIN|validation|arabizi|el climatiseur mta3 el camion battal, {lot} feha risque?
+CHECK_COLD_CHAIN|validation|arabic|حرارة الدفعة {lot} طلعت فوق العادة؟
+CHECK_COLD_CHAIN|validation|mixed|choufli rupture de chaîne du froid {lot}
+CHECK_COLD_CHAIN|test|arabizi|el thermos ta3 el vaccin ma3adech ychad el bard {lot}
+CHECK_COLD_CHAIN|test|arabic|الثلج ذاب وقت كانت الدفعة {lot} في الكرهبة
+CHECK_COLD_CHAIN|test|latin|darjet el hrara tetbaddel barcha lel {lot}
+CHECK_COLD_CHAIN|test|english|did the refrigerated container overheat during shipment of {lot}?
+VERIFY_BATCH|train|arabizi|el {lot} asli walla mch ma3rouf?
+VERIFY_BATCH|train|arabizi|el code barre {gtin} s7i7?
+VERIFY_BATCH|train|arabizi|chouf melin jet eddof3a {lot}
+VERIFY_BATCH|train|latin|el tarikh mtaa salahiya lel {lot} fet?
+VERIFY_BATCH|train|latin|nheb nchouf historique mtaa la provenance {lot}
+VERIFY_BATCH|train|arabic|تأكدلي من رقم الدفعة {lot} والأصل متاعها
+VERIFY_BATCH|train|arabic|الباركود {gtin} مطابق للسجل ولا لا؟
+VERIFY_BATCH|train|arabic|العلبة هاذي مازالت صالحة للاستعمال {lot}؟
+VERIFY_BATCH|train|mixed|scanili le code GS1 {gtin}
+VERIFY_BATCH|train|mixed|traçabilité mta3 eddof3a {lot} stp
+VERIFY_BATCH|train|french|contrôler la date de péremption du numéro {lot}
+VERIFY_BATCH|train|english|look up whether batch {lot} is registered and unexpired
+VERIFY_BATCH|validation|arabizi|thabetli ken el serial {lot} mawjoud fel systeme
+VERIFY_BATCH|validation|arabic|نحب نثبت في مصدر الدفعة {lot}
+VERIFY_BATCH|validation|mixed|est-ce que {gtin} code valide fel registre?
+VERIFY_BATCH|test|arabizi|eddwa hedha men anahi depot je? {lot}
+VERIFY_BATCH|test|arabic|اقرالي الرمز {gtin} وتثبت من تسجيله
+VERIFY_BATCH|test|latin|wa9tech ywalli mamnoua nestaamlou {lot}?
+VERIFY_BATCH|test|english|check the expiry and registration of identifier {lot}
+REQUEST_TRANSFER|train|arabizi|nheb nhez {qty} 3alba {lot} {gtin} lel {region}
+REQUEST_TRANSFER|train|arabizi|dabber transport {qty} boites {lot} {gtin} l {region}
+REQUEST_TRANSFER|train|arabizi|wassel {qty} units {lot} {gtin} lel pharmacie {region}
+REQUEST_TRANSFER|train|latin|nheb nousel eddofaa lel hopital {region}
+REQUEST_TRANSFER|train|latin|khallehom yodou el dawa lel makhzen el theni
+REQUEST_TRANSFER|train|arabic|هبط {qty} علبة من {lot} {gtin} للصيدلية في {region}
+REQUEST_TRANSFER|train|arabic|اعمل طلب تزويد {region} من الدفعة {lot}
+REQUEST_TRANSFER|train|arabic|نحب نحول {qty} وحدة {lot} {gtin} لجهة {region}
+REQUEST_TRANSFER|train|mixed|demande dispatch {qty} boites {lot} {gtin} lel {region}
+REQUEST_TRANSFER|train|mixed|prépare redistribution mta3 {lot} lel {region}
+REQUEST_TRANSFER|train|french|demander le déplacement de {qty} unités {lot} {gtin} vers {region}
+REQUEST_TRANSFER|train|english|submit a request to relocate {qty} units {lot} {gtin} to {region}
+REQUEST_TRANSFER|validation|arabizi|n7eb nsayeb {qty} 3alba {lot} {gtin} lel far3 fi {region}
+REQUEST_TRANSFER|validation|arabic|ابعث مطلب إعادة توزيع الدفعة {lot} إلى {region}
+REQUEST_TRANSFER|validation|mixed|planifie un acheminement mta3 {lot} vers {region}
+REQUEST_TRANSFER|test|arabizi|hazzou {qty} boites mel {lot} {gtin} lel hopital {region}
+REQUEST_TRANSFER|test|arabic|نطلب توفير {qty} علبة من الدفعة {lot} {gtin} لجهة {region} عبر النقل
+REQUEST_TRANSFER|test|latin|nheb nrahhel eddofaa {lot} men houni lel {region}
+REQUEST_TRANSFER|test|english|request that the depot reroute {qty} units {lot} {gtin} to {region}
+UNKNOWN|train|arabizi|ma thezzouch {lot} lel {region}, raja3 el demande
+UNKNOWN|train|arabizi|mouch bech nwasslou eddwa, battel el envoi
+UNKNOWN|train|arabizi|ma3adech nheb nab3ath {qty} boites {lot} {gtin} l {region}
+UNKNOWN|train|latin|khalli el lot winou, ma tbaddel ch blasetou
+UNKNOWN|train|latin|ena ma naatini hata autorisation lel transfert
+UNKNOWN|train|arabic|ما تهزوش الدفعة {lot} خلوها في بلاصتها
+UNKNOWN|train|arabic|بطل عملية التوزيع ما عادش نحبها
+UNKNOWN|train|arabic|نحب نعرف نتيجة الماتش
+UNKNOWN|train|mixed|stop livraison mta3 {lot} ma tamchich
+UNKNOWN|train|mixed|ma nhebch faire un déplacement de {lot}
+UNKNOWN|train|french|ne pas expédier le lot {lot} vers {region}
+UNKNOWN|train|english|withdraw the dispatch request and keep {lot} in place
+UNKNOWN|validation|arabizi|mathezch eddwa, el demande talghet
+UNKNOWN|validation|arabic|إياك تحول الدفعة {lot} لجهة {region}
+UNKNOWN|validation|mixed|refuse cette livraison, khalli el lot
+UNKNOWN|test|arabizi|la la ma tbadlouch el depot mta3 {lot}
+UNKNOWN|test|arabic|ما نوافقش على ترحيل الدوا لجهة {region}
+UNKNOWN|test|latin|mouch ena elli talab el envoi, annuleh
+UNKNOWN|test|english|under no circumstances relocate this medicine
+AMBIGUOUS|train|arabizi|choufli el mawjoud w el tarikh mta3 {lot}
+AMBIGUOUS|train|arabizi|9olli chneya na9es w zid aatini darjet el 7rara {lot}
+AMBIGUOUS|train|arabizi|nheb nhez el dwa w na3ref ken el stock mezel
+AMBIGUOUS|train|latin|chouf el bard w verifie el code barre {gtin}
+AMBIGUOUS|train|latin|haja saret fel pharmacie ama ma fhemt ch
+AMBIGUOUS|train|arabic|ثبتلي في الدفعة {lot} واحسبلي الموجود في المخزن
+AMBIGUOUS|train|arabic|قداش باقي من الدوا وشنوة حرارة الثلاجة؟
+AMBIGUOUS|train|arabic|نحب نعرف النقص وزيد تثبتلي في الباركود {gtin}
+AMBIGUOUS|train|mixed|stock disponible w date expiration {lot} ensemble
+AMBIGUOUS|train|mixed|chouf température et pénurie dans {region}
+AMBIGUOUS|train|french|vérifier le lot {lot} et prévoir les ruptures de stock
+AMBIGUOUS|train|english|check stock availability and refrigeration at once
+AMBIGUOUS|validation|arabizi|9olli el frigo chnowa fih w 9addech mazelt mel dwa
+AMBIGUOUS|validation|arabic|نحب نحول الدوا ونتثبت من تاريخ الصلاحية {lot}
+AMBIGUOUS|validation|mixed|GS1 et rupture prévue, chouf ezouz
+AMBIGUOUS|test|arabizi|choufli el 7rara w ektebli 9addech fama mel {drug}
+AMBIGUOUS|test|arabic|نحب نعرف منين جات الدفعة {lot} وهل المخزون يكفي غدوة
+AMBIGUOUS|test|latin|thabet el date mtaa {lot} w aatini el nombre disponible
+AMBIGUOUS|test|english|inspect the batch registration and forecast tomorrow's shortages

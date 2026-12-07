@@ -117,13 +117,18 @@ def run_secure_agent(
     synthetic=False,
     as_of=None,
     enable_rebalancing=False,
+    execution_id=None,
 ):
 
     import os
 
     if llm is None and os.getenv("PHARMA_DARJA_HYBRID") == "1":
-        from agent.pharma_darja_hybrid import HybridPharmaLLM
-        llm = HybridPharmaLLM()
+        if os.getenv('PHARMA_DARJA_MODEL', 'V1').strip().upper() == 'V4':
+            from agent.pharma_darja_v4 import V4PharmaLLM
+            llm = V4PharmaLLM()
+        else:
+            from agent.pharma_darja_hybrid import HybridPharmaLLM
+            llm = HybridPharmaLLM()
 
     access = resolve_access(user)
 
@@ -244,24 +249,36 @@ def run_secure_agent(
             current,
         )
 
-    graph = build_pharma_agent(
-        llm=llm,
-        context_service=service,
-        rebalancing_service=(
-            plan_rebalancing
-            if enable_rebalancing
-            else None
-        ),
-        safety_service=(
-            review_rebalancing
-            if enable_rebalancing
-            else None
-        ),
-    )
+    def invoke_graph(checkpointer=None, config=None):
+        graph = build_pharma_agent(
+            **({"checkpointer": checkpointer} if checkpointer is not None else {}),
+            llm=llm,
+            context_service=service,
+            rebalancing_service=(
+                plan_rebalancing
+                if enable_rebalancing
+                else None
+            ),
+            safety_service=(
+                review_rebalancing
+                if enable_rebalancing
+                else None
+            ),
+        )
 
-    result = graph.invoke({
-        "request": request,
-    })
+        return graph.invoke({"request": request}, config=config) if config else graph.invoke({"request": request})
+
+    if execution_id is None:
+        result = invoke_graph()
+    else:
+        from agent.pharma_checkpoint import execution_thread_id, pharma_checkpoint_store
+        thread_id = execution_thread_id(user.pk, execution_id)
+        config = {"configurable": {"thread_id": thread_id}}
+        with pharma_checkpoint_store(thread_id=thread_id) as saver:
+            if saver.get_tuple(config) is not None:
+                raise ValueError("Execution thread already exists")
+            result = invoke_graph(saver, config)
+        result["checkpoint_persisted"] = True
 
     current_access = resolve_access(user)
 

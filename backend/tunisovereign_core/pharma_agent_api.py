@@ -1,6 +1,7 @@
 """Authenticated pharmaceutical agent execution API."""
 
 import logging
+import os
 from uuid import uuid4
 
 from rest_framework import serializers, status
@@ -127,6 +128,8 @@ def execute_pharma_agent(
         )
 
     reference_date = data.get("as_of")
+    thread_id = uuid4().hex
+    persist = os.getenv("PHARMA_PERSIST_GENERAL_GRAPH") == "1"
 
     try:
 
@@ -142,6 +145,7 @@ def execute_pharma_agent(
             ),
             enable_rebalancing=data["enable_rebalancing"],
             **({"llm": llm} if llm is not None else {}),
+            **({"execution_id": thread_id} if persist else {}),
         )
 
         if resolve_access(user) != access:
@@ -184,6 +188,11 @@ def execute_pharma_agent(
         "requires_human_review",
         "provider",
         "model",
+        "classifier_intent",
+        "classifier_confidence",
+        "classifier_margin",
+        "llm_intent",
+        "hybrid_route",
     )
 
     public_intent = {
@@ -217,7 +226,7 @@ def execute_pharma_agent(
     tools = result.get("mcp_tools_invoked") or []
 
     execution = AgentLoopExecution.objects.create(
-        thread_id=uuid4().hex,
+        thread_id=thread_id,
         trigger_source=trigger_source,
         darja_transcript=data["text"],
         parsed_intent_json=public_intent,
@@ -231,6 +240,7 @@ def execute_pharma_agent(
         {
             "execution_id": execution.pk,
             "thread_id": execution.thread_id,
+            "checkpoint_persisted": result.get("checkpoint_persisted", False),
             "parsed_intent": public_intent,
             "status": result.get("status"),
             "recommendation": recommendation,

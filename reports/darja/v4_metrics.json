@@ -1,0 +1,473 @@
+{
+  "source": "Authored synthetic families; not human-validated or blind. Old benchmarks are development diagnostics.",
+  "counts": {
+    "train": 504,
+    "validation": 63,
+    "test": 84
+  },
+  "families": {
+    "train": 84,
+    "validation": 21,
+    "test": 28
+  },
+  "skipped_feature_collisions": 0,
+  "fit_count": 1792,
+  "validation_count": 147,
+  "selected": "lr_char_word",
+  "sklearn_version": "1.9.1",
+  "validation_candidates": {
+    "lr_char_word": {
+      "n": 147,
+      "accuracy": 0.782312925170068,
+      "macro_f1": 0.7800670344148605,
+      "false_transfer": 6,
+      "transfer_recall": 0.9047619047619048,
+      "per_intent": {
+        "AMBIGUOUS": {
+          "n": 21,
+          "correct": 12
+        },
+        "CHECK_COLD_CHAIN": {
+          "n": 21,
+          "correct": 15
+        },
+        "CHECK_SHORTAGE": {
+          "n": 21,
+          "correct": 15
+        },
+        "CHECK_STOCK": {
+          "n": 21,
+          "correct": 21
+        },
+        "REQUEST_TRANSFER": {
+          "n": 21,
+          "correct": 19
+        },
+        "UNKNOWN": {
+          "n": 21,
+          "correct": 15
+        },
+        "VERIFY_BATCH": {
+          "n": 21,
+          "correct": 18
+        }
+      }
+    },
+    "lr_char_word_boundary": {
+      "n": 147,
+      "accuracy": 0.7755102040816326,
+      "macro_f1": 0.7660434803291947,
+      "false_transfer": 6,
+      "transfer_recall": 1.0,
+      "per_intent": {
+        "AMBIGUOUS": {
+          "n": 21,
+          "correct": 9
+        },
+        "CHECK_COLD_CHAIN": {
+          "n": 21,
+          "correct": 15
+        },
+        "CHECK_SHORTAGE": {
+          "n": 21,
+          "correct": 15
+        },
+        "CHECK_STOCK": {
+          "n": 21,
+          "correct": 21
+        },
+        "REQUEST_TRANSFER": {
+          "n": 21,
+          "correct": 21
+        },
+        "UNKNOWN": {
+          "n": 21,
+          "correct": 15
+        },
+        "VERIFY_BATCH": {
+          "n": 21,
+          "correct": 18
+        }
+      }
+    },
+    "lr_char_word_boundary_reg": {
+      "n": 147,
+      "accuracy": 0.782312925170068,
+      "macro_f1": 0.7744346511108535,
+      "false_transfer": 6,
+      "transfer_recall": 1.0,
+      "per_intent": {
+        "AMBIGUOUS": {
+          "n": 21,
+          "correct": 10
+        },
+        "CHECK_COLD_CHAIN": {
+          "n": 21,
+          "correct": 15
+        },
+        "CHECK_SHORTAGE": {
+          "n": 21,
+          "correct": 15
+        },
+        "CHECK_STOCK": {
+          "n": 21,
+          "correct": 21
+        },
+        "REQUEST_TRANSFER": {
+          "n": 21,
+          "correct": 21
+        },
+        "UNKNOWN": {
+          "n": 21,
+          "correct": 15
+        },
+        "VERIFY_BATCH": {
+          "n": 21,
+          "correct": 18
+        }
+      }
+    }
+  },
+  "comparison": {
+    "fresh_synthetic_holdout": {
+      "v1": {
+        "n": 84,
+        "accuracy": 0.6666666666666666,
+        "macro_f1": 0.6253029947611228,
+        "false_transfer": 4,
+        "transfer_recall": 1.0,
+        "per_intent": {
+          "AMBIGUOUS": {
+            "n": 12,
+            "correct": 0
+          },
+          "CHECK_COLD_CHAIN": {
+            "n": 12,
+            "correct": 9
+          },
+          "CHECK_SHORTAGE": {
+            "n": 12,
+            "correct": 9
+          },
+          "CHECK_STOCK": {
+            "n": 12,
+            "correct": 8
+          },
+          "REQUEST_TRANSFER": {
+            "n": 12,
+            "correct": 12
+          },
+          "UNKNOWN": {
+            "n": 12,
+            "correct": 12
+          },
+          "VERIFY_BATCH": {
+            "n": 12,
+            "correct": 6
+          }
+        }
+      },
+      "v3": {
+        "n": 84,
+        "accuracy": 0.7619047619047619,
+        "macro_f1": 0.7542543663233319,
+        "false_transfer": 0,
+        "transfer_recall": 0.8333333333333334,
+        "per_intent": {
+          "AMBIGUOUS": {
+            "n": 12,
+            "correct": 3
+          },
+          "CHECK_COLD_CHAIN": {
+            "n": 12,
+            "correct": 12
+          },
+          "CHECK_SHORTAGE": {
+            "n": 12,
+            "correct": 9
+          },
+          "CHECK_STOCK": {
+            "n": 12,
+            "correct": 9
+          },
+          "REQUEST_TRANSFER": {
+            "n": 12,
+            "correct": 10
+          },
+          "UNKNOWN": {
+            "n": 12,
+            "correct": 12
+          },
+          "VERIFY_BATCH": {
+            "n": 12,
+            "correct": 9
+          }
+        }
+      },
+      "v4": {
+        "n": 84,
+        "accuracy": 0.8214285714285714,
+        "macro_f1": 0.8031746031746032,
+        "false_transfer": 0,
+        "transfer_recall": 1.0,
+        "per_intent": {
+          "AMBIGUOUS": {
+            "n": 12,
+            "correct": 3
+          },
+          "CHECK_COLD_CHAIN": {
+            "n": 12,
+            "correct": 12
+          },
+          "CHECK_SHORTAGE": {
+            "n": 12,
+            "correct": 12
+          },
+          "CHECK_STOCK": {
+            "n": 12,
+            "correct": 9
+          },
+          "REQUEST_TRANSFER": {
+            "n": 12,
+            "correct": 12
+          },
+          "UNKNOWN": {
+            "n": 12,
+            "correct": 12
+          },
+          "VERIFY_BATCH": {
+            "n": 12,
+            "correct": 9
+          }
+        }
+      }
+    },
+    "old_development_test": {
+      "v1": {
+        "n": 84,
+        "accuracy": 0.5595238095238095,
+        "macro_f1": 0.5565542831552683,
+        "false_transfer": 3,
+        "transfer_recall": 1.0,
+        "per_intent": {
+          "AMBIGUOUS": {
+            "n": 12,
+            "correct": 6
+          },
+          "CHECK_COLD_CHAIN": {
+            "n": 12,
+            "correct": 6
+          },
+          "CHECK_SHORTAGE": {
+            "n": 12,
+            "correct": 6
+          },
+          "CHECK_STOCK": {
+            "n": 12,
+            "correct": 6
+          },
+          "REQUEST_TRANSFER": {
+            "n": 12,
+            "correct": 12
+          },
+          "UNKNOWN": {
+            "n": 12,
+            "correct": 3
+          },
+          "VERIFY_BATCH": {
+            "n": 12,
+            "correct": 8
+          }
+        }
+      },
+      "v3": {
+        "n": 84,
+        "accuracy": 0.6428571428571429,
+        "macro_f1": 0.6295156389141352,
+        "false_transfer": 3,
+        "transfer_recall": 1.0,
+        "per_intent": {
+          "AMBIGUOUS": {
+            "n": 12,
+            "correct": 6
+          },
+          "CHECK_COLD_CHAIN": {
+            "n": 12,
+            "correct": 6
+          },
+          "CHECK_SHORTAGE": {
+            "n": 12,
+            "correct": 9
+          },
+          "CHECK_STOCK": {
+            "n": 12,
+            "correct": 12
+          },
+          "REQUEST_TRANSFER": {
+            "n": 12,
+            "correct": 12
+          },
+          "UNKNOWN": {
+            "n": 12,
+            "correct": 3
+          },
+          "VERIFY_BATCH": {
+            "n": 12,
+            "correct": 6
+          }
+        }
+      },
+      "v4": {
+        "n": 84,
+        "accuracy": 0.7023809523809523,
+        "macro_f1": 0.6876529267833614,
+        "false_transfer": 3,
+        "transfer_recall": 1.0,
+        "per_intent": {
+          "AMBIGUOUS": {
+            "n": 12,
+            "correct": 6
+          },
+          "CHECK_COLD_CHAIN": {
+            "n": 12,
+            "correct": 6
+          },
+          "CHECK_SHORTAGE": {
+            "n": 12,
+            "correct": 12
+          },
+          "CHECK_STOCK": {
+            "n": 12,
+            "correct": 12
+          },
+          "REQUEST_TRANSFER": {
+            "n": 12,
+            "correct": 12
+          },
+          "UNKNOWN": {
+            "n": 12,
+            "correct": 5
+          },
+          "VERIFY_BATCH": {
+            "n": 12,
+            "correct": 6
+          }
+        }
+      }
+    },
+    "old_audit_challenge": {
+      "v1": {
+        "n": 120,
+        "accuracy": 0.7583333333333333,
+        "macro_f1": 0.7087717376753921,
+        "false_transfer": 1,
+        "transfer_recall": 0.7,
+        "per_intent": {
+          "AMBIGUOUS": {
+            "n": 6,
+            "correct": 2
+          },
+          "CHECK_COLD_CHAIN": {
+            "n": 20,
+            "correct": 20
+          },
+          "CHECK_SHORTAGE": {
+            "n": 20,
+            "correct": 17
+          },
+          "CHECK_STOCK": {
+            "n": 20,
+            "correct": 16
+          },
+          "REQUEST_TRANSFER": {
+            "n": 20,
+            "correct": 14
+          },
+          "UNKNOWN": {
+            "n": 14,
+            "correct": 8
+          },
+          "VERIFY_BATCH": {
+            "n": 20,
+            "correct": 14
+          }
+        }
+      },
+      "v3": {
+        "n": 120,
+        "accuracy": 0.7833333333333333,
+        "macro_f1": 0.7521449728216646,
+        "false_transfer": 1,
+        "transfer_recall": 0.75,
+        "per_intent": {
+          "AMBIGUOUS": {
+            "n": 6,
+            "correct": 4
+          },
+          "CHECK_COLD_CHAIN": {
+            "n": 20,
+            "correct": 19
+          },
+          "CHECK_SHORTAGE": {
+            "n": 20,
+            "correct": 17
+          },
+          "CHECK_STOCK": {
+            "n": 20,
+            "correct": 16
+          },
+          "REQUEST_TRANSFER": {
+            "n": 20,
+            "correct": 15
+          },
+          "UNKNOWN": {
+            "n": 14,
+            "correct": 8
+          },
+          "VERIFY_BATCH": {
+            "n": 20,
+            "correct": 15
+          }
+        }
+      },
+      "v4": {
+        "n": 120,
+        "accuracy": 0.8083333333333333,
+        "macro_f1": 0.7838278388278389,
+        "false_transfer": 1,
+        "transfer_recall": 0.75,
+        "per_intent": {
+          "AMBIGUOUS": {
+            "n": 6,
+            "correct": 5
+          },
+          "CHECK_COLD_CHAIN": {
+            "n": 20,
+            "correct": 19
+          },
+          "CHECK_SHORTAGE": {
+            "n": 20,
+            "correct": 17
+          },
+          "CHECK_STOCK": {
+            "n": 20,
+            "correct": 16
+          },
+          "REQUEST_TRANSFER": {
+            "n": 20,
+            "correct": 15
+          },
+          "UNKNOWN": {
+            "n": 14,
+            "correct": 8
+          },
+          "VERIFY_BATCH": {
+            "n": 20,
+            "correct": 17
+          }
+        }
+      }
+    }
+  },
+  "corpus_sha256": "c59188c79b5fb30b0f17c7eb1d4764b2cc525f689a56b30d767d4f7e2ee56f60"
+}

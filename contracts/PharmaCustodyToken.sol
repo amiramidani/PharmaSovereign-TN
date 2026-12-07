@@ -115,6 +115,7 @@ contract PharmaCustodyToken is
         address to
     )
         external
+        nonReentrant
         onlyRole(COMMITMENT_BINDER_ROLE)
     {
         if (
@@ -160,6 +161,7 @@ contract PharmaCustodyToken is
         bool authorized
     )
         external
+        nonReentrant
         onlyRole(DEFAULT_ADMIN_ROLE)
     {
 
@@ -181,8 +183,8 @@ contract PharmaCustodyToken is
         address initialHolder
     )
         external
-        onlyRole(CUSTODY_ROLE)
         nonReentrant
+        onlyRole(CUSTODY_ROLE)
     {
 
         if (
@@ -198,16 +200,16 @@ contract PharmaCustodyToken is
 
         custodyHolder[tokenId] = initialHolder;
 
+        emit BatchRegistered(
+            tokenId,
+            initialHolder
+        );
+
         _mint(
             initialHolder,
             tokenId,
             1,
             ""
-        );
-
-        emit BatchRegistered(
-            tokenId,
-            initialHolder
         );
     }
 
@@ -219,8 +221,8 @@ contract PharmaCustodyToken is
         bytes32 commitmentHash
     )
         external
-        onlyRole(CUSTODY_ROLE)
         nonReentrant
+        onlyRole(CUSTODY_ROLE)
     {
 
         if (
@@ -268,19 +270,19 @@ contract PharmaCustodyToken is
 
         custodyHolder[tokenId] = to;
 
+        emit BatchCustodyTransferred(
+            tokenId,
+            from,
+            to,
+            commitmentHash
+        );
+
         _safeTransferFrom(
             from,
             to,
             tokenId,
             1,
             ""
-        );
-
-        emit BatchCustodyTransferred(
-            tokenId,
-            from,
-            to,
-            commitmentHash
         );
     }
 
