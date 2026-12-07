@@ -1,0 +1,70 @@
+{
+  "name": "PharmaSovereign alerts",
+  "nodes": [
+    {
+      "id": "django-alert",
+      "name": "Django alert",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pharma-alert",
+        "options": {}
+      },
+      "webhookId": "pharma-alert"
+    },
+    {
+      "id": "deduplicate-and-format",
+      "name": "Deduplicate and format",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const e = $input.first().json.body;\nconst memory = $getWorkflowStaticData('global');\nmemory.keys = memory.keys || [];\nconst key = `${e.kind}:${e.id}`;\nif (memory.keys.includes(key)) return [];   // duplicate\nmemory.keys = [...memory.keys, key].slice(-500);\nconst message = e.kind === 'anomaly'\n  ? `Tanbih: el harara kharjet 3al 7doud (lot ${e.batch}). Thabbet fel frigidaire.`\n  : `Recu blockchain mverifi, bloc ${e.block}: ${e.tx_hash}`;\nreturn [{ json: { ...e, message } }];"
+      }
+    },
+    {
+      "id": "notification-ready",
+      "name": "Notification ready",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Django alert": {
+      "main": [
+        [
+          {
+            "node": "Deduplicate and format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate and format": {
+      "main": [
+        [
+          {
+            "node": "Notification ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {}
+}

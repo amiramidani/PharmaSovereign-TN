@@ -40,7 +40,10 @@ from tunisovereign_core.pharma_agent_api import PharmaAgentView
 
 from tunisovereign_core.pharma_transfer_proposal import ProposalView, ProposalDecisionView
 
+from tunisovereign_core.pharma_stream import stream_view
+
 urlpatterns = [
+    path("api/v1/stream/", stream_view),
     path("api/v1/pharma-agent/", PharmaAgentView.as_view()),
     path("api/v1/transfer-proposals/", ProposalView.as_view()),
     path("api/v1/transfer-proposals/<int:execution_id>/decision/", ProposalDecisionView.as_view()),

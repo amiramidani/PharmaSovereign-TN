@@ -6,3 +6,13 @@ services:
     environment:
       BACKEND_URL: http://backend:8000
       ANVIL_URL: http://anvil-blockchain:8545
+  backend:
+    volumes:
+      - ./backend:/app/backend:ro
+    environment:
+      N8N_WEBHOOK_URL: http://n8n-boundary:5678/webhook/pharma-alert
+  grpc-service:
+    volumes:
+      - ./backend:/app/backend:ro
+    environment:
+      N8N_WEBHOOK_URL: http://n8n-boundary:5678/webhook/pharma-alert

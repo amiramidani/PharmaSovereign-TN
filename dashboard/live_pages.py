@@ -1,5 +1,6 @@
 """Week 4 live pages. All data goes through the backend, so its role rules apply."""
 
+import json
 import os
 
 import pandas as pd
@@ -155,6 +156,39 @@ def temperature_page():
     temperature_view(labels[st.selectbox("Batch", list(labels))])
 
 
+def stream_page():
+    st.header("Live event stream (SSE)")
+    st.caption("Listens to /api/v1/stream/ for 90 seconds. Start the sensor stream after clicking.")
+    if not st.button("Listen"):
+        return
+    status, chart, alerts = st.empty(), st.empty(), st.empty()
+    readings, found, name = [], [], None
+    try:
+        with requests.get(API + "/api/v1/stream/", stream=True, timeout=(5, 30),
+                          headers={"Authorization": f"Bearer {st.session_state.token}"}) as r:
+            if r.status_code != 200:
+                st.error(f"Stream refused (HTTP {r.status_code}). Sign in again.")
+                return
+            for line in r.iter_lines(chunk_size=1, decode_unicode=True):
+                if line.startswith("event: "):
+                    name = line[7:]
+                    if name == "ready":
+                        status.info("Connected. Waiting for events...")
+                    if name == "end":
+                        status.success("Stream finished.")
+                elif line.startswith("data: ") and name == "reading":
+                    readings.append(json.loads(line[6:]))
+                    status.info(f"{len(readings)} readings, {len(found)} anomalies received")
+                    df = pd.DataFrame(readings)
+                    df["timestamp"] = pd.to_datetime(df["timestamp"], format="ISO8601")
+                    chart.line_chart(df, x="timestamp", y="temperature_c")
+                elif line.startswith("data: ") and name == "anomaly":
+                    found.insert(0, json.loads(line[6:]))
+                    alerts.dataframe(pd.DataFrame(found), hide_index=True)
+    except requests.RequestException:
+        st.error("Stream interrupted.")
+
+
 def agent_page():
     st.header("Darja agent console")
     with st.form("agent"):
@@ -257,6 +291,7 @@ def receipt_page():
 LIVE_PAGES = {
     "Governorate map": map_page,
     "Live temperatures": temperature_page,
+    "Live stream (SSE)": stream_page,
     "Darja agent console": agent_page,
     "Agent traces": trace_page,
     "Receipt verifier": receipt_page,
