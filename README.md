@@ -1,228 +1,184 @@
-# PharmaSovereign-TN (DS2 Capstone, Track 2)
 
-Django 6 multi-protocol platform for drug authenticity and cold-chain
-monitoring between the Pharmacie Centrale de Tunisie (PCT) depots and
-regional hospital pharmacies. ISG Tunis, 2026-2027.
+# 💊 PharmaSovereign-TN
 
-## Domain model
-| Class | Role |
+### Anticiper les pénuries • Préserver les médicaments • Sécuriser la distribution
+
+**ISG Tunis — DS2 2026-2027 | Track 2**
+
+![Django](https://img.shields.io/badge/Django-6-092E20)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1)
+![Ollama](https://img.shields.io/badge/AI-Ollama-087B67)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)
+![Tests](https://img.shields.io/badge/Acceptance-26%2F26-success)
+
+## 🎯 Présentation
+
+PharmaSovereign-TN est une plateforme intelligente de surveillance et de traçabilité pharmaceutique, conçue pour accompagner la Pharmacie Centrale de Tunisie (PCT) et les pharmacies hospitalières.
+
+Elle combine intelligence artificielle, Machine Learning, communication multi-protocole et blockchain afin de répondre aux problématiques de disponibilité, de qualité et de sécurité des médicaments.
+
+## 💡 Objectifs
+
+- Anticiper les risques de pénurie.
+- Surveiller la chaîne du froid.
+- Détecter les anomalies et les détournements géographiques.
+- Proposer des plans de réapprovisionnement.
+- Sécuriser la traçabilité numérique des médicaments.
+- Faciliter l'accès aux données grâce à un assistant multilingue.
+
+## 📅 Réalisations du projet
+
+### Week 1 — Infrastructure et sécurité
+
+Construction des fondations techniques de la plateforme.
+
+- Architecture Django 6 multi-protocole.
+- Modélisation des données pharmaceutiques et diagrammes UML.
+- PostgreSQL et Redis.
+- API REST et GraphQL avec DataLoader.
+- Communication gRPC et simulateur de télémétrie.
+- Authentification JWT et contrôle d'accès à quatre rôles.
+- Validation des données et contraintes d'intégrité.
+
+### Week 2 — Machine Learning, MCP et Skills
+
+Développement des capacités d'analyse et de prévision.
+
+- Détection des anomalies par Isolation Forest, Z-Score et approche hybride.
+- Prévision des pénuries de médicaments à 24 heures.
+- Analyse des stocks, de la demande et des déficits.
+- Génération et exploitation de données synthétiques.
+- Évaluation des modèles : Precision, Recall, F1-score et WAPE.
+- Serveur FastMCP avec cinq outils et deux ressources.
+- Trois compétences modulaires pharmaceutiques.
+- Intégration des modèles ML avec Django.
+
+### Week 3 — Intelligence agentique et blockchain
+
+Développement d'un agent pharmaceutique souverain et sécurisé.
+
+- Agent LangGraph avec persistance PostgreSQL.
+- LLM local Qwen 2.5:3b via Ollama.
+- Entraînement supervisé du modèle Darja V4 sur un corpus de 2 107 exemples.
+- Routage hybride entre classifieur local et LLM.
+- Consultation intelligente des stocks, pénuries et lots via MCP.
+- Planification du réapprovisionnement interhospitalier.
+- Validation humaine des opérations sensibles.
+- Contrôle de provenance et attestations numériques.
+- Détection des détournements géographiques.
+- Commitments cryptographiques SHA-256.
+- Smart contracts Solidity et reçus vérifiables sur Anvil.
+- Validation expérimentale de la garde numérique ERC-1155 sur une blockchain isolée.
+
+### Week 4 — Dashboard, automatisation et intégration
+
+Transformation des composants techniques en une plateforme métier interactive.
+
+- Interface personnalisée aux couleurs pharmaceutiques.
+- Tableau de bord et indicateurs de surveillance.
+- Carte géographique des établissements tunisiens.
+- Consultation des stocks et prévisions de pénurie.
+- Surveillance des températures et anomalies.
+- Streaming des événements en temps réel via SSE.
+- Assistant textuel en Darja, français et anglais.
+- Présentation lisible des résultats de l'agent.
+- Historique des exécutions et inspection des traces.
+- Vérificateur de certificats blockchain.
+- Notifications automatiques et persistantes via n8n.
+- Optimisation des calculs ML et des temps de réponse.
+- Intégration et validation fonctionnelle des quatre Weeks.
+
+## 🛠️ Technologies utilisées
+
+| Composant | Technologies |
 |---|---|
-| StakeholderUser | Custom user, 4 roles: PHARMACIST, REGIONAL_AUDITOR, NATIONAL_ADMIN, AGENT_SERVICE |
-| PharmacyNode | PCT depot or hospital pharmacy |
-| MedicineBatch | One lot of a medicine (GTIN + lot number), held by one node |
-| ColdChainReading | Temperature reading of a batch |
-| CustodyTransfer | Append-only log of batch handovers between nodes |
-| AnomalyAndForecastEvent, AgentLoopExecution, OnChainZKReceipt | Used from Weeks 2-3 |
+| Backend | Django 6, Python |
+| API | REST, GraphQL, gRPC |
+| Base de données | PostgreSQL, Redis |
+| Intelligence artificielle | Ollama, Qwen 2.5:3b, LangGraph |
+| Machine Learning | Scikit-learn, Isolation Forest, Z-Score |
+| NLP | Darja V4, régression logistique, TF-IDF |
+| Communication agentique | FastMCP |
+| Blockchain | Solidity, Web3.py, ERC-1155, Foundry Anvil |
+| Interface | Streamlit, Plotly, SSE |
+| Automatisation | n8n |
+| Sécurité | JWT, RBAC, HMAC, Ed25519 |
+| Infrastructure | Docker Compose |
 
-UML diagrams are in `docs/`.
+## 📊 Résultats et validation
 
-## Security
-JWT (SimpleJWT) with role, governorate and wallet address inside the token.
-Everyone who registers starts as PHARMACIST; roles can only be raised by an admin.
-Secrets are read from `.env` (see `.env.example`).
+| Indicateur | Résultat |
+|---|---:|
+| Observations synthétiques de stock | 109 500 |
+| Identifiants de médicaments | 30 |
+| Établissements pharmaceutiques | 5 |
+| Horizon de prévision | 24 heures |
+| F1-score de prévision des pénuries | 95,38 % |
+| WAPE de prévision de la demande | 16,64 % |
+| Corpus linguistique Darja V4 | 2 107 exemples |
+| Contrôles d'acceptation finale | 26/26 |
+| Migrations Django | 9/9 |
+| Services Docker de la version textuelle | 7/7 |
+| Initialisation PostgreSQL neuve | Validée |
 
-## APIs
-- REST: `/api/auth/register|login|refresh/`, `/api/v1/pharmacy-nodes|batches|custody-transfers|readings/`
-- GraphQL: `/graphql/` (JWT required, DataLoader avoids N+1 queries)
-- gRPC: `protos/tunisovereign.proto`, server on port 50051, fed by `simulator/tunisian_simulator.py`
+Les résultats ML sont obtenus sur les données synthétiques d'évaluation du projet.
 
-## Run locally
+### Performances de l'assistant
 
-Use the Docker-based fresh installation guide below.
+| Opération | Temps mesuré |
+|---|---:|
+| Vérification d'un lot | 4,51 s |
+| Consultation du stock | 4,66 à 5,78 s |
+| Prévision des pénuries | 6,34 à 19,35 s |
+| Surveillance de la chaîne du froid | 9,26 s |
+| Traitement d'une demande ambiguë | 0,21 s |
+| Proposition de réapprovisionnement | 37,22 s |
 
-Project branches must be cloned with their Solidity dependency:
+## 🚀 Installation et utilisation
 
-    git submodule update --init contracts/lib/openzeppelin-contracts
+Cloner la version finale du projet :
 
-## PharmaSovereign-TN - Weeks 1 and 2
-
-### Technical documentation
-
-- [Weeks 1 and 2 delivery guide](docs/WEEK1_WEEK2_DELIVERY.md)
-- [Week 1 audit](docs/WEEK1_AUDIT.md)
-- [Week 2 report](docs/WEEK2_REPORT.md)
-- [Updated UML class diagram](docs/uml/01_class_diagram.md)
-- [Pharmaceutical traceability](docs/uml/02_traceability_sequence.md)
-- [Machine learning and MCP sequences](docs/uml/03_ml_mcp_sequence.md)
-
-### Implemented pharmaceutical components
-
-- Cold-chain anomaly detection and forecasting
-- Medicine inventory and 24-hour shortage forecasting
-- REST, GraphQL and gRPC integration
-- Five pharmaceutical MCP tools
-- Two MCP resources
-- Three pharmaceutical agent skills
-- PostgreSQL persistence and integrity constraints
-
-See the delivery guide for startup commands,
-evaluation results, limitations and handover notes.
-
-
-## Weeks 1 and 2 - Complementary corrections
-
-See [the corrections and technical handover guide](docs/WEEK1_WEEK2_CORRECTIONS.md).
-
-This document explains the additional API, GraphQL,
-Agent Skills, simulator and integration improvements
-completed before Week 3.
-
-## Fresh installation and reproducible demonstration
-
-Run all commands from the repository root.
-
-1. Configure the local environment:
-
-       test -f .env || cp .env.example .env
-
-   Replace development secrets before deployment.
-
-2. Build the Docker images:
-
-       docker compose build backend grpc-service dashboard
-
-3. Start PostgreSQL and Redis:
-
-       docker compose up -d db redis
-
-4. Once PostgreSQL is ready, apply migrations:
-
-       docker compose run --rm --no-deps backend python backend/manage.py migrate
-
-5. Create the demonstration data:
-
-       docker compose run --rm --no-deps -T backend python backend/manage.py shell < scripts/seed_demo.py
-
-6. Import the synthetic pharmaceutical inventory:
-
-       docker compose run --rm --no-deps -T backend python backend/manage.py shell < scripts/import_inventory.py
-
-7. Start backend and gRPC:
-
-       docker compose up -d backend grpc-service
-
-8. Run the telemetry simulator:
-
-       docker compose run --rm --no-deps -T -e GRPC_TARGET=grpc-service:50051 backend python simulator/tunisian_simulator.py
-
-9. Start the remaining services:
-
-       docker compose up -d anvil-blockchain n8n-boundary dashboard
-
-Expected inventory:
-
-- 5 pharmacy nodes.
-- 30 synthetic medicine GTINs.
-- 109500 daily inventory snapshots.
-
-The seed uses the canonical UUIDs from the inventory CSV.
-Existing conflicting identities are rejected, not overwritten.
-Repeated seed and import operations must not create duplicates.
-
-The dashboard displays pharmaceutical evaluation reports and a local Darja parser demonstration.
-
-The saved ML models and versioned datasets are reused.
-Retraining is not required for the standard demonstration.
-
-### Reproducibility tests
-
-       docker compose run --rm --no-deps backend python backend/manage.py test tunisovereign_core.test_pharma_bootstrap --noinput
-
-These tests use a separate Django test database.
-
-
-## Week 3 - Agent and blockchain
-
-Implemented components:
-
-- Multilingual Ollama Qwen 2.5 3B pharmaceutical agent.
-- Cyclic LangGraph with bounded MCP retry.
-- Emergency Rebalancing Planner for synthetic scenarios.
-- Pharmaceutical policy and scoped data access.
-- Persistent PostgreSQL human approval checkpoints.
-- Administrative intent-to-custody binding.
-- SHA-256 commitments and verified blockchain receipts.
-- Transaction reservation, monitoring and recovery.
-- Administrative audit events.
-- Secure agent and anchor REST APIs.
-- Separately validated ERC-1155 digital custody extension.
-
-### Week 3 documentation
-
-- [Technical delivery and handover](docs/WEEK3_DELIVERY.md)
-- [Updated domain model](docs/uml/01_class_diagram.md)
-- [Agent workflow](docs/uml/04_week3_agent_workflow.md)
-- [Blockchain and approval sequences](docs/uml/05_week3_blockchain_sequence.md)
-- [ERC-1155 demonstration evidence](reports/week3_erc1155_demo.json)
-
-### Local LLM
-
-Install Ollama on the host:
-
-    ollama pull qwen2.5:3b
-
-Configure the backend environment:
-
-    OLLAMA_BASE_URL=http://host.docker.internal:11434
-    OLLAMA_MODEL=qwen2.5:3b
-
-Do not commit .env or private commitment secrets.
-
-### Agent endpoints
-
-- POST /api/v1/pharma-agent/
-- POST /api/v1/darja-intent/
-- GET and POST /api/v1/anchor-requests/
-- Administrative review, start, approve, reject, resume,
-  submit and monitor actions.
-- GET /api/v1/zk-receipts/
-
-Example authenticated agent payload:
-
-```json
-{
-    "text": "Thabetli stock GTIN 00000009000018 fi Sfax",
-    "synthetic": true,
-    "as_of": "2025-12-30",
-    "enable_rebalancing": false
-}
+```bash
+git clone --recurse-submodules -b week1-4-integration https://github.com/amiramidani/PharmaSovereign-TN.git
+cd PharmaSovereign-TN
 ```
 
-Synthetic mode requires national administrator access.
+Suivre le [guide d'installation complet](docs/final/08_INSTALLATION_FINALE.md) pour configurer l'environnement, initialiser PostgreSQL, importer les données, préparer Ollama, Anvil et n8n.
 
-### Solidity validation
+### Interfaces locales
 
-    git submodule update --init contracts/lib/openzeppelin-contracts
-    bash scripts/test_pharma_solidity.sh
+| Service | Adresse |
+|---|---|
+| Dashboard | http://localhost:8501 |
+| Backend Django | http://localhost:8000 |
+| GraphQL | http://localhost:8000/graphql/ |
+| gRPC | localhost:50051 |
+| Blockchain Anvil | http://localhost:8545 |
+| Automatisation n8n | http://localhost:5678 |
 
-The combined Solidity suite contains 29 tests.
+## 📚 Documentation
 
-### Important limitations
+- [Guide d'installation](docs/final/08_INSTALLATION_FINALE.md)
+- [Rapport de validation finale](docs/final/07_FINAL_ACCEPTANCE.md)
+- [Diagrammes UML et séquences](docs/uml/07_final_models_and_week4_sequences.md)
+- [Résultats des tests fonctionnels](reports/final_acceptance_runtime.json)
+- [Validation de l'initialisation PostgreSQL](reports/fresh_bootstrap_smoke.json)
 
-The operational blockchain workflow uses PharmaSovereignLedger.
-PharmaCustodyToken was demonstrated separately on an isolated
-Anvil network and is not yet integrated with the operational
-Django custody path.
+## 🔐 Périmètre et sécurité
 
-The cryptographic mechanism is a salted SHA-256 commitment,
-not a generated zero-knowledge proof.
+PharmaSovereign-TN est un prototype académique utilisant des données synthétiques.
 
-Insufficient pharmaceutical evidence blocks operational
-blockchain submission.
+Les opérations sensibles nécessitent une validation humaine et des éléments de preuve suffisants.
 
-Never replay historical transfers as new operations.
+La blockchain utilise des commitments cryptographiques et des certificats vérifiables. Elle ne constitue pas une preuve Zero-Knowledge complète.
 
-Do not use docker compose down -v to troubleshoot this project.
-Preserve PostgreSQL and Anvil persistent volumes.
+La reconnaissance vocale locale demeure expérimentale et désactivée par défaut. Les scénarios de consultation textuelle multilingue ont été validés.
 
-See the Week 3 delivery report for detailed results,
-fresh-environment requirements and Week 4 handover notes.
+L'initialisation d'une base PostgreSQL neuve a été vérifiée. La reproductibilité intégrale sur un autre ordinateur reste à confirmer.
 
-<!-- PHARMA V4 RELEASE -->
-## Livraison V4 — Weeks 1 à 3
+---
 
-- [Guide de livraison et configuration](docs/final/00_RELEASE_V4.md)
-- [UML et séquences à jour](docs/uml/06_v4_current_models_and_sequences.md)
-- [Preuves et résultats de validation](reports/week3_hardening_validation.json)
+**PharmaSovereign-TN — ISG Tunis | 2026-2027**
 
-Les anciens documents restent disponibles comme historique. Les contrats renforcés ont été validés sur une chaîne isolée ; ne pas remplacer les artefacts d'un déploiement actif.
+*Intelligence artificielle souveraine au service de la sécurité pharmaceutique.*
