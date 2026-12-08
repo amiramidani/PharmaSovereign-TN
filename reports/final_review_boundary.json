@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "inbound_jwt": true,
+  "scheduled_path_tested": true,
+  "scheduled_timer_firing_observed": false,
+  "unauthenticated_denied": true,
+  "outbound_inbox": true,
+  "test_email": true,
+  "external_email_sent": false,
+  "deduplicated": true,
+  "no_new_custody_or_receipt": true,
+  "event": 86,
+  "scope": "Local Mailpit test mailbox; real SMTP/Telegram delivery requires separate credentials"
+}

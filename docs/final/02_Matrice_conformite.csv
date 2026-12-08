@@ -1,31 +1,11 @@
-﻿Week;Page imprimée;Exigence;Fichiers indicatifs;Preuve;Statut;Action restante;Priorité
-1;3–5, 18, 20;Django 6 / PostgreSQL / Redis / Docker;"docker-compose.yml ; backend/config/";"7 services Up ; Django check";Vérifié dans les campagnes citées;Tester clone vierge et versions figées;P1
-1;10–12, 18, 20;Modèle domaine et index / contraintes;"backend/tunisovereign_core/models.py ; migrations/";Tests bootstrap et API;Vérifié dans les campagnes citées;Vérifier UML final contre classes;P1
-1;18, 20;UML de classes et séquence exacts;"docs/ ; slides à finaliser";Aucun UML final fourni;Non vérifiable sur les pièces finales;Mettre à jour depuis code final;P1
-1;12, 18, 20;JWT register/login/refresh et claims;"auth_api.py ; permissions.py";Inscription non privilégiée, JWT invalide, RBAC;Partiellement complet;Vérifier explicitement refresh et claims role/governorate/wallet;P1
-1;12, 18, 20;4 rôles et filtrage géographique;"models.py ; permissions.py ; api_rest.py";Tests Week 2 API/GraphQL;Vérifié dans les campagnes citées;Préserver scopes;P0
-1;7, 12, 18, 20;DRF barcode scan, validation des lots;"api_rest.py ; pharma_agent_api.py";"Scans autorisés/interdits/expirés ; POST agentique";Vérifié dans les campagnes citées;Smoke HTTP avec JWT;P1
-1;7, 12, 18, 20;GraphQL imbriqué et DataLoader;schema_graphql.py;1 requête pour 1 et 12 lots, audit traces;Vérifié dans les campagnes citées;Conserver tests N+1;P1
-1;7, 12–13, 18, 20;gRPC streaming et stubs protobuf;"grpc_service/server.py ; protos/tunisovereign.proto";180 lectures, trois lots, replay, HMAC;Vérifié dans les campagnes citées;TLS si déploiement hors local;P1
-1;12–13;RPC unaire TriggerUrgentAudit;grpc_service/server.py;RPC admin authentifié;Vérifié dans les campagnes citées;Ne pas confondre avec exécution on-chain;P1
-2;17–18, 20;Simulateur réaliste et injection reproductible;"simulator/ ; tests/test_pharma_simulator.py";"Tests simulateur ; gRPC";Partiellement complet;Montrer saisonnalité et diversion géographique;P1
-2;17–18, 20;IsolationForest, Z-score, prévision thermique;"ml_anomaly.py ; pharma_detection.py ; pharma_forecasting.py";Tests engine, detection, forecasting;Vérifié dans les campagnes citées;Documenter seuil conservateur et durée critique indicative;P1
-2;18, 20;Precision Recall F1 sur anomalies étiquetées;"reports/ ; tests/test_pharma_engine.py";"test_saved_metrics OK ; valeurs non fournies ici";Partiellement complet;Extraire métriques originales et confusion;P1
-2;7–8;Prévision stocks / pénuries;"pharma_inventory_features.py ; pharma_inventory_service.py";109500 observations, tests stock et no leakage;Vérifié dans les campagnes citées;Données synthétiques, quantité lot non vérifiée;P1
-2;8, 13–15, 18, 20;MCP ≥2 ressources et ≥2 outils;"mcp_server/pct_inventory_mcp.py ; agent/pharma_mcp_client.py";"MCP invoqué ; inventaire antérieur 2/5";Partiellement complet;Lister ressources/outils finaux et appels réels;P1
-2;8, 13–15, 18, 20;3 Skills Track 2 + tests;agent/skills/pharma_skills.py;Suite test_pharma_skills OK;Vérifié dans les campagnes citées;Prouver appels effectifs dans scénario;P1
-3;12, 19;Darja audio OU texte déclenche LangGraph;"pharma_darja_api.py ; pharma_agent_api.py";Tests endpoint, Qwen réel sur 28 phrases;Vérifié dans les campagnes citées;"Audio facultatif au niveau de cette route; console Week 4";P1
-3;13–14, 19, 20;StateGraph cyclique et auto-correction;agent/pharma_agent.py;test_cycle et business_recheck;Vérifié dans les campagnes citées;Montrer trace avec correction bornée;P1
-3;13, 19, 20;Checkpoint PostgreSQL;"agent/pharma_checkpoint.py ; pharma_anchor_resume.py";Reprise après interruption, lock et droits;Partiellement complet;Généraliser persistance au graphe de consultation si exigé;P1
-3;7–8, 19;Détection diversion + scan + gRPC → agent;"pharma_grpc_trigger.py ; api_rest.py";Scan agentique, anomalies thermiques persistées;Partiellement complet;Déclenchement diversion géographique complet à démontrer;P1
-3;8;Emergency Rebalancing Planner;agent/pharma_rebalancing*.py;Tests planner / graph;Partiellement complet;"Simulation uniquement ; vérifier intégration parcours réel";P1
-3;13–15;Policy Gate et contrôle humain;"agent/pharma_policy.py ; pharma_anchor_service.py";Tests refus, révocation, approbation;Vérifié dans les campagnes citées;Ne jamais contourner;P0
-3;8, 19;Garde ERC-1155 dans la boucle agentique;"PharmaCustodyToken.sol ; pharma_transfer_proposal.py";"E2E synthétique ; 7 tests propositions";Partiellement complet;Relier proposition et exécution avec preuves vérifiées;P1
-3;15, 19–20;Ancrage Solidity et reçu Django;"PharmaSovereignLedger.sol ; pharma_blockchain_client.py ; pharma_receipt_service.py";2 Ledger et 2 E2E historiques isolés;Vérifié dans les campagnes citées;Conserver vérification réseau et reçu;P0
-3;8, 15, 20;Authenticité/confidentialité par commitment/ZK;"agent/skills/pharma_skills.py ; pharma_execution_evidence.py";Commitment salé, ouverture, refus preuves absentes;Partiellement complet;"Pas de preuve ZK ni authenticité réelle; documenter";P1
-3;19–20;Ollama LLM et entraînement Darja (amélioration);"agent/pharma_llm.py ; pharma_darja_hybrid.py ; scripts/train_pharma_darja*.py";"120 phrases V3 78,33 %; 16 tests; chargement permanent";Partiellement complet;Évaluation humaine à l’aveugle et hybrid V3 complet;P1
-3;20;Secrets .env et reproductibilité;"scripts/seed_demo.py ; .env.example ; .gitignore";Ancienne chaîne secret absente du grep suivi;Partiellement complet;Rotation historique et scan final avant publication;P0
-4;19–20;Carte, télémétrie/anomalies, console Darja, trace, vérification blockchain;dashboard/;Conteneur Up seulement;Hors périmètre Weeks 1–3;Implémenter et tester en équipe;P1
-4;19–20;n8n et SSE/WebSockets;"workflows/ ; ASGI/Channels";Conteneur n8n Up seulement;Hors périmètre Weeks 1–3;Intégration boundary + live update;P1
-4;19–21;Archive, slides PPTX/PDF, vidéo 5–10 min;Livrables groupe;Pas fournis dans cet audit;Hors périmètre Weeks 1–3;Finaliser avant 08/12 23h59;P0
-Oral;20;Maîtrise individuelle et code live;Démonstration et questions;Non évalué;Hors périmètre Weeks 1–3;Préparer chaque membre;P0
+﻿Week;Exigence;Statut;Périmètre et preuves;Référence
+W1;REST / GraphQL / gRPC;Validé;"26/26 local acceptance; ingestion and RBAC regression history";reports/final_acceptance_runtime.json
+W1;Modèles Django, UML, JWT et 4 rôles;Validé;"9 migrations, 12 modèles et 16 relations; source Mermaid finale";docs/uml/07_final_models_and_week4_sequences.md
+W2;Simulation et ML;Validé;"109500 snapshots synthétiques; métriques et prévisions";reports/final_ml_evaluation.json
+W2;FastMCP et Skills;Validé;5 outils, 2 ressources, compétences testées;docs/WEEK2_REPORT.md
+W3;LangGraph, PostgreSQL, Ollama et Darja;Validé sur scénarios;"Routage et traces; pas de garantie linguistique générale";reports/final_acceptance_runtime.json
+W3;ERC-1155 et commitments;Validé dans le périmètre;"Certificat local vérifié; garde numérique en tests isolés; pas de ZK complet";reports/week3_hardening_validation.json
+W4;Dashboard et SSE;Validé localement;"Carte, températures, traces, vérification blockchain; accès SSE testé";reports/final_acceptance_runtime.json
+W4;n8n notifications;Validé localement;"Inbox et mail de test Mailpit dédupliqués; entrée webhook JWT et parcours planifié validés via déclenchement manuel; pas de livraison externe réelle";docs/final/09_FINAL_REVIEW_CORRECTIONS.md
+W4;Voice/Text;Texte validé;"Voix expérimentale non certifiée; configuration locale préservée";docs/week4_voice_performance_ux.md
+W4;Docker et démarrage;Bootstrap DB validé;"Volume PostgreSQL explicite; script de démarrage ajouté; installation complète sur autre machine non certifiée";reports/fresh_bootstrap_smoke.json

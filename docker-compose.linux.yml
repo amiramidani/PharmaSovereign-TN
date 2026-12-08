@@ -1,0 +1,10 @@
+services:
+  backend:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  grpc-service:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  dashboard:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

@@ -1,0 +1,143 @@
+{
+  "nodes": [
+    {
+      "id": "django-alert",
+      "name": "Django alert",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pharma-alert-mail",
+        "options": {},
+        "authentication": "headerAuth",
+        "responseMode": "onReceived"
+      },
+      "webhookId": "pharma-alert-mail"
+    },
+    {
+      "id": "deduplicate-and-format",
+      "name": "Validate event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const e = $input.first().json.body;\nif (!e || !['anomaly','receipt'].includes(e.kind) || !Number.isSafeInteger(e.id) || e.id <= 0) throw new Error('Invalid event');\nreturn [{json:{kind:e.kind,id:e.id}}];"
+      }
+    },
+    {
+      "id": "deliver-inbox",
+      "name": "Deliver to Django inbox",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/api/v1/internal/notification/",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    },
+    {
+      "id": "mail-payload",
+      "name": "Prepare fresh email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const receipt = $input.first().json;\nif (receipt.created !== true) return [];\nconst e = $('Validate event').first().json;\nif (!['anomaly','receipt'].includes(e.kind) || !Number.isSafeInteger(e.id)) throw new Error('Invalid event');\nreturn [{json:{From:{Email:'alerts@pharmasovereign.test'},To:[{Email:'operator@pharmasovereign.test'},{Email:'auditor@pharmasovereign.test'}],Subject:`[DEMO] PharmaSovereign ${e.kind}:${e.id}`,Text:'Une alerte pharmaceutique de demonstration a ete enregistree. Consultez le dashboard securise pour les details. Aucune donnee patient ni action automatique.'}}];"
+      }
+    },
+    {
+      "id": "mailpit-send",
+      "name": "Send demo email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1210,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://mailpit:8025/api/v1/send",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Django alert": {
+      "main": [
+        [
+          {
+            "node": "Validate event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate event": {
+      "main": [
+        [
+          {
+            "node": "Deliver to Django inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deliver to Django inbox": {
+      "main": [
+        [
+          {
+            "node": "Prepare fresh email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare fresh email": {
+      "main": [
+        [
+          {
+            "node": "Send demo email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "name": "PharmaSovereign alerts + mail demo",
+  "settings": {
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

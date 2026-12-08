@@ -114,9 +114,32 @@ if page == "Overview":
             c.metric("Horizon",f"{s['horizon_hours']} h")
         st.caption("Résultats de test, non indicateurs de disponibilité actuelle.")
 elif page == "Inventory and shortages":
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    from prospective_inventory import compute
     st.header("Stocks & pénuries")
-    st.caption("Exploration des prévisions historiques du jeu de test · horizon 24 h · sans réapprovisionnement confirmé.")
-    df=report("shortage_test_predictions.csv")
+    mode = st.radio("Mode de consultation", ["Simulation prospective à J+1", "Évaluation historique (2025)"], horizontal=True)
+    if mode == "Simulation prospective à J+1":
+        today = datetime.now(ZoneInfo("Africa/Tunis")).date()
+        a,b = st.columns(2)
+        a.metric("Situation simulée", today.strftime("%d/%m/%Y"))
+        b.metric("Prévision pour demain", (today+timedelta(days=1)).strftime("%d/%m/%Y"))
+        st.info("Scénario synthétique : 60 jours de demande simulée par rééchantillonnage historique selon le jour de la semaine, gestion simulée des stocks et prédiction réelle avec le modèle entraîné. Aucun stock national réel ; aucun réapprovisionnement futur confirmé.")
+        @st.cache_data(show_spinner=False, max_entries=4)
+        def prospective(ref, source_version, model_version):
+            return compute(ROOT, ref)
+        try:
+            with st.spinner("Calcul des prévisions à J+1…"):
+                df = prospective(today, (ROOT/"data/pharma_inventory.csv").stat().st_mtime_ns, (ROOT/"artifacts/pharma_demand_forecast.joblib").stat().st_mtime_ns)
+            st.caption(f"Modèle entraîné : {df.model.iloc[0]} · Simulation reproductible par date · Lecture seule")
+        except Exception:
+            st.error("La simulation prospective n’a pas pu être calculée. Consultez les journaux du dashboard.")
+            import logging
+            logging.exception("Prospective synthetic forecast failed")
+            df = None
+    else:
+        st.caption("Évaluation historique du jeu de test · horizon 24 h · données synthétiques.")
+        df=report("shortage_test_predictions.csv")
     if df is None or df.empty:
         st.info("Rapport d’évaluation non disponible.")
     else:
@@ -126,7 +149,7 @@ elif page == "Inventory and shortages":
         selection=df if region=="Tous" else df[df.governorate==region]
         dates=sorted(selection.date.dropna().unique().tolist(),reverse=True)
         if dates:
-            date=right.selectbox("Date de prévision historique",dates)
+            date=right.selectbox("Date cible",dates)
             day=selection[selection.date==date]
             risk=day[day.predicted_shortage==1].sort_values("forecasted_deficit_24h",ascending=False)
             c1,c2,c3=st.columns(3)
@@ -135,14 +158,15 @@ elif page == "Inventory and shortages":
             c3.metric("Déficit prévu (unités)",f"{risk.forecasted_deficit_24h.sum():,.0f}")
             st.subheader("Priorités de réapprovisionnement")
             if risk.empty:
-                st.info("Aucun risque prévu dans cette sélection historique.")
+                st.info("Aucun risque prévu dans cette sélection.")
             else:
                 by_region=risk.groupby("governorate",as_index=False).forecasted_deficit_24h.sum()
                 chart(px.bar(by_region,x="governorate",y="forecasted_deficit_24h",color_discrete_sequence=["#0D9B81"],labels={"governorate":"Gouvernorat","forecasted_deficit_24h":"Unités de déficit prévu"}))
                 cols={"pharmacy_node":"Établissement","governorate":"Gouvernorat","gtin":"GTIN","available_stock":"Stock disponible","predicted_demand":"Demande prévue","forecasted_deficit_24h":"Déficit prévu"}
                 st.dataframe(risk[list(cols)].rename(columns=cols),hide_index=True,use_container_width=True,height=350)
-            st.caption("Prévisions historiques synthétiques : une validation humaine reste indispensable.")
-    st.button("Poser une question à l’assistant sur les données",on_click=go,args=("Darja agent console",),type="primary")
+            st.caption("Prévisions synthétiques : une validation humaine reste indispensable.")
+    st.button("Poser une question à l’assistant sur les données historiques",on_click=go,args=("Darja agent console",),type="primary")
+    st.caption("L’assistant conserve son historique PostgreSQL de 2025 ; cette simulation prospective indépendante n’est pas injectée dans ses données.")
     with st.expander("Performance du modèle de pénurie"):
         s=report("shortage_test_summary.json")
         if s:

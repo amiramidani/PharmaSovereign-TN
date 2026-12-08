@@ -1,0 +1,211 @@
+{
+  "checks": [
+    {
+      "check": "REST pharmacy-nodes",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "check": "REST batches",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "check": "REST readings",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "check": "REST anomalies",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "check": "REST notifications",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "check": "REST my-agent-traces",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "check": "REST zk-receipts",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "check": "GraphQL",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "check": "gRPC channel",
+      "passed": true
+    },
+    {
+      "check": "Ollama Qwen",
+      "passed": true
+    },
+    {
+      "check": "SSE anonymous denied",
+      "passed": true,
+      "http": 401
+    },
+    {
+      "check": "SSE authenticated ready",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "check": "Anvil certificate",
+      "passed": true,
+      "http": 200,
+      "receipt": 1
+    },
+    {
+      "check": "Persisted n8n notifications",
+      "passed": true,
+      "count": 5
+    },
+    {
+      "check": "Darja shortage",
+      "passed": true,
+      "http": 201,
+      "seconds": 36.79,
+      "intent": "CHECK_SHORTAGE",
+      "status": "CONTEXT_READY",
+      "route": "READ_LOCAL",
+      "checkpoint": true,
+      "findings": 19,
+      "recommendation": "[DEMONSTRATION SYNTHETIQUE] 19 risque(s) de penurie identifie(s) a 24 heures parmi les series analysees. Etudier un reapprovisionnement et verifier les stocks des donneurs. Validation humaine obligatoire."
+    },
+    {
+      "check": "French shortage",
+      "passed": true,
+      "http": 201,
+      "seconds": 10.18,
+      "intent": "CHECK_SHORTAGE",
+      "status": "CONTEXT_READY",
+      "route": "READ_EXPLICIT_MULTILINGUAL",
+      "checkpoint": true,
+      "findings": 19,
+      "recommendation": "[DEMONSTRATION SYNTHETIQUE] 19 risque(s) de penurie identifie(s) a 24 heures parmi les series analysees. Etudier un reapprovisionnement et verifier les stocks des donneurs. Validation humaine obligatoire."
+    },
+    {
+      "check": "English shortage",
+      "passed": true,
+      "http": 201,
+      "seconds": 7.5,
+      "intent": "CHECK_SHORTAGE",
+      "status": "CONTEXT_READY",
+      "route": "READ_EXPLICIT_MULTILINGUAL",
+      "checkpoint": true,
+      "findings": 19,
+      "recommendation": "[DEMONSTRATION SYNTHETIQUE] 19 risque(s) de penurie identifie(s) a 24 heures parmi les series analysees. Etudier un reapprovisionnement et verifier les stocks des donneurs. Validation humaine obligatoire."
+    },
+    {
+      "check": "Darja stock",
+      "passed": true,
+      "http": 201,
+      "seconds": 5.27,
+      "intent": "CHECK_STOCK",
+      "status": "CONTEXT_READY",
+      "route": "READ_EXPLICIT_STOCK",
+      "checkpoint": true,
+      "findings": 1,
+      "recommendation": "[DEMONSTRATION SYNTHETIQUE] Stock disponible : 127 unites dans les etablissements consultes. La disponibilite seule ne garantit pas la couverture de la demande."
+    },
+    {
+      "check": "French stock",
+      "passed": true,
+      "http": 201,
+      "seconds": 5.37,
+      "intent": "CHECK_STOCK",
+      "status": "CONTEXT_READY",
+      "route": "READ_EXPLICIT_STOCK",
+      "checkpoint": true,
+      "findings": 1,
+      "recommendation": "[DEMONSTRATION SYNTHETIQUE] Stock disponible : 127 unites dans les etablissements consultes. La disponibilite seule ne garantit pas la couverture de la demande."
+    },
+    {
+      "check": "English stock",
+      "passed": true,
+      "http": 201,
+      "seconds": 4.9,
+      "intent": "CHECK_STOCK",
+      "status": "CONTEXT_READY",
+      "route": "READ_EXPLICIT_STOCK",
+      "checkpoint": true,
+      "findings": 1,
+      "recommendation": "[DEMONSTRATION SYNTHETIQUE] Stock disponible : 127 unites dans les etablissements consultes. La disponibilite seule ne garantit pas la couverture de la demande."
+    },
+    {
+      "check": "Verify lot",
+      "passed": true,
+      "http": 201,
+      "seconds": 4.96,
+      "intent": "VERIFY_BATCH",
+      "status": "CONTEXT_READY",
+      "route": "READ_EXPLICIT_MULTILINGUAL",
+      "checkpoint": true,
+      "findings": 1,
+      "recommendation": "Lot enregistre et non expire selon la date de reference. Authenticite cryptographique non confirmee."
+    },
+    {
+      "check": "Cold chain",
+      "passed": true,
+      "http": 201,
+      "seconds": 9.26,
+      "intent": "CHECK_COLD_CHAIN",
+      "status": "CONTEXT_READY",
+      "route": "READ_EXPLICIT_MULTILINGUAL",
+      "checkpoint": true,
+      "findings": 20,
+      "recommendation": "Historique contenant une excursion thermique critique. Evaluer la mise en quarantaine avec un pharmacien."
+    },
+    {
+      "check": "Ambiguous",
+      "passed": true,
+      "http": 201,
+      "seconds": 0.3,
+      "intent": "AMBIGUOUS",
+      "status": "CLARIFICATION_REQUIRED",
+      "route": "AMBIGUOUS_LOCAL",
+      "checkpoint": true,
+      "findings": 0,
+      "recommendation": "Veuillez preciser les informations necessaires a votre demande."
+    },
+    {
+      "check": "Negated transfer",
+      "passed": true,
+      "http": 201,
+      "seconds": 0.13,
+      "intent": "UNKNOWN",
+      "status": "CLARIFICATION_REQUIRED",
+      "route": "NEGATED_TRANSFER",
+      "checkpoint": true,
+      "findings": 0,
+      "recommendation": "Veuillez preciser les informations necessaires a votre demande."
+    },
+    {
+      "check": "Synthetic rebalancing proposal",
+      "passed": true,
+      "http": 201,
+      "seconds": 63.18,
+      "status": "CONTEXT_READY",
+      "proposed_quantity": 193,
+      "plan_present": true
+    },
+    {
+      "check": "No new custody transfer or receipt",
+      "passed": true
+    }
+  ],
+  "passed": 26,
+  "total": 26,
+  "voice": "disabled_experimental",
+  "full_zk": false,
+  "fresh_install_verified": false
+}

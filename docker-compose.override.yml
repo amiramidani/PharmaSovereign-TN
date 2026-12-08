@@ -31,9 +31,22 @@ services:
       - no-new-privileges:true
     restart: unless-stopped
 
+  mailpit:
+    profiles: [mail-demo]
+    image: axllent/mailpit:latest
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: "200"
+    volumes:
+      - pharma_mail_demo:/data
+    ports:
+      - "127.0.0.1:8025:8025"
+    restart: unless-stopped
+
 networks:
   pharma_voice_internal:
     internal: true
 
 volumes:
+  pharma_mail_demo:
   pharma_n8n_data:

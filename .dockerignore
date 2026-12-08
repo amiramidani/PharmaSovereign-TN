@@ -17,3 +17,6 @@ venv
 **/*.dump
 **/*.p12
 **/*.pfx
+
+# Local PostgreSQL override (private)
+/docker-compose.local-storage.yml

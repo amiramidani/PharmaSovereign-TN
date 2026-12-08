@@ -7,7 +7,11 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 from .models import AnomalyAndForecastEvent, OnChainZKReceipt
 logger = logging.getLogger(__name__)
-URL = "http://n8n-boundary:5678/webhook/pharma-alert"
+BASE_URL = "http://n8n-boundary:5678/webhook/"
+ALERT_PATH = os.environ.get("PHARMA_N8N_ALERT_PATH", "pharma-alert")
+if ALERT_PATH not in {"pharma-alert", "pharma-alert-mail"}:
+    raise ValueError("Invalid internal n8n alert path")
+URL = BASE_URL + ALERT_PATH
 
 def post(payload):
     secret = os.environ.get("PHARMA_N8N_SECRET", "")

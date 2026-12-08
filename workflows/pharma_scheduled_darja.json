@@ -1,0 +1,160 @@
+{
+  "name": "PharmaSovereign scheduled lot check",
+  "nodes": [
+    {
+      "id": "daily",
+      "name": "Daily check 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        200
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "manual",
+      "name": "Authenticated demo trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        400
+      ],
+      "webhookId": "pharma-scheduled-test",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pharma-scheduled-test",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "login",
+      "name": "Obtain scoped pharmacist JWT",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/api/auth/login/",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    },
+    {
+      "id": "darja",
+      "name": "Daily Darja lot verification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        730,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/api/v1/darja-intent/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $json.access }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"text\":\"Thabetli LOT-001\"}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "safe-result",
+      "name": "Safe result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        990,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json; if(d.action_executed!==false || d.parsed_intent?.intent!=='VERIFY_BATCH' || d.status!=='CONTEXT_READY') throw new Error('Expected read-only lot result'); return [{json:{execution_id:d.execution_id,intent:d.parsed_intent.intent,status:d.status,action_executed:false}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Daily check 07:00": {
+      "main": [
+        [
+          {
+            "node": "Obtain scoped pharmacist JWT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authenticated demo trigger": {
+      "main": [
+        [
+          {
+            "node": "Obtain scoped pharmacist JWT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtain scoped pharmacist JWT": {
+      "main": [
+        [
+          {
+            "node": "Daily Darja lot verification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Darja lot verification": {
+      "main": [
+        [
+          {
+            "node": "Safe result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false,
+    "timezone": "Africa/Tunis"
+  }
+}

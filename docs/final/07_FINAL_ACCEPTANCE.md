@@ -61,3 +61,6 @@ Campagne locale enregistrée : **26/26 contrôles réussis**. Ce résultat ne co
 - `workflows/pharma_alerts.json` : `98c94e8a03e46eb04e3eb61a2bf840e64a64d14d621b97ce78f0912b19f100e4`
 - `scripts/final_acceptance_runtime.py` : `91d22ce6b8e8b12d3a717d2aac8bf23dff8969f1cf5a6a2562a69de715f690e4`
 - `reports/final_acceptance_runtime.json` : `cfb10d6d4fc4927a070fd9d218181ee3ac1c2ee4e10459ccd5e3d63bfb6b4d62`
+
+<!-- HISTORICAL ACCEPTANCE HASHES -->
+Les empreintes ci-dessus correspondent à la campagne validée avant les corrections de stockage et de frontière n8n. Voir [les contrôles supplémentaires](09_FINAL_REVIEW_CORRECTIONS.md).

@@ -175,3 +175,8 @@ DS2 2026-2027 - Track 2.
 
 Souveraineté numérique, intelligence artificielle et
 sécurité de la chaîne d'approvisionnement pharmaceutique.
+
+<!-- FINAL REVIEW INSTALLATION -->
+## Démarrage simplifié
+
+Sur un **nouveau clone** et après installation des prérequis (Docker Compose, Python 3, Git, Ollama local), lancer `bash scripts/bootstrap.sh`. Le script crée des secrets privés, prépare la base, les modèles et le contrat de démonstration. Les workflows n8n nécessitent un compte local et une configuration initiale des credentials. Voir [les corrections finales](docs/final/09_FINAL_REVIEW_CORRECTIONS.md). Le volume PostgreSQL existant doit toujours être préservé.
