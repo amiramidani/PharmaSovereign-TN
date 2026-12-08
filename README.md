@@ -425,3 +425,10 @@ Projet consacré à la souveraineté numérique, à l'intelligence artificielle 
 **PharmaSovereign-TN**
 
 Anticiper les pénuries. Préserver les médicaments. Sécuriser la distribution.
+
+
+## Diagramme de cas d'utilisation
+
+![Diagramme de cas d'utilisation](docs/uml/final/06_use_case_diagram.png)
+
+[Description des cas d'utilisation](docs/uml/08_use_cases.md)
