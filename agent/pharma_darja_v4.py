@@ -63,6 +63,27 @@ def explicit_stock_request(text, e):
     return bool(re.fullmatch(pattern, normalize(text)))
 
 
+
+def explicit_multilingual_read(text, e):
+    """Strict read-only templates; never infer an entity or a transfer."""
+    if e['invalid'] or e['quantity'] is not None:
+        return None
+    n = normalize(text)
+    end = r'\s*[?!.]?'
+    if not e['gtin'] and not e['lot_number'] and len(e['governorates']) == 1:
+        region = '(?:' + '|'.join(re.escape(normalize(a)) for a in REGIONS[e['governorates'][0]].split('|')) + ')'
+        patterns = [r'penuries? de medicaments? a '+region, r'medicine shortages? in '+region,
+                    r'y a-t-il des penuries de medicaments a '+region, r'are there medicine shortages in '+region]
+        if any(re.fullmatch(p+end,n) for p in patterns):
+            return 'CHECK_SHORTAGE'
+    if e['gtin'] and e['lot_number'] and not e['governorates']:
+        suffix = re.escape(normalize(e['lot_number'])) + r'\s+gtin\s+' + re.escape(e['gtin']) + end
+        if re.fullmatch(r'(?:verifie(?:r|z)? le lot|verify batch|thabetli(?: lot)?)\s+'+suffix,n):
+            return 'VERIFY_BATCH'
+        if re.fullmatch(r'(?:temperature du lot|temperature of batch|temperature)\s+'+suffix,n):
+            return 'CHECK_COLD_CHAIN'
+    return None
+
 def scores(text, bundle):
     model = bundle['model']
     p = model.predict_proba([feature_text(text)])[0]
@@ -87,7 +108,7 @@ class V4PharmaLLM:
         def result(intent, route, clarify=False):
             return {**{k:v for k,v in e.items() if k!='invalid'},
                     'intent':intent, 'requires_clarification':clarify,
-                    'requires_human_review':intent=='REQUEST_TRANSFER' or label=='REQUEST_TRANSFER',
+                    'requires_human_review':intent=='REQUEST_TRANSFER' or (label=='REQUEST_TRANSFER' and intent not in READ),
                     'provider':'hybrid_v4', 'model':self.bundle.get('name','V4'),
                     'classifier_intent':label,'classifier_confidence':confidence,
                     'classifier_margin':margin,'llm_intent':q['intent'] if q else None,
@@ -98,6 +119,15 @@ class V4PharmaLLM:
             return clarify('INVALID_INPUT')
         if denied:
             return result('UNKNOWN','NEGATED_TRANSFER',True)
+        # Fully matched FR/EN consultation templates are read-only evidence, even
+        # when the statistical classifier confuses an explicit request with a transfer.
+        # All invalid-input, injection, negation and transfer-cue guards remain active.
+        n = normalize(text)
+        if not transfer and not denied and not NEGATIVE.search(n):
+            if re.match(r'(?:verifie|verifiez|check)\s+', n) and explicit_stock_request(text, e):
+                return result('CHECK_STOCK', 'READ_EXPLICIT_STOCK')
+            if explicit_multilingual_read(text, e) == 'CHECK_SHORTAGE':
+                return result('CHECK_SHORTAGE', 'READ_EXPLICIT_MULTILINGUAL')
         if label == 'UNKNOWN' and confidence >= FAST_CONFIDENCE and margin >= FAST_MARGIN and not cues and not transfer:
             return result('UNKNOWN','UNKNOWN_LOCAL',True)
         if label == 'AMBIGUOUS' and confidence >= FAST_CONFIDENCE and margin >= FAST_MARGIN:
@@ -107,6 +137,10 @@ class V4PharmaLLM:
             and label != 'REQUEST_TRANSFER'
             and explicit_stock_request(text, e)):
             return result('CHECK_STOCK','READ_EXPLICIT_STOCK')
+        if not transfer and not denied and label != 'REQUEST_TRANSFER' and not NEGATIVE.search(normalize(text)):
+            direct = explicit_multilingual_read(text, e)
+            if direct:
+                return result(direct, 'READ_EXPLICIT_MULTILINGUAL')
         if len(cues)>1 and not transfer:
             return clarify('MULTIPLE_READ_CUES')
         has_batch = bool(e['gtin'] or e['lot_number'])

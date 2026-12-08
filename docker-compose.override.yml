@@ -1,0 +1,39 @@
+services:
+  dashboard:
+    environment:
+      BACKEND_URL: http://backend:8000
+      ANVIL_URL: http://anvil-blockchain:8545
+  n8n-boundary:
+    volumes:
+      - pharma_n8n_data:/home/node/.n8n
+
+  backend:
+    networks:
+      - default
+      - pharma_voice_internal
+  whisper-local:
+    profiles: [voice]
+    image: pharma-whisper-derja:1.0
+    build:
+      context: ./docker/whisper-derja
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+    volumes:
+      - ${HOME}/.cache/pharma-whisper:/models:ro
+    networks:
+      - pharma_voice_internal
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+networks:
+  pharma_voice_internal:
+    internal: true
+
+volumes:
+  pharma_n8n_data:

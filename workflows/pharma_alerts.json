@@ -1,0 +1,81 @@
+{
+  "name": "PharmaSovereign alerts",
+  "nodes": [
+    {
+      "id": "django-alert",
+      "name": "Django alert",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pharma-alert",
+        "options": {},
+        "authentication": "headerAuth",
+        "responseMode": "onReceived"
+      },
+      "webhookId": "pharma-alert"
+    },
+    {
+      "id": "deduplicate-and-format",
+      "name": "Validate event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const e = $input.first().json.body;\nif (!e || !['anomaly','receipt'].includes(e.kind) || !Number.isSafeInteger(e.id) || e.id <= 0) throw new Error('Invalid event');\nreturn [{json:{kind:e.kind,id:e.id}}];"
+      }
+    },
+    {
+      "id": "deliver-inbox",
+      "name": "Deliver to Django inbox",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/api/v1/internal/notification/",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Django alert": {
+      "main": [
+        [
+          {
+            "node": "Validate event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate event": {
+      "main": [
+        [
+          {
+            "node": "Deliver to Django inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {}
+}

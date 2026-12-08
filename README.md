@@ -1,5 +1,13 @@
 # PharmaSovereign-TN (DS2 Capstone, Track 2)
 
+<!-- PHARMA FINAL DELIVERY -->
+## Version finale — Weeks 1 à 4
+
+**Démarrage :** [guide d’installation final](docs/final/08_INSTALLATION_FINALE.md).
+**Validation :** [26/26 contrôles locaux](docs/final/07_FINAL_ACCEPTANCE.md), [bootstrap PostgreSQL isolé](reports/fresh_bootstrap_smoke.json) et [UML final](docs/uml/07_final_models_and_week4_sequences.md).
+Dashboard pharmaceutique, assistant Darja/français/anglais, prévisions, SSE, alertes n8n et vérification de commitments sur Anvil. La voix est expérimentale et désactivée par défaut. Les sections suivantes constituent un historique et ne remplacent pas le guide final.
+
+
 Django 6 multi-protocol platform for drug authenticity and cold-chain
 monitoring between the Pharmacie Centrale de Tunisie (PCT) depots and
 regional hospital pharmacies. ISG Tunis, 2026-2027.

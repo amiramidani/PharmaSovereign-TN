@@ -18,7 +18,7 @@ class PharmaMCPClient:
         "get_critical_shortages",
     }
 
-    def __init__(self, allowed_node_ids=None, *, timeout_seconds=180):
+    def __init__(self, allowed_node_ids=None, *, timeout_seconds=60):
 
         self.timeout_seconds = timeout_seconds
 
@@ -33,6 +33,8 @@ class PharmaMCPClient:
     def server_environment(self):
 
         env = dict(os.environ)
+        # A one-row prediction does not benefit from dozens of BLAS/OpenMP threads.
+        env.update(OMP_NUM_THREADS="2", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")
 
         if self.allowed_node_ids is not None:
 

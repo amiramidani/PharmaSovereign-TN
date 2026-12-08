@@ -136,3 +136,27 @@ def build_inventory_features(df):
     ).all()
 
     return result
+
+
+def next_day_inventory_features(dates, demands, forecast_date):
+    """Compute only tomorrow's row, without ever reading tomorrow's demand.
+
+    For a contiguous single series this is mathematically equivalent to the
+    last row of build_inventory_features with a dummy future observation.
+    """
+    dates = pd.DatetimeIndex(pd.to_datetime(list(dates)))
+    y = np.asarray(demands, dtype=float)
+    tomorrow = pd.Timestamp(forecast_date)
+    if len(dates) != len(y) or len(y) < 28 or dates.hasnans or pd.isna(tomorrow):
+        raise ValueError("Insufficient inventory history")
+    if not np.isfinite(y).all() or (y < 0).any():
+        raise ValueError("Invalid historical demand")
+    if not (dates[1:] - dates[:-1] == pd.Timedelta(days=1)).all() or tomorrow - dates[-1] != pd.Timedelta(days=1):
+        raise ValueError("Non-daily inventory history")
+    row = {f"demand_lag_{k}": float(y[-k]) for k in (1, 7, 14, 28)}
+    row.update({f"demand_mean_{k}": float(y[-k:].mean()) for k in (7, 14, 28)})
+    row.update({f"demand_std_{k}": float(y[-k:].std(ddof=1)) for k in (7, 28)})
+    row.update(weekday=tomorrow.dayofweek, weekend=int(tomorrow.dayofweek >= 5),
+               season_sin=np.sin(2*np.pi*tomorrow.dayofyear/365.25),
+               season_cos=np.cos(2*np.pi*tomorrow.dayofyear/365.25))
+    return pd.DataFrame([row], columns=FEATURE_COLUMNS)

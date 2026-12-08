@@ -118,7 +118,7 @@ class PharmaLLM:
                 "num_ctx": 2048,
                 "num_predict": 256,
             },
-            "keep_alive": "2m",
+            "keep_alive": "5m",
             "messages": [
                 {
                     "role": "system",
@@ -140,7 +140,7 @@ class PharmaLLM:
         )
 
         with urllib.request.urlopen(
-            request, timeout=180
+            request, timeout=60
         ) as response:
 
             result = json.load(response)

@@ -40,7 +40,17 @@ from tunisovereign_core.pharma_agent_api import PharmaAgentView
 
 from tunisovereign_core.pharma_transfer_proposal import ProposalView, ProposalDecisionView
 
+from tunisovereign_core.pharma_stream import stream_view
+
+from tunisovereign_core.pharma_week4_api import (ReceiptVerificationView, OwnTraceView, NotificationInboxView, NotificationCallbackView, VoiceTranscriptionView)
+
 urlpatterns = [
+    path("api/v1/zk-receipts/<int:pk>/verify/", ReceiptVerificationView.as_view()),
+    path("api/v1/my-agent-traces/", OwnTraceView.as_view()),
+    path("api/v1/notifications/", NotificationInboxView.as_view()),
+    path("api/v1/internal/notification/", NotificationCallbackView.as_view()),
+    path("api/v1/voice-transcription/", VoiceTranscriptionView.as_view()),
+    path("api/v1/stream/", stream_view),
     path("api/v1/pharma-agent/", PharmaAgentView.as_view()),
     path("api/v1/transfer-proposals/", ProposalView.as_view()),
     path("api/v1/transfer-proposals/<int:execution_id>/decision/", ProposalDecisionView.as_view()),

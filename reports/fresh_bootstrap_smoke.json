@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "scope": "Fresh isolated PostgreSQL bootstrap using the already-built validated application image; not a clean clone/build or entire fresh stack",
+  "users": 4,
+  "pharmacies": 5,
+  "lots": 5,
+  "synthetic_inventory_snapshots": 109500,
+  "medicine_gtins": 30,
+  "migration_and_model_load": true,
+  "jwt_rest": true,
+  "seconds": 84.16,
+  "full_fresh_install_verified": false
+}

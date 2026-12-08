@@ -16,7 +16,7 @@ from .models import MedicineInventorySnapshot
 
 from .pharma_inventory_features import (
     FEATURE_COLUMNS,
-    build_inventory_features,
+    next_day_inventory_features,
 )
 
 from .pharma_shortage import predict_shortage
@@ -91,91 +91,11 @@ def forecast_inventory(
     if last.date != as_of:
         raise ValueError("Missing stock for reference date")
 
-    records = []
-
-    for item in snapshots:
-
-        records.append({
-            "date": item.date,
-            "pharmacy_node_id": str(item.pharmacy_node_id),
-            "pharmacy_node": item.pharmacy_node.name,
-            "governorate": item.pharmacy_node.governorate,
-            "gtin": item.gtin,
-            "opening_stock": item.opening_stock,
-            "received_quantity": item.received_quantity,
-            "demand_quantity": item.demand_quantity,
-            "dispensed_quantity": item.dispensed_quantity,
-            "closing_stock": item.closing_stock,
-            "unmet_demand": (
-                item.demand_quantity
-                - item.dispensed_quantity
-            ),
-            "is_shortage": int(
-                item.demand_quantity
-                > item.dispensed_quantity
-            ),
-            "is_synthetic": item.is_synthetic,
-            "split": "test",
-        })
-
     forecast_date = as_of + timedelta(days=1)
-
-    # Placeholder for tomorrow.
-    # No future demand or deliveries are retrieved.
-
-    future = records[-1].copy()
-
-    future.update({
-        "date": forecast_date,
-        "opening_stock": last.closing_stock,
-        "received_quantity": 0,
-        "demand_quantity": 0,
-        "dispensed_quantity": 0,
-        "closing_stock": last.closing_stock,
-        "unmet_demand": 0,
-        "is_shortage": 0,
-    })
-
-    def make_features(future_record):
-
-        frame = pd.DataFrame(
-            records + [future_record]
-        )
-
-        frame["date"] = pd.to_datetime(frame["date"])
-
-        features = build_inventory_features(frame)
-
-        target = features.loc[
-            features["date"]
-            == pd.Timestamp(forecast_date)
-        ]
-
-        if len(target) != 1:
-            raise RuntimeError(
-                "Forecast features unavailable"
-            )
-
-        return target
-
-    target = make_features(future)
-
-    # Ensure tomorrow's unknown demand is not
-    # accidentally included in model features.
-
-    altered = future.copy()
-
-    altered.update({
-        "demand_quantity": 999999,
-        "unmet_demand": 999999,
-        "is_shortage": 1,
-    })
-
-    verification = make_features(altered)
-
-    np.testing.assert_allclose(
-        target[FEATURE_COLUMNS].to_numpy(dtype=float),
-        verification[FEATURE_COLUMNS].to_numpy(dtype=float),
+    target = next_day_inventory_features(
+        [item.date for item in snapshots],
+        [item.demand_quantity for item in snapshots],
+        forecast_date,
     )
 
     artifact = get_demand_engine()

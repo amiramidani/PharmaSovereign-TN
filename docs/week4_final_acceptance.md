@@ -1,0 +1,9 @@
+# Final acceptance — PharmaSovereign-TN
+
+The interface uses a pharmacy-inspired emerald, mint and teal visual identity. The multilingual text console retains the V4 trained classifier and local Qwen; narrow templates for explicit read-only requests supplement the router without authorizing a transfer. General multilingual coverage and recognition quality are not established by these templates. Responses remain French. Synthetic inventory queries require the national administrator and explicit date. Optional synthetic rebalancing is a proposal only. Audio remains experimental and off by default; this is a limitation relative to the assignment's voice/text console requirement. A local certificate is a cryptographic commitment, not a full ZK proof or physical custody transfer. Historical ERC-1155 demonstrations used isolated chains. Check `reports/final_acceptance_runtime.json` after the local acceptance script; this is a measured runtime record, not a clean-install certification. The official submission also requires the source archive, slides in PPTX and PDF with UML/architecture/protocol comparison, and a 5–10 min demonstration video. Do not publish secrets or local deployment keys.
+
+## Final multilingual routing fix
+
+Exact, fully matched French/English stock and shortage requests are treated as read-only even when the classifier predicts REQUEST_TRANSFER or AMBIGUOUS. Invalid identifiers, injection, negation, actual transfer vocabulary and extra clauses remain excluded. The original classifier prediction is kept in the trace. This is a grammar correction, not a retraining or a general multilingual accuracy claim.
+
+After the final acceptance campaign, see [the measured release report](final/07_FINAL_ACCEPTANCE.md) and [final UML](uml/07_final_models_and_week4_sequences.md).

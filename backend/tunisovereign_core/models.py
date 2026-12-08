@@ -382,3 +382,11 @@ class CustodyAnchorAuditEvent(models.Model):
                 fields=["operation", "created_at"]
             ),
         ]
+
+
+class PharmaNotification(models.Model):
+    """Local durable inbox populated by the authenticated n8n callback."""
+    event_key = models.CharField(max_length=100, unique=True)
+    kind = models.CharField(max_length=16)
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
