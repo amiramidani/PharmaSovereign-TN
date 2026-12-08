@@ -100,10 +100,22 @@ class VoiceTranscriptionView(APIView):
     permission_classes = [IsAuthenticated, CanSubmitDarjaIntent]
     parser_classes = [MultiPartParser]
     def post(self, request):
-        if os.environ.get("PHARMA_VOICE_LOCAL_ENABLED") != "1":
+        provider = request.data.get("provider", "local")
+        if provider not in ("local", "groq"):
+            return Response({"detail": "Unsupported voice provider."}, status=400)
+        if provider == "groq":
+            key = os.environ.get("GROQ_API_KEY", "").strip()
+            if os.environ.get("PHARMA_VOICE_GROQ_ENABLED") != "1" or not key:
+                return Response({"detail": "Groq voice provider not configured."}, status=503)
+            if request.data.get("cloud_consent") != "yes":
+                return Response({"detail": "Explicit consent to external audio processing required."}, status=400)
+            language = request.data.get("language", "ar")
+            if language not in ("ar", "fr", "en", "auto"):
+                return Response({"detail": "Unsupported audio language."}, status=400)
+        elif os.environ.get("PHARMA_VOICE_LOCAL_ENABLED") != "1":
             return Response({"detail": "Local voice provider not configured."}, status=503)
         if request.data.get("consent") != "yes":
-            return Response({"detail": "Explicit consent required for local transcription."}, status=400)
+            return Response({"detail": "Explicit consent required for transcription."}, status=400)
         audio = request.FILES.get("audio")
         if not audio or not 44 <= audio.size <= 2_000_000:
             return Response({"detail": "WAV audio required, max 2 MB."}, status=400)
@@ -124,17 +136,28 @@ class VoiceTranscriptionView(APIView):
         try:
             with requests.Session() as session:
                 session.trust_env = False
-                result = session.post(
-                    "http://whisper-local:8080/inference",
-                    files={"file": ("demo.wav", raw, "audio/wav")},
-                    data={"response_format": "json", "language": "ar", "temperature": "0"},
-                    timeout=(5, 100), allow_redirects=False,
-                )
+                if provider == "groq":
+                    fields = {"model": "whisper-large-v3", "response_format": "json", "temperature": "0"}
+                    if language != "auto":
+                        fields["language"] = language
+                    result = session.post(
+                        "https://api.groq.com/openai/v1/audio/transcriptions",
+                        headers={"Authorization": "Bearer " + key},
+                        files={"file": ("demo.wav", raw, "audio/wav")},
+                        data=fields, timeout=(5, 60), allow_redirects=False,
+                    )
+                else:
+                    result = session.post(
+                        "http://whisper-local:8080/inference",
+                        files={"file": ("demo.wav", raw, "audio/wav")},
+                        data={"response_format": "json", "language": "ar", "temperature": "0"},
+                        timeout=(5, 100), allow_redirects=False,
+                    )
                 if result.status_code != 200:
-                    raise ValueError("Local transcription failed")
+                    raise ValueError("Transcription failed")
                 transcript = result.json()["text"].strip()
                 if not transcript or len(transcript) > 2000:
                     raise ValueError("Invalid transcript")
         except (requests.RequestException, ValueError, KeyError, AttributeError, TypeError):
-            return Response({"detail": "Local transcription unavailable."}, status=503)
-        return Response({"text": transcript, "provider": "whisper-derja-ct2-local", "action_executed": False})
+            return Response({"detail": "Transcription unavailable. Use text input."}, status=503)
+        return Response({"text": transcript, "provider": "groq-whisper-large-v3" if provider == "groq" else "whisper-derja-ct2-local", "action_executed": False})

@@ -218,6 +218,25 @@ def agent_page():
         st.session_state["agent_text"] = examples[selected]
         st.session_state.pop("last_run", None)
     st.caption("Texte multilingue · V4 + Qwen via Ollama · les demandes ambiguës nécessitent une précision. Pour les stocks historiques, activez la démonstration synthétique (administrateur).")
+    if os.environ.get("PHARMA_VOICE_GROQ_ENABLED") == "1" and hasattr(st, "audio_input"):
+        with st.expander("🎙️ Demande vocale — Whisper Groq", expanded=True):
+            st.caption("Audio de démonstration uniquement (30 secondes maximum). La transcription est effectuée sur les serveurs de Groq ; Ollama reste local. Aucun envoi automatique à l’agent.")
+            lang = st.selectbox("Langue parlée", ["Darja tunisienne", "Français", "English", "Détection automatique"], key="voice_language")
+            code = {"Darja tunisienne":"ar", "Français":"fr", "English":"en", "Détection automatique":"auto"}[lang]
+            consent = st.checkbox("J’accepte l’envoi de cet audio de démonstration à Groq, sans données personnelles ni médicales.", key="voice_cloud_consent")
+            audio = st.audio_input("Enregistrer une demande", disabled=not consent, key="voice_groq_audio")
+            if st.button("Transcrire avec Whisper", disabled=not (consent and audio), key="voice_groq_submit"):
+                st.session_state.pop("last_run", None)
+                started = time.monotonic()
+                with st.spinner("Transcription vocale en cours…"):
+                    result = call("POST", "/api/v1/voice-transcription/", timeout=(5, 75),
+                                  files={"audio": ("demo.wav", audio.getvalue(), "audio/wav")},
+                                  data={"provider":"groq", "consent":"yes", "cloud_consent":"yes", "language":code})
+                if result and result.get("text"):
+                    st.session_state["agent_text"] = result["text"]
+                    st.success(f"Transcription terminée en {time.monotonic()-started:.1f} s. Relisez et corrigez le texte avant de l’envoyer.")
+                else:
+                    st.info("Vous pouvez toujours saisir votre demande au clavier.")
     with st.form("agent"):
         text = st.text_area("Votre demande", value="", placeholder="Ex. Fama na9s fel dwa fi Tunis?", max_chars=2000, key="agent_text")
         synthetic = st.checkbox("Utiliser les stocks de démonstration (données synthétiques)", value=False)
