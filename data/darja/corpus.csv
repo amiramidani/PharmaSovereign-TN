@@ -1,0 +1,1177 @@
+text,intent,split,language,family,source,negation
+urgent: verify registration of batch LOT-568,VERIFY_BATCH,train,english,F066,synthetic_template_v1,False
+عيشك ألغي طلب النقل من فضلك,UNKNOWN,train,arabic,F166,synthetic_template_v1,True
+sama7ni matab3athch 7atta 3alba l Ben Arous,UNKNOWN,train,arabizi,F158,synthetic_template_v1,True
+"hello, forecast a shortage of amoxicilline over the next day",CHECK_SHORTAGE,train,english,F040,synthetic_template_v1,False
+bellehi na9el 100 boites mta3 00000090000010 lot LOT-834 l Tozeur,REQUEST_TRANSFER,train,arabizi,F104,synthetic_template_v1,False
+عيشك ابعث 12 علبة من LOT-878 00000009000025 إلى نابل,REQUEST_TRANSFER,train,arabic,F111,synthetic_template_v1,False
+svp vérifier simultanément péremption et température,AMBIGUOUS,train,french,F142,synthetic_template_v1,False
+"bonjour, contrôler la température pendant le transport de LOT-795",CHECK_COLD_CHAIN,validation,french,F099,synthetic_template_v1,False
+stp demande rééquilibrage de médicaments vers Jendouba,REQUEST_TRANSFER,train,mixed,F121,synthetic_template_v1,False
+mazel 3andkom amoxicilline fel pharmacie?,CHECK_STOCK,train,arabizi,F002,synthetic_template_v1,False
+3aychek wa9tech youfa date expiration mta3 LOT-494?,VERIFY_BATCH,train,arabizi,F056,synthetic_template_v1,False
+سامحني وزع 35 علبة من الدوا LOT-101 00000009000018 لقفصة,REQUEST_TRANSFER,train,arabic,F114,synthetic_template_v1,False
+please move 12 medicine units from this batch LOT-204 00000009000025 to Tozeur,REQUEST_TRANSFER,test,english,F129,synthetic_template_v1,False
+tawa scan GS1 00000090000010 lot LOT-555,VERIFY_BATCH,train,mixed,F064,synthetic_template_v1,False
+svp mezel fama chwaya mel heparine walla lkol tbe3?,CHECK_STOCK,test,arabizi,F022,synthetic_template_v1,False
+"bonjour, donne le niveau du stock restant dans Beja",CHECK_STOCK,test,french,F025,synthetic_template_v1,False
+"taw dwa wfe mel pharmacie, fama rupture?",CHECK_SHORTAGE,train,latin,F031,synthetic_template_v1,False
+tawa a3ti Medenine 200 boites mel LOT-863 00000009000025,REQUEST_TRANSFER,train,arabizi,F108,synthetic_template_v1,False
+عيشك احسبلي عدد العلب المتوفرة,CHECK_STOCK,train,arabic,F010,synthetic_template_v1,False
+قداش باقي من heparine في سوسة؟,CHECK_STOCK,train,arabic,F007,synthetic_template_v1,False
+لو سمحت احسبلي عدد العلب المتوفرة,CHECK_STOCK,train,arabic,F010,synthetic_template_v1,False
+3aychek LOT-480 mazel صالح wala perimé?,VERIFY_BATCH,train,arabizi,F054,synthetic_template_v1,False
+3aychek choufli LOT-310 w ba3ed nchofo chna3mlou,AMBIGUOUS,train,arabizi,F144,synthetic_template_v1,False
+sama7ni nheb n7awel 50 3alba LOT-846 00000090000010 l Bizerte,REQUEST_TRANSFER,train,arabizi,F106,synthetic_template_v1,False
+9adech darjet el 7rara fel camion LOT-667?,CHECK_COLD_CHAIN,train,arabizi,F081,synthetic_template_v1,False
+sama7ni choufli el quantité disponible mta3 antibiotique,CHECK_STOCK,train,arabizi,F001,synthetic_template_v1,False
+3aychek el demande tal3et w el réserve 9lila,CHECK_SHORTAGE,validation,arabizi,F044,synthetic_template_v1,False
+سامحني صباح الخير كيفاش حالك؟,UNKNOWN,train,arabic,F165,synthetic_template_v1,False
+"bellehi baath el dawa lel depot Gafsa, 50 boites LOT-867 00000090000010",REQUEST_TRANSFER,train,latin,F109,synthetic_template_v1,False
+"urgent, ne transfère aucune boîte vers Monastir",UNKNOWN,train,french,F169,synthetic_template_v1,False
+"hey, request shipment of 200 units of LOT-133 00000090000010 to Gafsa",REQUEST_TRANSFER,train,english,F118,synthetic_template_v1,False
+svp non surtout pas de transfert de LOT-561,UNKNOWN,test,mixed,F180,synthetic_template_v1,True
+sama7ni 9adech ba9i mel metformine fi Nabeul?,CHECK_STOCK,train,arabizi,F000,synthetic_template_v1,False
+behi nheb naamel transfert 35 units LOT-873 00000090000010 vers Ariana,REQUEST_TRANSFER,train,latin,F110,synthetic_template_v1,False
+3aychek alerte température fi Tozeur lot LOT-734,CHECK_COLD_CHAIN,train,mixed,F090,synthetic_template_v1,False
+bellehi contrôle traçabilité du lot LOT-585,VERIFY_BATCH,train,mixed,F069,synthetic_template_v1,False
+عيشك اعمل اللازم في الدفعة هذي,AMBIGUOUS,train,arabic,F138,synthetic_template_v1,False
+سلام قداش درجة الحرارة في المخزن؟ LOT-720,CHECK_COLD_CHAIN,train,arabic,F088,synthetic_template_v1,False
+"bellehi dwa wfe mel pharmacie, fama rupture?",CHECK_SHORTAGE,train,latin,F031,synthetic_template_v1,False
+سامحني عندي مشكل في الدوا ما نعرفش شنوة بالضبط,AMBIGUOUS,train,arabic,F145,synthetic_template_v1,False
+tawa vérifie authenticité mta3 LOT-548 svp,VERIFY_BATCH,train,mixed,F063,synthetic_template_v1,False
+salam chouf el refroidissement mtaa LOT-693,CHECK_COLD_CHAIN,train,latin,F084,synthetic_template_v1,False
+نجم نثق في رقم الدفعة LOT-597؟,VERIFY_BATCH,validation,arabic,F071,synthetic_template_v1,False
+سامحني ابعث 35 علبة من LOT-880 00000009000018 إلى بنزرت,REQUEST_TRANSFER,train,arabic,F111,synthetic_template_v1,False
+شوفلي الكمية والباركود في نفس الوقت,AMBIGUOUS,validation,arabic,F149,synthetic_template_v1,False
+ahla manich nheb na3mel transfert,UNKNOWN,train,arabizi,F159,synthetic_template_v1,True
+behi nheb net2aked elli LOT-509 msajel,VERIFY_BATCH,train,latin,F058,synthetic_template_v1,False
+"svp el capteur 3ta 3 degrés, normal? LOT-752",CHECK_COLD_CHAIN,train,arabizi,F093,synthetic_template_v1,False
+بالله نحب نراجع قياسات البرد للدفعة LOT-781,CHECK_COLD_CHAIN,validation,arabic,F097,synthetic_template_v1,False
+بالله نحب نعرف شنوة موجود توا في المخزن,CHECK_STOCK,train,arabic,F008,synthetic_template_v1,False
+behi choufli s5ana mta3 el dwa LOT-656,CHECK_COLD_CHAIN,train,arabizi,F079,synthetic_template_v1,False
+ما نيش متأكد من تاريخ الصلاحية متاع LOT-625,VERIFY_BATCH,test,arabic,F075,synthetic_template_v1,False
+bellehi prévision rupture mta3 heparine demain,CHECK_SHORTAGE,train,mixed,F037,synthetic_template_v1,False
+bellehi je demande redistribution vers dépôt Gabes pour LOT-198,REQUEST_TRANSFER,test,mixed,F128,synthetic_template_v1,False
+ahla a3ti Sidi Bouzid 75 boites mel LOT-861 00000090000010,REQUEST_TRANSFER,train,arabizi,F108,synthetic_template_v1,False
+عيشك نحب نعرف المخزون وتاريخ الصلاحية,AMBIGUOUS,train,arabic,F139,synthetic_template_v1,False
+LOT-478 mazel صالح wala perimé?,VERIFY_BATCH,train,arabizi,F054,synthetic_template_v1,False
+ahla el barcode 00000009000025 s7i7?,VERIFY_BATCH,train,arabizi,F053,synthetic_template_v1,False
+behi matab3athch 7atta 3alba l Ariana,UNKNOWN,train,arabizi,F158,synthetic_template_v1,True
+عيشك الناس قاعدة تطلب برشة والدوا قرب يوفى,CHECK_SHORTAGE,test,arabic,F049,synthetic_template_v1,False
+aaychek nheb nechri amoxicilline est ce disponible?,CHECK_STOCK,test,latin,F024,synthetic_template_v1,False
+عيشك نحب نحول 12 وحدة من الدفعة LOT-885 00000090000010 إلى الكاف,REQUEST_TRANSFER,train,arabic,F112,synthetic_template_v1,False
+el temperature tal3et fel frigo LOT-646,CHECK_COLD_CHAIN,train,arabizi,F078,synthetic_template_v1,False
+behi je veux pas envoyer de médicaments,UNKNOWN,train,mixed,F168,synthetic_template_v1,False
+svp 3andna ch7al men unité mel produit hedha?,CHECK_STOCK,train,arabizi,F015,synthetic_template_v1,False
+stp stock et transfert à traiter ensemble,AMBIGUOUS,train,mixed,F140,synthetic_template_v1,False
+"baath el dawa lel depot Sidi Bouzid, 5 boites LOT-863 00000009000025",REQUEST_TRANSFER,train,latin,F109,synthetic_template_v1,False
+taw annuli el transfert eli 9oltlek 3lih,UNKNOWN,train,latin,F162,synthetic_template_v1,True
+request shipment of 5 units of LOT-126 00000009000025 to Sfax,REQUEST_TRANSFER,train,english,F118,synthetic_template_v1,False
+bellehi na9el wala nkhalih fel depot?,AMBIGUOUS,train,arabizi,F131,synthetic_template_v1,False
+3aychek el glaciere t7allet w el dwa skhen LOT-774,CHECK_COLD_CHAIN,validation,arabizi,F096,synthetic_template_v1,False
+bellehi merci barcha yaatik essa7a,UNKNOWN,train,latin,F161,synthetic_template_v1,False
+demande rééquilibrage de médicaments vers Zaghouan,REQUEST_TRANSFER,train,mixed,F121,synthetic_template_v1,False
+choufli s5ana mta3 el dwa LOT-653,CHECK_COLD_CHAIN,train,arabizi,F079,synthetic_template_v1,False
+"s’il vous plaît, contrôler la date de péremption du lot LOT-558",VERIFY_BATCH,train,french,F065,synthetic_template_v1,False
+3aychek fama haja fel stock wala el frigo?,AMBIGUOUS,validation,arabizi,F148,synthetic_template_v1,False
+svp athabet fel code barre mtaa el 3alba,VERIFY_BATCH,train,latin,F057,synthetic_template_v1,False
+organiser un envoi de 5 unités LOT-175 00000090000010 à Ariana,REQUEST_TRANSFER,validation,french,F125,synthetic_template_v1,False
+ahla chneya identité el produit code 00000009000018?,VERIFY_BATCH,train,arabizi,F067,synthetic_template_v1,False
+الدوا تجمد وقت النقل LOT-702,CHECK_COLD_CHAIN,train,arabic,F086,synthetic_template_v1,False
+"hey, inspect refrigeration history for LOT-751",CHECK_COLD_CHAIN,train,english,F092,synthetic_template_v1,False
+"urgent, consulter la pénurie et vérifier ce lot",AMBIGUOUS,train,french,F147,synthetic_template_v1,False
+behi fama na9s fel antibiotique fi Mahdia?,CHECK_SHORTAGE,train,arabizi,F026,synthetic_template_v1,False
+سلام ثبتلي في الحرارة والمخزون مع بعضهم,AMBIGUOUS,train,arabic,F136,synthetic_template_v1,False
+"aujourd’hui, analyser les excursions thermiques du lot LOT-741",CHECK_COLD_CHAIN,train,french,F091,synthetic_template_v1,False
+لو سمحت نحب نعرف كان الدفعة أصلية ومسجلة,VERIFY_BATCH,train,arabic,F062,synthetic_template_v1,False
+svp contrôle global svp sans préciser,AMBIGUOUS,train,mixed,F146,synthetic_template_v1,False
+svp mazel 3andkom paracetamol fel pharmacie?,CHECK_STOCK,train,arabizi,F002,synthetic_template_v1,False
+bonjour demande rééquilibrage de médicaments vers Siliana,REQUEST_TRANSFER,train,mixed,F121,synthetic_template_v1,False
+forecast a shortage of insuline over the next day,CHECK_SHORTAGE,train,english,F040,synthetic_template_v1,False
+bellehi a3ti Gabes 100 boites mel LOT-862 00000009000018,REQUEST_TRANSFER,train,arabizi,F108,synthetic_template_v1,False
+svp famma menou fel depot taw?,CHECK_STOCK,train,latin,F006,synthetic_template_v1,False
+tawa aslema chnowa a7welek?,UNKNOWN,train,arabizi,F156,synthetic_template_v1,False
+bellehi athabet fel code barre mtaa el 3alba,VERIFY_BATCH,train,latin,F057,synthetic_template_v1,False
+behi verifier lot + prévision rupture,AMBIGUOUS,train,mixed,F141,synthetic_template_v1,False
+لو سمحت الثلاجة وقفت تخدم والدوا سخن LOT-765,CHECK_COLD_CHAIN,train,arabic,F094,synthetic_template_v1,False
+taw merci barcha yaatik essa7a,UNKNOWN,train,latin,F161,synthetic_template_v1,False
+svp ken el frigo ywalli 3 degré chnowa na3mlou?,CHECK_COLD_CHAIN,validation,latin,F098,synthetic_template_v1,False
+salam famma menou fel depot taw?,CHECK_STOCK,train,latin,F006,synthetic_template_v1,False
+3aychek 9addeh men 3alba mawjoudin taw?,CHECK_STOCK,train,arabizi,F004,synthetic_template_v1,False
+لو سمحت شنوة الأدوية اللي باش توفى غدوة؟,CHECK_SHORTAGE,train,arabic,F034,synthetic_template_v1,False
+توا وزع 75 علبة من الدوا LOT-103 00000090000010 لقبلي,REQUEST_TRANSFER,train,arabic,F114,synthetic_template_v1,False
+عيشك الباركود 00000009000025 صحيح ولا؟,VERIFY_BATCH,train,arabic,F060,synthetic_template_v1,False
+stp prévision dérive thermique prochaine heure LOT-768,CHECK_COLD_CHAIN,train,mixed,F095,synthetic_template_v1,False
+svp consulter la pénurie et vérifier ce lot,AMBIGUOUS,train,french,F147,synthetic_template_v1,False
+behi mazel 3andkom antibiotique fel pharmacie?,CHECK_STOCK,train,arabizi,F002,synthetic_template_v1,False
+لو سمحت ما نحبش نحول الدفعة LOT-455,UNKNOWN,train,arabic,F164,synthetic_template_v1,True
+عيشك شنية الكمية اللي مزالت في الصيدلية؟,CHECK_STOCK,validation,arabic,F019,synthetic_template_v1,False
+عيشك الثلاجة وقفت تخدم والدوا سخن LOT-759,CHECK_COLD_CHAIN,train,arabic,F094,synthetic_template_v1,False
+بربي اعمل اللازم في الدفعة هذي,AMBIGUOUS,train,arabic,F138,synthetic_template_v1,False
+salam athabet fel code barre mtaa el 3alba,VERIFY_BATCH,train,latin,F057,synthetic_template_v1,False
+"s’il vous plaît, combien de boîtes disponibles de insuline à Tataouine ?",CHECK_STOCK,train,french,F013,synthetic_template_v1,False
+bellehi manich nheb na3mel transfert,UNKNOWN,train,arabizi,F159,synthetic_template_v1,True
+behi choufli el quantité disponible mta3 metformine,CHECK_STOCK,train,arabizi,F001,synthetic_template_v1,False
+3aychek redistribution demandée 50 unités LOT-116 00000009000018 destination Jendouba,REQUEST_TRANSFER,train,mixed,F116,synthetic_template_v1,False
+could you show current inventory of paracetamol in Manouba,CHECK_STOCK,train,english,F014,synthetic_template_v1,False
+بالله وزع 20 علبة من الدوا LOT-100 00000090000010 لتطاوين,REQUEST_TRANSFER,train,arabic,F114,synthetic_template_v1,False
+3aychek najmou nwaslou 20 boites LOT-156 00000009000025 l Monastir?,REQUEST_TRANSFER,validation,arabizi,F122,synthetic_template_v1,False
+choufli LOT-308 w ba3ed nchofo chna3mlou,AMBIGUOUS,train,arabizi,F144,synthetic_template_v1,False
+sama7ni a3ti Kasserine 50 boites mel LOT-860 00000009000025,REQUEST_TRANSFER,train,arabizi,F108,synthetic_template_v1,False
+redistribution demandée 5 unités LOT-112 00000090000010 destination Nabeul,REQUEST_TRANSFER,train,mixed,F116,synthetic_template_v1,False
+baathli dawa lel far3 mtaa Tataouine,REQUEST_TRANSFER,validation,latin,F124,synthetic_template_v1,False
+svp fama anomalie thermique mel bare7 LOT-675?,CHECK_COLD_CHAIN,train,arabizi,F082,synthetic_template_v1,False
+sama7ni ma tna9elch el dwa LOT-403,UNKNOWN,train,arabizi,F157,synthetic_template_v1,True
+ahla el temperature tal3et fel frigo LOT-651,CHECK_COLD_CHAIN,train,arabizi,F078,synthetic_template_v1,False
+bellehi scan GS1 00000009000018 lot LOT-550,VERIFY_BATCH,train,mixed,F064,synthetic_template_v1,False
+behi redistribution demandée 100 unités LOT-118 00000090000010 destination Siliana,REQUEST_TRANSFER,train,mixed,F116,synthetic_template_v1,False
+سامحني وقتاش توفى صلوحية الدوا LOT-530؟,VERIFY_BATCH,train,arabic,F061,synthetic_template_v1,False
+sama7ni el barcode 00000009000018 s7i7?,VERIFY_BATCH,train,arabizi,F053,synthetic_template_v1,False
+سلام شنوة الوقت توا؟,UNKNOWN,train,arabic,F172,synthetic_template_v1,False
+tawa prévision dérive thermique prochaine heure LOT-772,CHECK_COLD_CHAIN,train,mixed,F095,synthetic_template_v1,False
+urgent: forecast a shortage of serum over the next day,CHECK_SHORTAGE,train,english,F040,synthetic_template_v1,False
+tawa verifier lot + prévision rupture,AMBIGUOUS,train,mixed,F141,synthetic_template_v1,False
+سامحني ثبتلي إذا الدوا باش ينقطع من السوق,CHECK_SHORTAGE,train,arabic,F042,synthetic_template_v1,False
+بالله الباركود 00000090000010 صحيح ولا؟,VERIFY_BATCH,train,arabic,F060,synthetic_template_v1,False
+سامحني الدوا تجمد وقت النقل LOT-705,CHECK_COLD_CHAIN,train,arabic,F086,synthetic_template_v1,False
+"pourriez-vous, quels médicaments risquent une pénurie dans Jendouba ?",CHECK_SHORTAGE,train,french,F039,synthetic_template_v1,False
+3aychek svp chouf disponibilité heparine fi Sousse,CHECK_STOCK,train,mixed,F011,synthetic_template_v1,False
+do not transfer this batch LOT-490,UNKNOWN,train,english,F170,synthetic_template_v1,True
+famma menou fel depot taw?,CHECK_STOCK,train,latin,F006,synthetic_template_v1,False
+"hey, verify registration of batch LOT-569",VERIFY_BATCH,train,english,F066,synthetic_template_v1,False
+aaychek annuli el transfert eli 9oltlek 3lih,UNKNOWN,train,latin,F162,synthetic_template_v1,True
+svp ne transfère aucune boîte vers Bizerte,UNKNOWN,train,french,F169,synthetic_template_v1,False
+9olli ken serum bech yet9ata3,CHECK_SHORTAGE,train,arabizi,F030,synthetic_template_v1,False
+سلام ألغي طلب النقل من فضلك,UNKNOWN,train,arabic,F166,synthetic_template_v1,True
+بربي هل رقم الدفعة موجود في السجل؟ LOT-582,VERIFY_BATCH,train,arabic,F068,synthetic_template_v1,False
+بالله نحب نحول 20 وحدة من الدفعة LOT-886 00000009000018 إلى سليانة,REQUEST_TRANSFER,train,arabic,F112,synthetic_template_v1,False
+"salam baath el dawa lel depot Tozeur, 75 boites LOT-868 00000009000018",REQUEST_TRANSFER,train,latin,F109,synthetic_template_v1,False
+لو سمحت فما نقص في insuline في نابل؟,CHECK_SHORTAGE,train,arabic,F033,synthetic_template_v1,False
+behi choufli kol chay mta3 el dwa hedha,AMBIGUOUS,train,arabizi,F133,synthetic_template_v1,False
+prévision rupture mta3 antibiotique demain,CHECK_SHORTAGE,train,mixed,F037,synthetic_template_v1,False
+bellehi mazel 3andkom insuline fel pharmacie?,CHECK_STOCK,train,arabizi,F002,synthetic_template_v1,False
+عيشك الطلب أكثر من الموجود في المخزن,CHECK_SHORTAGE,train,arabic,F035,synthetic_template_v1,False
+stp je veux pas envoyer de médicaments,UNKNOWN,train,mixed,F168,synthetic_template_v1,False
+سامحني نقل الدوا ولا نراجع صلوحيته؟,AMBIGUOUS,train,arabic,F137,synthetic_template_v1,False
+"tawa el capteur 3ta 15 degrés, normal? LOT-758",CHECK_COLD_CHAIN,train,arabizi,F093,synthetic_template_v1,False
+"aaychek dwa wfe mel pharmacie, fama rupture?",CHECK_SHORTAGE,train,latin,F031,synthetic_template_v1,False
+svp merci barcha yaatik essa7a,UNKNOWN,train,latin,F161,synthetic_template_v1,False
+tawa contrôle global svp sans préciser,AMBIGUOUS,train,mixed,F146,synthetic_template_v1,False
+سلام احسبلي عدد العلب المتوفرة,CHECK_STOCK,train,arabic,F010,synthetic_template_v1,False
+bonjour prévision rupture mta3 amoxicilline demain,CHECK_SHORTAGE,train,mixed,F037,synthetic_template_v1,False
+"sama7ni el capteur 3ta 9 degrés, normal? LOT-755",CHECK_COLD_CHAIN,train,arabizi,F093,synthetic_template_v1,False
+3aychek ma n7ebbech tab3eth el LOT-520,UNKNOWN,validation,arabizi,F174,synthetic_template_v1,True
+tawa thabetli el lot w chouf na9s fel stock,AMBIGUOUS,train,arabizi,F132,synthetic_template_v1,False
+salam nheb naamel transfert 75 units LOT-875 00000009000025 vers Manouba,REQUEST_TRANSFER,train,latin,F110,synthetic_template_v1,False
+svp svp chouf disponibilité metformine fi Jendouba,CHECK_STOCK,train,mixed,F011,synthetic_template_v1,False
+3aychek vérifie authenticité mta3 LOT-545 svp,VERIFY_BATCH,train,mixed,F063,synthetic_template_v1,False
+svp chnowa el dwa elli ma3adech nal9awh?,CHECK_SHORTAGE,train,arabizi,F029,synthetic_template_v1,False
+move 5 medicine units from this batch LOT-203 00000009000018 to Gafsa,REQUEST_TRANSFER,test,english,F129,synthetic_template_v1,False
+خلي الدوا في بلاصتو ما تحركوش,UNKNOWN,validation,arabic,F175,synthetic_template_v1,False
+3aychek verifier lot + prévision rupture,AMBIGUOUS,train,mixed,F141,synthetic_template_v1,False
+ahla awel demande redistribution 75 unités LOT-854 00000009000025 l Monastir,REQUEST_TRANSFER,train,arabizi,F107,synthetic_template_v1,False
+taw chnowa elli be9i men paracetamol?,CHECK_STOCK,train,latin,F005,synthetic_template_v1,False
+svp aslema chnowa a7welek?,UNKNOWN,train,arabizi,F156,synthetic_template_v1,False
+بالله قداش درجة الحرارة في المخزن؟ LOT-718,CHECK_COLD_CHAIN,train,arabic,F088,synthetic_template_v1,False
+behi athabet fel code barre mtaa el 3alba,VERIFY_BATCH,train,latin,F057,synthetic_template_v1,False
+توا ثبتلي في الدفعة LOT-518,VERIFY_BATCH,train,arabic,F059,synthetic_template_v1,False
+svp choufli asl el dwa hedha LOT-486,VERIFY_BATCH,train,arabizi,F055,synthetic_template_v1,False
+svp khalli 12 unités yemchiw l Beja men LOT-183 00000009000025,REQUEST_TRANSFER,test,arabizi,F126,synthetic_template_v1,False
+behi chnowa el dwa elli ma3adech nal9awh?,CHECK_SHORTAGE,train,arabizi,F029,synthetic_template_v1,False
+behi 9adech darjet el 7rara fel camion LOT-670?,CHECK_COLD_CHAIN,train,arabizi,F081,synthetic_template_v1,False
+svp ma n7ebbech tab3eth el LOT-519,UNKNOWN,validation,arabizi,F174,synthetic_template_v1,True
+سامحني نحب نعرف المخزون وتاريخ الصلاحية,AMBIGUOUS,train,arabic,F139,synthetic_template_v1,False
+tawa chneya identité el produit code 00000090000010?,VERIFY_BATCH,train,arabizi,F067,synthetic_template_v1,False
+سامحني قداش درجة الحرارة في المخزن؟ LOT-719,CHECK_COLD_CHAIN,train,arabic,F088,synthetic_template_v1,False
+شنية الكمية اللي مزالت في الصيدلية؟,CHECK_STOCK,validation,arabic,F019,synthetic_template_v1,False
+هل رقم الدفعة موجود في السجل؟ LOT-576,VERIFY_BATCH,train,arabic,F068,synthetic_template_v1,False
+"hey, forecast a shortage of heparine over the next day",CHECK_SHORTAGE,train,english,F040,synthetic_template_v1,False
+tawa nheb transfert w zeda température,AMBIGUOUS,train,arabizi,F134,synthetic_template_v1,False
+بالله ثبتلي إذا الدوا باش ينقطع من السوق,CHECK_SHORTAGE,train,arabic,F042,synthetic_template_v1,False
+aaychek waktach netwa93ou naf9dou insuline?,CHECK_SHORTAGE,validation,latin,F046,synthetic_template_v1,False
+svp nheb transfert w zeda température,AMBIGUOUS,train,arabizi,F134,synthetic_template_v1,False
+behi stock et transfert à traiter ensemble,AMBIGUOUS,train,mixed,F140,synthetic_template_v1,False
+na9el 5 boites mta3 00000090000010 lot LOT-828 l Kasserine,REQUEST_TRANSFER,train,arabizi,F104,synthetic_template_v1,False
+بالله يلزم نوديو 20 علبة للفرع في مهدية LOT-191 00000009000018,REQUEST_TRANSFER,test,arabic,F127,synthetic_template_v1,False
+3aychek el 3alba hedhi mazelt tetsta3mel? LOT-592,VERIFY_BATCH,validation,arabizi,F070,synthetic_template_v1,False
+inventory actuel stp pour antibiotique,CHECK_STOCK,validation,mixed,F021,synthetic_template_v1,False
+is this medicine batch past its expiry? LOT-611,VERIFY_BATCH,validation,english,F073,synthetic_template_v1,False
+ahla choufli stock w temperature mta3 LOT-215,AMBIGUOUS,train,arabizi,F130,synthetic_template_v1,False
+بالله نجم نثق في رقم الدفعة LOT-599؟,VERIFY_BATCH,validation,arabic,F071,synthetic_template_v1,False
+svp choufli s5ana mta3 el dwa LOT-654,CHECK_COLD_CHAIN,train,arabizi,F079,synthetic_template_v1,False
+3aychek chrit dwa w nheb net2aked men originalité LOT-620,VERIFY_BATCH,test,arabizi,F074,synthetic_template_v1,False
+بربي ما تبعثش الدوا إلى زغوان,UNKNOWN,train,arabic,F163,synthetic_template_v1,True
+tawa montant stock actuel mta3 paracetamol?,CHECK_STOCK,train,mixed,F012,synthetic_template_v1,False
+check stock and move the batch at the same time,AMBIGUOUS,train,english,F143,synthetic_template_v1,False
+bellehi ab3eth 100 unités men LOT-841 00000009000018 l Manouba,REQUEST_TRANSFER,train,arabizi,F105,synthetic_template_v1,False
+3aychek thabetli el lot w chouf na9s fel stock,AMBIGUOUS,train,arabizi,F132,synthetic_template_v1,False
+"hey, show current inventory of antibiotique in Zaghouan",CHECK_STOCK,train,english,F014,synthetic_template_v1,False
+tawa nheb na3ref chnowa el stock fi Tozeur,CHECK_STOCK,train,arabizi,F003,synthetic_template_v1,False
+show current inventory of serum in Tozeur,CHECK_STOCK,train,english,F014,synthetic_template_v1,False
+بربي الطلب أكثر من الموجود في المخزن,CHECK_SHORTAGE,train,arabic,F035,synthetic_template_v1,False
+3aychek contrôle global svp sans préciser,AMBIGUOUS,train,mixed,F146,synthetic_template_v1,False
+bellehi analyse stock puis transfert ou contrôle thermique,AMBIGUOUS,validation,mixed,F150,synthetic_template_v1,False
+"hello, cancel the redistribution request",UNKNOWN,validation,english,F177,synthetic_template_v1,True
+el dwa t7at fi skhana barcha LOT-681,CHECK_COLD_CHAIN,train,latin,F083,synthetic_template_v1,False
+سامحني اعمل اللازم في الدفعة هذي,AMBIGUOUS,train,arabic,F138,synthetic_template_v1,False
+analyse stock puis transfert ou contrôle thermique,AMBIGUOUS,validation,mixed,F150,synthetic_template_v1,False
+توا اطلب نقل 75 علبة 00000009000025 LOT-896 إلى قابس,REQUEST_TRANSFER,train,arabic,F113,synthetic_template_v1,False
+na9el wala nkhalih fel depot?,AMBIGUOUS,train,arabizi,F131,synthetic_template_v1,False
+tawa bech ykafi el dwa lel talabet mta3 ghodwa?,CHECK_SHORTAGE,train,arabizi,F041,synthetic_template_v1,False
+سلام وزع 50 علبة من الدوا LOT-102 00000009000025 لتوزر,REQUEST_TRANSFER,train,arabic,F114,synthetic_template_v1,False
+"hello, was the batch LOT-823 exposed to freezing?",CHECK_COLD_CHAIN,test,english,F103,synthetic_template_v1,False
+سلام نحب نعرف شنوة موجود توا في المخزن,CHECK_STOCK,train,arabic,F008,synthetic_template_v1,False
+سامحني ما تبعثش الدوا إلى بن عروس,UNKNOWN,train,arabic,F163,synthetic_template_v1,True
+توا ثبتلي في الحرارة والمخزون مع بعضهم,AMBIGUOUS,train,arabic,F136,synthetic_template_v1,False
+عيشك قداش باقي من insuline في منستير؟,CHECK_STOCK,train,arabic,F007,synthetic_template_v1,False
+stp check disponibilité au dépôt Kasserine,CHECK_STOCK,train,mixed,F017,synthetic_template_v1,False
+bellehi 9adech darjet el 7rara fel camion LOT-673?,CHECK_COLD_CHAIN,train,arabizi,F081,synthetic_template_v1,False
+tawa prévision rupture mta3 metformine demain,CHECK_SHORTAGE,train,mixed,F037,synthetic_template_v1,False
+سلام ثبتلي في سلسلة التبريد متاع الدفعة LOT-713,CHECK_COLD_CHAIN,train,arabic,F087,synthetic_template_v1,False
+"hello, request shipment of 20 units of LOT-128 00000009000018 to Kasserine",REQUEST_TRANSFER,train,english,F118,synthetic_template_v1,False
+svp thabetli fel lot LOT-465,VERIFY_BATCH,train,arabizi,F052,synthetic_template_v1,False
+سلام ما تبعثش الدوا إلى منوبه,UNKNOWN,train,arabic,F163,synthetic_template_v1,True
+عيشك قداش عنا علبة في الرفوف توا؟,CHECK_STOCK,test,arabic,F023,synthetic_template_v1,False
+3aychek 9olli ken insuline bech yet9ata3,CHECK_SHORTAGE,train,arabizi,F030,synthetic_template_v1,False
+please was the batch LOT-822 exposed to freezing?,CHECK_COLD_CHAIN,test,english,F103,synthetic_template_v1,False
+سامحني نحب نعرف شنوة موجود توا في المخزن,CHECK_STOCK,train,arabic,F008,synthetic_template_v1,False
+بالله الحرارة طلعت في الثلاجة متاع LOT-697,CHECK_COLD_CHAIN,train,arabic,F085,synthetic_template_v1,False
+svp anticiper les médicaments en rupture imminente,CHECK_SHORTAGE,validation,french,F047,synthetic_template_v1,False
+manich nheb na3mel transfert,UNKNOWN,train,arabizi,F159,synthetic_template_v1,True
+3aychek mazel 3andkom metformine fel pharmacie?,CHECK_STOCK,train,arabizi,F002,synthetic_template_v1,False
+bellehi chneya el meteo ghodwa?,UNKNOWN,train,arabizi,F160,synthetic_template_v1,False
+bellehi nakess barcha men metformine fi Tataouine,CHECK_SHORTAGE,train,latin,F032,synthetic_template_v1,False
+عيشك شوفلي الكمية والباركود في نفس الوقت,AMBIGUOUS,validation,arabic,F149,synthetic_template_v1,False
+fama haja fel stock wala el frigo?,AMBIGUOUS,validation,arabizi,F148,synthetic_template_v1,False
+3aychek ma tna9elch el dwa LOT-401,UNKNOWN,train,arabizi,F157,synthetic_template_v1,True
+عيشك فما دوا في الصيدلية ولا؟,CHECK_STOCK,train,arabic,F009,synthetic_template_v1,False
+behi choufli LOT-311 w ba3ed nchofo chna3mlou,AMBIGUOUS,train,arabizi,F144,synthetic_template_v1,False
+"behi baath el dawa lel depot Tataouine, 35 boites LOT-866 00000009000025",REQUEST_TRANSFER,train,latin,F109,synthetic_template_v1,False
+"urgent, analyser les excursions thermiques du lot LOT-744",CHECK_COLD_CHAIN,train,french,F091,synthetic_template_v1,False
+3andna ch7al men unité mel produit hedha?,CHECK_STOCK,train,arabizi,F015,synthetic_template_v1,False
+bonjour choufli déficit de stock fi Manouba,CHECK_SHORTAGE,train,mixed,F038,synthetic_template_v1,False
+ابعث 5 علبة من LOT-877 00000009000018 إلى منوبه,REQUEST_TRANSFER,train,arabic,F111,synthetic_template_v1,False
+"behi merci, annule cette demande",UNKNOWN,train,mixed,F173,synthetic_template_v1,False
+combien de boîtes disponibles de antibiotique à Sidi Bouzid ?,CHECK_STOCK,train,french,F013,synthetic_template_v1,False
+behi na9el wala nkhalih fel depot?,AMBIGUOUS,train,arabizi,F131,synthetic_template_v1,False
+sama7ni na9el 50 boites mta3 00000009000018 lot LOT-832 l Tataouine,REQUEST_TRANSFER,train,arabizi,F104,synthetic_template_v1,False
+please cancel the redistribution request,UNKNOWN,validation,english,F177,synthetic_template_v1,True
+شنوة الوقت توا؟,UNKNOWN,train,arabic,F172,synthetic_template_v1,False
+tawa contrôle traçabilité du lot LOT-590,VERIFY_BATCH,train,mixed,F069,synthetic_template_v1,False
+احسبلي عدد العلب المتوفرة,CHECK_STOCK,train,arabic,F010,synthetic_template_v1,False
+"bonjour, est-ce que cette référence 00000009000025 est enregistrée ?",VERIFY_BATCH,test,french,F077,synthetic_template_v1,False
+عيشك حولولي 12 علبة من المخزن للجهة قصرين LOT-162 00000009000025,REQUEST_TRANSFER,validation,arabic,F123,synthetic_template_v1,False
+athabet fel code barre mtaa el 3alba,VERIFY_BATCH,train,latin,F057,synthetic_template_v1,False
+عيشك نحب نبعث الدفعة للصيدلية الأخرى,REQUEST_TRANSFER,train,arabic,F120,synthetic_template_v1,False
+aaychek famma menou fel depot taw?,CHECK_STOCK,train,latin,F006,synthetic_template_v1,False
+bellehi nheb na3ref chnowa el stock fi Gafsa,CHECK_STOCK,train,arabizi,F003,synthetic_template_v1,False
+"hello, move 20 medicine units from this batch LOT-205 00000090000010 to Kebili",REQUEST_TRANSFER,test,english,F129,synthetic_template_v1,False
+bellehi vérifie authenticité mta3 LOT-543 svp,VERIFY_BATCH,train,mixed,F063,synthetic_template_v1,False
+"bonjour, ne transfère aucune boîte vers Beja",UNKNOWN,train,french,F169,synthetic_template_v1,False
+بالله فما نقص في paracetamol في قبلي؟,CHECK_SHORTAGE,train,arabic,F033,synthetic_template_v1,False
+taw nheb net2aked elli LOT-512 msajel,VERIFY_BATCH,train,latin,F058,synthetic_template_v1,False
+merci de demander le transfert de 100 unités du lot LOT-125 00000009000018 vers Kairouan,REQUEST_TRANSFER,train,french,F117,synthetic_template_v1,False
+بربي الباركود 00000009000018 صحيح ولا؟,VERIFY_BATCH,train,arabic,F060,synthetic_template_v1,False
+"today, show current inventory of vaccin in Ariana",CHECK_STOCK,train,english,F014,synthetic_template_v1,False
+"salam dwa wfe mel pharmacie, fama rupture?",CHECK_SHORTAGE,train,latin,F031,synthetic_template_v1,False
+بالله اعمل اللازم في الدفعة هذي,AMBIGUOUS,train,arabic,F138,synthetic_template_v1,False
+3aychek chneya el meteo ghodwa?,UNKNOWN,train,arabizi,F160,synthetic_template_v1,False
+sama7ni choufli asl el dwa hedha LOT-489,VERIFY_BATCH,train,arabizi,F055,synthetic_template_v1,False
+bellehi inventory actuel stp pour heparine,CHECK_STOCK,validation,mixed,F021,synthetic_template_v1,False
+سلام فما دوا في الصيدلية ولا؟,CHECK_STOCK,train,arabic,F009,synthetic_template_v1,False
+sama7ni na9l el dwa lel pharmacie lokhra Kebili LOT-137,REQUEST_TRANSFER,train,arabizi,F119,synthetic_template_v1,False
+estime risque de manque avant livraison,CHECK_SHORTAGE,train,mixed,F043,synthetic_template_v1,False
+ahla 9addeh men 3alba mawjoudin taw?,CHECK_STOCK,train,arabizi,F004,synthetic_template_v1,False
+سلام ثبتلي إذا الدوا باش ينقطع من السوق,CHECK_SHORTAGE,train,arabic,F042,synthetic_template_v1,False
+svp ma tna9elch el dwa LOT-400,UNKNOWN,train,arabizi,F157,synthetic_template_v1,True
+svp 9addeh men 3alba mawjoudin taw?,CHECK_STOCK,train,arabizi,F004,synthetic_template_v1,False
+"bonjour, vérifie le lot et affiche aussi le stock disponible",AMBIGUOUS,test,french,F155,synthetic_template_v1,False
+لو سمحت الدوا تجمد وقت النقل LOT-709,CHECK_COLD_CHAIN,train,arabic,F086,synthetic_template_v1,False
+سلام صباح الخير كيفاش حالك؟,UNKNOWN,train,arabic,F165,synthetic_template_v1,False
+عيشك ثبتلي في الحرارة والمخزون مع بعضهم,AMBIGUOUS,train,arabic,F136,synthetic_template_v1,False
+ahla thabetli el lot w chouf na9s fel stock,AMBIGUOUS,train,arabizi,F132,synthetic_template_v1,False
+behi ma tna9elch el dwa LOT-402,UNKNOWN,train,arabizi,F157,synthetic_template_v1,True
+sama7ni fama anomalie thermique mel bare7 LOT-678?,CHECK_COLD_CHAIN,train,arabizi,F082,synthetic_template_v1,False
+توا الطلب أكثر من الموجود في المخزن,CHECK_SHORTAGE,train,arabic,F035,synthetic_template_v1,False
+svp est-ce que cette référence 00000009000018 est enregistrée ?,VERIFY_BATCH,test,french,F077,synthetic_template_v1,False
+svp najjem nal9a paracetamol taw fi Medenine?,CHECK_STOCK,validation,arabizi,F018,synthetic_template_v1,False
+bellehi prévision dérive thermique prochaine heure LOT-767,CHECK_COLD_CHAIN,train,mixed,F095,synthetic_template_v1,False
+توا ثبتلي في سلسلة التبريد متاع الدفعة LOT-714,CHECK_COLD_CHAIN,train,arabic,F087,synthetic_template_v1,False
+bellehi donne historique des capteurs frigorifiques LOT-816,CHECK_COLD_CHAIN,test,mixed,F102,synthetic_template_v1,False
+behi LOT-481 mazel صالح wala perimé?,VERIFY_BATCH,train,arabizi,F054,synthetic_template_v1,False
+3aychek prépare demande de transfert 50 boites LOT-109 00000090000010 l Manouba,REQUEST_TRANSFER,train,mixed,F115,synthetic_template_v1,False
+بالله شنية الكمية اللي مزالت في الصيدلية؟,CHECK_STOCK,validation,arabic,F019,synthetic_template_v1,False
+tawa el temperature tal3et fel frigo LOT-653,CHECK_COLD_CHAIN,train,arabizi,F078,synthetic_template_v1,False
+ahla el frigo bared barcha LOT-665,CHECK_COLD_CHAIN,train,arabizi,F080,synthetic_template_v1,False
+ما تبعثش الدوا إلى قبلي,UNKNOWN,train,arabic,F163,synthetic_template_v1,True
+3aychek check disponibilité au dépôt Sidi Bouzid,CHECK_STOCK,train,mixed,F017,synthetic_template_v1,False
+aslema chnowa a7welek?,UNKNOWN,train,arabizi,F156,synthetic_template_v1,False
+verify authenticity and forecast demand shortage,AMBIGUOUS,validation,english,F151,synthetic_template_v1,False
+tawa matab3athch 7atta 3alba l Zaghouan,UNKNOWN,train,arabizi,F158,synthetic_template_v1,True
+الثلاجة وقفت تخدم والدوا سخن LOT-758,CHECK_COLD_CHAIN,train,arabic,F094,synthetic_template_v1,False
+stp svp chouf disponibilité serum fi Siliana,CHECK_STOCK,train,mixed,F011,synthetic_template_v1,False
+el stock bech youfa ghodwa?,CHECK_SHORTAGE,train,arabizi,F028,synthetic_template_v1,False
+kindly show current inventory of amoxicilline in Ben Arous,CHECK_STOCK,train,english,F014,synthetic_template_v1,False
+behi alerte température fi Tunis lot LOT-736,CHECK_COLD_CHAIN,train,mixed,F090,synthetic_template_v1,False
+بالله عندي مشكل في الدوا ما نعرفش شنوة بالضبط,AMBIGUOUS,train,arabic,F145,synthetic_template_v1,False
+urgent: check stock and move the batch at the same time,AMBIGUOUS,train,english,F143,synthetic_template_v1,False
+najjem nal9a amoxicilline taw fi Gabes?,CHECK_STOCK,validation,arabizi,F018,synthetic_template_v1,False
+behi wa9tech youfa date expiration mta3 LOT-495?,VERIFY_BATCH,train,arabizi,F056,synthetic_template_v1,False
+bellehi redistribution demandée 20 unités LOT-114 00000009000025 destination Bizerte,REQUEST_TRANSFER,train,mixed,F116,synthetic_template_v1,False
+توا ثبتلي إذا الدوا باش ينقطع من السوق,CHECK_SHORTAGE,train,arabic,F042,synthetic_template_v1,False
+svp wa9tech youfa date expiration mta3 LOT-493?,VERIFY_BATCH,train,arabizi,F056,synthetic_template_v1,False
+aaychek baathli dawa lel far3 mtaa Tozeur,REQUEST_TRANSFER,validation,latin,F124,synthetic_template_v1,False
+svp nheb naamel transfert 12 units LOT-871 00000009000018 vers Kebili,REQUEST_TRANSFER,train,latin,F110,synthetic_template_v1,False
+توا الثلاجة وقفت تخدم والدوا سخن LOT-763,CHECK_COLD_CHAIN,train,arabic,F094,synthetic_template_v1,False
+"s’il vous plaît, demander le transfert de 35 unités du lot LOT-122 00000009000018 vers Monastir",REQUEST_TRANSFER,train,french,F117,synthetic_template_v1,False
+"bonjour, quels médicaments risquent une pénurie dans Zaghouan ?",CHECK_SHORTAGE,train,french,F039,synthetic_template_v1,False
+prévision dérive thermique prochaine heure LOT-765,CHECK_COLD_CHAIN,train,mixed,F095,synthetic_template_v1,False
+behi demande rééquilibrage de médicaments vers Sousse,REQUEST_TRANSFER,train,mixed,F121,synthetic_template_v1,False
+bellehi montant stock actuel mta3 serum?,CHECK_STOCK,train,mixed,F012,synthetic_template_v1,False
+je veux pas envoyer de médicaments,UNKNOWN,train,mixed,F168,synthetic_template_v1,False
+ab3eth 5 unités men LOT-835 00000009000018 l Gafsa,REQUEST_TRANSFER,train,arabizi,F105,synthetic_template_v1,False
+وريني الرصيد متاع الدوا اليوم,CHECK_STOCK,train,arabic,F016,synthetic_template_v1,False
+please check stock and move the batch at the same time,AMBIGUOUS,train,english,F143,synthetic_template_v1,False
+سلام الباركود 00000009000025 صحيح ولا؟,VERIFY_BATCH,train,arabic,F060,synthetic_template_v1,False
+شنوة الأدوية اللي باش توفى غدوة؟,CHECK_SHORTAGE,train,arabic,F034,synthetic_template_v1,False
+behi annuli el transfert eli 9oltlek 3lih,UNKNOWN,train,latin,F162,synthetic_template_v1,True
+svp ma3andich sou2el taw,UNKNOWN,train,arabizi,F171,synthetic_template_v1,False
+stp prépare demande de transfert 35 boites LOT-108 00000009000025 l Ben Arous,REQUEST_TRANSFER,train,mixed,F115,synthetic_template_v1,False
+aaychek merci barcha yaatik essa7a,UNKNOWN,train,latin,F161,synthetic_template_v1,False
+ma famech dwa bel quantité suffisante,CHECK_SHORTAGE,train,arabizi,F027,synthetic_template_v1,False
+3aychek nheb n7awel 20 3alba LOT-844 00000009000018 l Nabeul,REQUEST_TRANSFER,train,arabizi,F106,synthetic_template_v1,False
+svp na9el wala nkhalih fel depot?,AMBIGUOUS,train,arabizi,F131,synthetic_template_v1,False
+aaychek chouf el refroidissement mtaa LOT-690,CHECK_COLD_CHAIN,train,latin,F084,synthetic_template_v1,False
+je demande redistribution vers dépôt Kasserine pour LOT-196,REQUEST_TRANSFER,test,mixed,F128,synthetic_template_v1,False
+عيشك ثبتلي إذا الدوا باش ينقطع من السوق,CHECK_SHORTAGE,train,arabic,F042,synthetic_template_v1,False
+salam annuli el transfert eli 9oltlek 3lih,UNKNOWN,train,latin,F162,synthetic_template_v1,True
+الحرارة طلعت في الثلاجة متاع LOT-695,CHECK_COLD_CHAIN,train,arabic,F085,synthetic_template_v1,False
+behi el dwa t7at fi skhana barcha LOT-684,CHECK_COLD_CHAIN,train,latin,F083,synthetic_template_v1,False
+tawa 9olli ken antibiotique bech yet9ata3,CHECK_SHORTAGE,train,arabizi,F030,synthetic_template_v1,False
+please show current inventory of heparine in Kebili,CHECK_STOCK,train,english,F014,synthetic_template_v1,False
+صباح الخير كيفاش حالك؟,UNKNOWN,train,arabic,F165,synthetic_template_v1,False
+"hello, inspect refrigeration history for LOT-746",CHECK_COLD_CHAIN,train,english,F092,synthetic_template_v1,False
+بربي نحب نبعث الدفعة للصيدلية الأخرى,REQUEST_TRANSFER,train,arabic,F120,synthetic_template_v1,False
+merci barcha yaatik essa7a,UNKNOWN,train,latin,F161,synthetic_template_v1,False
+سامحني ما فماش كمية كافية من الدوا,CHECK_SHORTAGE,train,arabic,F036,synthetic_template_v1,False
+sama7ni chneya el meteo ghodwa?,UNKNOWN,train,arabizi,F160,synthetic_template_v1,False
+merci de consulter la pénurie et vérifier ce lot,AMBIGUOUS,train,french,F147,synthetic_template_v1,False
+"pourriez-vous, contrôler la date de péremption du lot LOT-560",VERIFY_BATCH,train,french,F065,synthetic_template_v1,False
+behi choufli asl el dwa hedha LOT-488,VERIFY_BATCH,train,arabizi,F055,synthetic_template_v1,False
+wa9tech youfa date expiration mta3 LOT-492?,VERIFY_BATCH,train,arabizi,F056,synthetic_template_v1,False
+3aychek demande rééquilibrage de médicaments vers Le Kef,REQUEST_TRANSFER,train,mixed,F121,synthetic_template_v1,False
+"today, request shipment of 35 units of LOT-129 00000009000025 to Sidi Bouzid",REQUEST_TRANSFER,train,english,F118,synthetic_template_v1,False
+svp vérifie le lot et affiche aussi le stock disponible,AMBIGUOUS,test,french,F155,synthetic_template_v1,False
+behi chnowa elli be9i men insuline?,CHECK_STOCK,train,latin,F005,synthetic_template_v1,False
+svp montant stock actuel mta3 antibiotique?,CHECK_STOCK,train,mixed,F012,synthetic_template_v1,False
+choufli déficit de stock fi Tozeur,CHECK_SHORTAGE,train,mixed,F038,synthetic_template_v1,False
+bonjour alerte température fi Kebili lot LOT-735,CHECK_COLD_CHAIN,train,mixed,F090,synthetic_template_v1,False
+kindly forecast a shortage of metformine over the next day,CHECK_SHORTAGE,train,english,F040,synthetic_template_v1,False
+behi prépare demande de transfert 100 boites LOT-111 00000009000025 l Zaghouan,REQUEST_TRANSFER,train,mixed,F115,synthetic_template_v1,False
+bellehi awel demande redistribution 100 unités LOT-855 00000090000010 l Mahdia,REQUEST_TRANSFER,train,arabizi,F107,synthetic_template_v1,False
+لو سمحت قداش درجة الحرارة في المخزن؟ LOT-723,CHECK_COLD_CHAIN,train,arabic,F088,synthetic_template_v1,False
+vérifier simultanément péremption et température,AMBIGUOUS,train,french,F142,synthetic_template_v1,False
+behi contrôle global svp sans préciser,AMBIGUOUS,train,mixed,F146,synthetic_template_v1,False
+سلام وريني الرصيد متاع الدوا اليوم,CHECK_STOCK,train,arabic,F016,synthetic_template_v1,False
+سلام ابعث 50 علبة من LOT-881 00000009000025 إلى باجه,REQUEST_TRANSFER,train,arabic,F111,synthetic_template_v1,False
+"aujourd’hui, combien de boîtes disponibles de vaccin à Gafsa ?",CHECK_STOCK,train,french,F013,synthetic_template_v1,False
+tawa alerte température fi Ariana lot LOT-737,CHECK_COLD_CHAIN,train,mixed,F090,synthetic_template_v1,False
+could you do not transfer this batch LOT-495,UNKNOWN,train,english,F170,synthetic_template_v1,True
+behi choufli stock w temperature mta3 LOT-213,AMBIGUOUS,train,arabizi,F130,synthetic_template_v1,False
+سامحني ثبتلي في سلسلة التبريد متاع الدفعة LOT-712,CHECK_COLD_CHAIN,train,arabic,F087,synthetic_template_v1,False
+bellehi choufli el quantité disponible mta3 heparine,CHECK_STOCK,train,arabizi,F001,synthetic_template_v1,False
+sama7ni fama na9s fel serum fi Sfax?,CHECK_SHORTAGE,train,arabizi,F026,synthetic_template_v1,False
+سامحني ثبتلي في الحرارة والمخزون مع بعضهم,AMBIGUOUS,train,arabic,F136,synthetic_template_v1,False
+khalli 5 unités yemchiw l Bizerte men LOT-182 00000009000018,REQUEST_TRANSFER,test,arabizi,F126,synthetic_template_v1,False
+bellehi verifier lot + prévision rupture,AMBIGUOUS,train,mixed,F141,synthetic_template_v1,False
+tawa demande rééquilibrage de médicaments vers Monastir,REQUEST_TRANSFER,train,mixed,F121,synthetic_template_v1,False
+توا شنوة الأدوية اللي باش توفى غدوة؟,CHECK_SHORTAGE,train,arabic,F034,synthetic_template_v1,False
+nheb net2aked elli LOT-506 msajel,VERIFY_BATCH,train,latin,F058,synthetic_template_v1,False
+"bonjour, contrôler la date de péremption du lot LOT-557",VERIFY_BATCH,train,french,F065,synthetic_template_v1,False
+urgent: inspect refrigeration history for LOT-750,CHECK_COLD_CHAIN,train,english,F092,synthetic_template_v1,False
+bellehi el temperature tal3et fel frigo LOT-652,CHECK_COLD_CHAIN,train,arabizi,F078,synthetic_template_v1,False
+bellehi chnowa elli be9i men vaccin?,CHECK_STOCK,train,latin,F005,synthetic_template_v1,False
+ahla 3andna ch7al men unité mel produit hedha?,CHECK_STOCK,train,arabizi,F015,synthetic_template_v1,False
+عيشك يلزم نوديو 12 علبة للفرع في منستير LOT-190 00000090000010,REQUEST_TRANSFER,test,arabic,F127,synthetic_template_v1,False
+نحب نبعث الدفعة للصيدلية الأخرى,REQUEST_TRANSFER,train,arabic,F120,synthetic_template_v1,False
+fama anomalie thermique mel bare7 LOT-674?,CHECK_COLD_CHAIN,train,arabizi,F082,synthetic_template_v1,False
+bellehi wa9tech youfa date expiration mta3 LOT-498?,VERIFY_BATCH,train,arabizi,F056,synthetic_template_v1,False
+samaahni nakess barcha men heparine fi Kebili,CHECK_SHORTAGE,train,latin,F032,synthetic_template_v1,False
+sama7ni awel demande redistribution 50 unités LOT-853 00000009000018 l Sousse,REQUEST_TRANSFER,train,arabizi,F107,synthetic_template_v1,False
+لو سمحت الطلب أكثر من الموجود في المخزن,CHECK_SHORTAGE,train,arabic,F035,synthetic_template_v1,False
+سلام ثبتلي في الدفعة LOT-517,VERIFY_BATCH,train,arabic,F059,synthetic_template_v1,False
+"s’il vous plaît, quels médicaments risquent une pénurie dans Bizerte ?",CHECK_SHORTAGE,train,french,F039,synthetic_template_v1,False
+بربي ثبتلي في الحرارة والمخزون مع بعضهم,AMBIGUOUS,train,arabic,F136,synthetic_template_v1,False
+3aychek el frigo bared barcha LOT-662,CHECK_COLD_CHAIN,train,arabizi,F080,synthetic_template_v1,False
+"hello, is this medicine batch past its expiry? LOT-613",VERIFY_BATCH,validation,english,F073,synthetic_template_v1,False
+ahla nheb n7awel 75 3alba LOT-847 00000009000018 l Beja,REQUEST_TRANSFER,train,arabizi,F106,synthetic_template_v1,False
+tawa wa9tech youfa date expiration mta3 LOT-499?,VERIFY_BATCH,train,arabizi,F056,synthetic_template_v1,False
+bellehi svp chouf disponibilité antibiotique fi Le Kef,CHECK_STOCK,train,mixed,F011,synthetic_template_v1,False
+سلام اعمل اللازم في الدفعة هذي,AMBIGUOUS,train,arabic,F138,synthetic_template_v1,False
+el 3alba hedhi mazelt tetsta3mel? LOT-590,VERIFY_BATCH,validation,arabizi,F070,synthetic_template_v1,False
+سامحني نحب نحول 35 وحدة من الدفعة LOT-887 00000009000025 إلى سوسة,REQUEST_TRANSFER,train,arabic,F112,synthetic_template_v1,False
+3aychek thabetli LOT-366 w 9olli ken bech youfa el stock ghodwa,AMBIGUOUS,test,arabizi,F152,synthetic_template_v1,False
+"svp ken ma jetch livraison ghodwa, el dwa ykafi?",CHECK_SHORTAGE,test,arabizi,F048,synthetic_template_v1,False
+svp el stock bech youfa ghodwa?,CHECK_SHORTAGE,train,arabizi,F028,synthetic_template_v1,False
+salam nakess barcha men antibiotique fi Gafsa,CHECK_SHORTAGE,train,latin,F032,synthetic_template_v1,False
+"svp no shipment please, annule",UNKNOWN,validation,mixed,F176,synthetic_template_v1,True
+please inspect refrigeration history for LOT-745,CHECK_COLD_CHAIN,train,english,F092,synthetic_template_v1,False
+"no shipment please, annule",UNKNOWN,validation,mixed,F176,synthetic_template_v1,True
+svp el dwa t7at fi skhana barcha LOT-682,CHECK_COLD_CHAIN,train,latin,F083,synthetic_template_v1,False
+bellehi fama na9s fel insuline fi Kasserine?,CHECK_SHORTAGE,train,arabizi,F026,synthetic_template_v1,False
+svp nheb tableau des produits bientôt épuisés fi Sousse,CHECK_SHORTAGE,test,mixed,F050,synthetic_template_v1,False
+stp prévision rupture mta3 insuline demain,CHECK_SHORTAGE,train,mixed,F037,synthetic_template_v1,False
+"bellehi no shipment please, annule",UNKNOWN,validation,mixed,F176,synthetic_template_v1,True
+بربي شنوة الوقت توا؟,UNKNOWN,train,arabic,F172,synthetic_template_v1,False
+svp chnowa lezem naamel bel dawa?,AMBIGUOUS,train,latin,F135,synthetic_template_v1,False
+samaahni chouf el refroidissement mtaa LOT-695,CHECK_COLD_CHAIN,train,latin,F084,synthetic_template_v1,False
+quels médicaments risquent une pénurie dans Manouba ?,CHECK_SHORTAGE,train,french,F039,synthetic_template_v1,False
+svp ma famech dwa bel quantité suffisante,CHECK_SHORTAGE,train,arabizi,F027,synthetic_template_v1,False
+بالله نحب نحول الدوا ونتأكد من الحرارة زادة,AMBIGUOUS,test,arabic,F153,synthetic_template_v1,False
+الباركود 00000009000018 صحيح ولا؟,VERIFY_BATCH,train,arabic,F060,synthetic_template_v1,False
+svp bech ykafi el dwa lel talabet mta3 ghodwa?,CHECK_SHORTAGE,train,arabizi,F041,synthetic_template_v1,False
+tawa chneya el meteo ghodwa?,UNKNOWN,train,arabizi,F160,synthetic_template_v1,False
+mat7awelch el dwa lel depot Ben Arous,UNKNOWN,test,arabizi,F178,synthetic_template_v1,True
+contrôler la température pendant le transport de LOT-793,CHECK_COLD_CHAIN,validation,french,F099,synthetic_template_v1,False
+3aychek el courant t9atta3 w el vaccin 9a3ed barra LOT-802,CHECK_COLD_CHAIN,test,arabizi,F100,synthetic_template_v1,False
+bonjour je veux pas envoyer de médicaments,UNKNOWN,train,mixed,F168,synthetic_template_v1,False
+stp alerte température fi Gafsa lot LOT-733,CHECK_COLD_CHAIN,train,mixed,F090,synthetic_template_v1,False
+3aychek stock et transfert à traiter ensemble,AMBIGUOUS,train,mixed,F140,synthetic_template_v1,False
+سامحني ثبتلي في الدفعة LOT-516,VERIFY_BATCH,train,arabic,F059,synthetic_template_v1,False
+sama7ni LOT-482 mazel صالح wala perimé?,VERIFY_BATCH,train,arabizi,F054,synthetic_template_v1,False
+"aujourd’hui, demander le transfert de 50 unités du lot LOT-123 00000009000025 vers Mahdia",REQUEST_TRANSFER,train,french,F117,synthetic_template_v1,False
+stp check cold chain mta3 LOT-726,CHECK_COLD_CHAIN,train,mixed,F089,synthetic_template_v1,False
+bonjour stop transfert mta3 LOT-474,UNKNOWN,train,mixed,F167,synthetic_template_v1,True
+behi el temperature tal3et fel frigo LOT-649,CHECK_COLD_CHAIN,train,arabizi,F078,synthetic_template_v1,False
+taw nheb naamel transfert 100 units LOT-876 00000090000010 vers Nabeul,REQUEST_TRANSFER,train,latin,F110,synthetic_template_v1,False
+taw chnowa lezem naamel bel dawa?,AMBIGUOUS,train,latin,F135,synthetic_template_v1,False
+bellehi 9addeh men 3alba mawjoudin taw?,CHECK_STOCK,train,arabizi,F004,synthetic_template_v1,False
+bonjour montant stock actuel mta3 vaccin?,CHECK_STOCK,train,mixed,F012,synthetic_template_v1,False
+svp je veux pas envoyer de médicaments,UNKNOWN,train,mixed,F168,synthetic_template_v1,False
+sama7ni aslema chnowa a7welek?,UNKNOWN,train,arabizi,F156,synthetic_template_v1,False
+chnowa el dwa elli ma3adech nal9awh?,CHECK_SHORTAGE,train,arabizi,F029,synthetic_template_v1,False
+j'ai un souci mais je sais pas si quantité ou date,AMBIGUOUS,test,mixed,F154,synthetic_template_v1,False
+bellehi bech ykafi el dwa lel talabet mta3 ghodwa?,CHECK_SHORTAGE,train,arabizi,F041,synthetic_template_v1,False
+3aychek chneya identité el produit code 00000009000018?,VERIFY_BATCH,train,arabizi,F067,synthetic_template_v1,False
+"tawa merci, annule cette demande",UNKNOWN,train,mixed,F173,synthetic_template_v1,False
+ثبتلي إذا الدوا باش ينقطع من السوق,CHECK_SHORTAGE,train,arabic,F042,synthetic_template_v1,False
+svp choufli LOT-309 w ba3ed nchofo chna3mlou,AMBIGUOUS,train,arabizi,F144,synthetic_template_v1,False
+3aychek na9l el dwa lel pharmacie lokhra Gafsa LOT-135,REQUEST_TRANSFER,train,arabizi,F119,synthetic_template_v1,False
+ahla na9el wala nkhalih fel depot?,AMBIGUOUS,train,arabizi,F131,synthetic_template_v1,False
+سامحني نحب نعرف كان الدفعة أصلية ومسجلة,VERIFY_BATCH,train,arabic,F062,synthetic_template_v1,False
+عيشك ثبتلي في سلسلة التبريد متاع الدفعة LOT-710,CHECK_COLD_CHAIN,train,arabic,F087,synthetic_template_v1,False
+svp thabetli el lot w chouf na9s fel stock,AMBIGUOUS,train,arabizi,F132,synthetic_template_v1,False
+tawa choufli asl el dwa hedha LOT-492,VERIFY_BATCH,train,arabizi,F055,synthetic_template_v1,False
+behi aslema chnowa a7welek?,UNKNOWN,train,arabizi,F156,synthetic_template_v1,False
+merci de analyser les excursions thermiques du lot LOT-743,CHECK_COLD_CHAIN,train,french,F091,synthetic_template_v1,False
+behi estime risque de manque avant livraison,CHECK_SHORTAGE,train,mixed,F043,synthetic_template_v1,False
+sama7ni el frigo bared barcha LOT-664,CHECK_COLD_CHAIN,train,arabizi,F080,synthetic_template_v1,False
+sama7ni el stock bech youfa ghodwa?,CHECK_SHORTAGE,train,arabizi,F028,synthetic_template_v1,False
+عيشك قداش درجة الحرارة في المخزن؟ LOT-717,CHECK_COLD_CHAIN,train,arabic,F088,synthetic_template_v1,False
+سامحني وريني الرصيد متاع الدوا اليوم,CHECK_STOCK,train,arabic,F016,synthetic_template_v1,False
+"aaychek baath el dawa lel depot Medenine, 20 boites LOT-865 00000009000018",REQUEST_TRANSFER,train,latin,F109,synthetic_template_v1,False
+بربي شنوة الأدوية اللي باش توفى غدوة؟,CHECK_SHORTAGE,train,arabic,F034,synthetic_template_v1,False
+nheb n7awel 5 3alba LOT-842 00000009000025 l Ben Arous,REQUEST_TRANSFER,train,arabizi,F106,synthetic_template_v1,False
+na9l el dwa lel pharmacie lokhra Medenine LOT-133,REQUEST_TRANSFER,train,arabizi,F119,synthetic_template_v1,False
+bellehi choufli kol chay mta3 el dwa hedha,AMBIGUOUS,train,arabizi,F133,synthetic_template_v1,False
+bellehi thabetli fel lot LOT-470,VERIFY_BATCH,train,arabizi,F052,synthetic_template_v1,False
+could you request shipment of 75 units of LOT-131 00000009000018 to Medenine,REQUEST_TRANSFER,train,english,F118,synthetic_template_v1,False
+نحب نعرف شنوة موجود توا في المخزن,CHECK_STOCK,train,arabic,F008,synthetic_template_v1,False
+sama7ni thabetli el lot w chouf na9s fel stock,AMBIGUOUS,train,arabizi,F132,synthetic_template_v1,False
+بربي فما دوا في الصيدلية ولا؟,CHECK_STOCK,train,arabic,F009,synthetic_template_v1,False
+"bellehi merci, annule cette demande",UNKNOWN,train,mixed,F173,synthetic_template_v1,False
+3aychek choufli el quantité disponible mta3 paracetamol,CHECK_STOCK,train,arabizi,F001,synthetic_template_v1,False
+لو سمحت نحب نبعث الدفعة للصيدلية الأخرى,REQUEST_TRANSFER,train,arabic,F120,synthetic_template_v1,False
+بربي عندي مشكل في الدوا ما نعرفش شنوة بالضبط,AMBIGUOUS,train,arabic,F145,synthetic_template_v1,False
+bellehi 3andna ch7al men unité mel produit hedha?,CHECK_STOCK,train,arabizi,F015,synthetic_template_v1,False
+el glaciere t7allet w el dwa skhen LOT-772,CHECK_COLD_CHAIN,validation,arabizi,F096,synthetic_template_v1,False
+بربي نحب نعرف المخزون وتاريخ الصلاحية,AMBIGUOUS,train,arabic,F139,synthetic_template_v1,False
+aaychek nheb net2aked elli LOT-508 msajel,VERIFY_BATCH,train,latin,F058,synthetic_template_v1,False
+لو سمحت ألغي طلب النقل من فضلك,UNKNOWN,train,arabic,F166,synthetic_template_v1,True
+"s’il vous plaît, ne transfère aucune boîte vers Jendouba",UNKNOWN,train,french,F169,synthetic_template_v1,False
+sama7ni manich nheb na3mel transfert,UNKNOWN,train,arabizi,F159,synthetic_template_v1,True
+salam merci barcha yaatik essa7a,UNKNOWN,train,latin,F161,synthetic_template_v1,False
+behi 9addeh men 3alba mawjoudin taw?,CHECK_STOCK,train,arabizi,F004,synthetic_template_v1,False
+bellehi nheb tableau des produits bientôt épuisés fi Monastir,CHECK_SHORTAGE,test,mixed,F050,synthetic_template_v1,False
+svp prépare demande de transfert 12 boites LOT-106 00000090000010 l Tunis,REQUEST_TRANSFER,train,mixed,F115,synthetic_template_v1,False
+behi ma famech dwa bel quantité suffisante,CHECK_SHORTAGE,train,arabizi,F027,synthetic_template_v1,False
+sama7ni el temperature tal3et fel frigo LOT-650,CHECK_COLD_CHAIN,train,arabizi,F078,synthetic_template_v1,False
+3aychek nheb na3ref chnowa el stock fi Sidi Bouzid,CHECK_STOCK,train,arabizi,F003,synthetic_template_v1,False
+"aujourd’hui, quels médicaments risquent une pénurie dans Beja ?",CHECK_SHORTAGE,train,french,F039,synthetic_template_v1,False
+samaahni athabet fel code barre mtaa el 3alba,VERIFY_BATCH,train,latin,F057,synthetic_template_v1,False
+bellehi prépare demande de transfert 20 boites LOT-107 00000009000018 l Ariana,REQUEST_TRANSFER,train,mixed,F115,synthetic_template_v1,False
+3aychek na9el wala nkhalih fel depot?,AMBIGUOUS,train,arabizi,F131,synthetic_template_v1,False
+svp chnowa elli be9i men serum?,CHECK_STOCK,train,latin,F005,synthetic_template_v1,False
+stp vérifie authenticité mta3 LOT-544 svp,VERIFY_BATCH,train,mixed,F063,synthetic_template_v1,False
+عيشك وريني الرصيد متاع الدوا اليوم,CHECK_STOCK,train,arabic,F016,synthetic_template_v1,False
+svp prévision dérive thermique prochaine heure LOT-766,CHECK_COLD_CHAIN,train,mixed,F095,synthetic_template_v1,False
+behi na9l el dwa lel pharmacie lokhra Tozeur LOT-136,REQUEST_TRANSFER,train,arabizi,F119,synthetic_template_v1,False
+svp thabbitli code produit 00000009000025 fel registre,VERIFY_BATCH,validation,latin,F072,synthetic_template_v1,False
+svp nheb net2aked elli LOT-507 msajel,VERIFY_BATCH,train,latin,F058,synthetic_template_v1,False
+urgent: do not transfer this batch LOT-496,UNKNOWN,train,english,F170,synthetic_template_v1,True
+"urgent, demander le transfert de 200 unités du lot LOT-126 00000009000025 vers Kasserine",REQUEST_TRANSFER,train,french,F117,synthetic_template_v1,False
+svp el barcode 00000009000018 s7i7?,VERIFY_BATCH,train,arabizi,F053,synthetic_template_v1,False
+svp contrôler la température pendant le transport de LOT-794,CHECK_COLD_CHAIN,validation,french,F099,synthetic_template_v1,False
+بالله نقل الدوا ولا نراجع صلوحيته؟,AMBIGUOUS,train,arabic,F137,synthetic_template_v1,False
+nakess barcha men insuline fi Kasserine,CHECK_SHORTAGE,train,latin,F032,synthetic_template_v1,False
+"hello, which medicines will run out soon?",CHECK_SHORTAGE,test,english,F051,synthetic_template_v1,False
+نحب نراجع قياسات البرد للدفعة LOT-779,CHECK_COLD_CHAIN,validation,arabic,F097,synthetic_template_v1,False
+bellehi choufli déficit de stock fi Tunis,CHECK_SHORTAGE,train,mixed,F038,synthetic_template_v1,False
+behi nheb transfert w zeda température,AMBIGUOUS,train,arabizi,F134,synthetic_template_v1,False
+سامحني ما نحبش نحول الدفعة LOT-451,UNKNOWN,train,arabic,F164,synthetic_template_v1,True
+contrôle traçabilité du lot LOT-583,VERIFY_BATCH,train,mixed,F069,synthetic_template_v1,False
+bellehi check disponibilité au dépôt Kairouan,CHECK_STOCK,train,mixed,F017,synthetic_template_v1,False
+behi scan GS1 00000009000025 lot LOT-554,VERIFY_BATCH,train,mixed,F064,synthetic_template_v1,False
+توا احسبلي عدد العلب المتوفرة,CHECK_STOCK,train,arabic,F010,synthetic_template_v1,False
+"behi el capteur 3ta 7 degrés, normal? LOT-754",CHECK_COLD_CHAIN,train,arabizi,F093,synthetic_template_v1,False
+سامحني الباركود 00000009000018 صحيح ولا؟,VERIFY_BATCH,train,arabic,F060,synthetic_template_v1,False
+behi nheb na3ref chnowa el stock fi Gabes,CHECK_STOCK,train,arabizi,F003,synthetic_template_v1,False
+ken el frigo ywalli 1 degré chnowa na3mlou?,CHECK_COLD_CHAIN,validation,latin,F098,synthetic_template_v1,False
+sama7ni choufli LOT-312 w ba3ed nchofo chna3mlou,AMBIGUOUS,train,arabizi,F144,synthetic_template_v1,False
+svp fama na9s fel paracetamol fi Sousse?,CHECK_SHORTAGE,train,arabizi,F026,synthetic_template_v1,False
+بربي وقتاش توفى صلوحية الدوا LOT-533؟,VERIFY_BATCH,train,arabic,F061,synthetic_template_v1,False
+el barcode 00000090000010 s7i7?,VERIFY_BATCH,train,arabizi,F053,synthetic_template_v1,False
+svp awel demande redistribution 12 unités LOT-850 00000009000018 l Jendouba,REQUEST_TRANSFER,train,arabizi,F107,synthetic_template_v1,False
+ahla nheb na3ref chnowa el stock fi Tataouine,CHECK_STOCK,train,arabizi,F003,synthetic_template_v1,False
+لو سمحت اعمل اللازم في الدفعة هذي,AMBIGUOUS,train,arabic,F138,synthetic_template_v1,False
+عيشك عندي مشكل في الدوا ما نعرفش شنوة بالضبط,AMBIGUOUS,train,arabic,F145,synthetic_template_v1,False
+"urgent, quels médicaments risquent une pénurie dans Siliana ?",CHECK_SHORTAGE,train,french,F039,synthetic_template_v1,False
+svp thabetli LOT-365 w 9olli ken bech youfa el stock ghodwa,AMBIGUOUS,test,arabizi,F152,synthetic_template_v1,False
+svp cherche la fiche d'identification de LOT-633,VERIFY_BATCH,test,mixed,F076,synthetic_template_v1,False
+thabetli LOT-364 w 9olli ken bech youfa el stock ghodwa,AMBIGUOUS,test,arabizi,F152,synthetic_template_v1,False
+sama7ni na9el wala nkhalih fel depot?,AMBIGUOUS,train,arabizi,F131,synthetic_template_v1,False
+بربي نقل الدوا ولا نراجع صلوحيته؟,AMBIGUOUS,train,arabic,F137,synthetic_template_v1,False
+svp estime risque de manque avant livraison,CHECK_SHORTAGE,train,mixed,F043,synthetic_template_v1,False
+choufli asl el dwa hedha LOT-485,VERIFY_BATCH,train,arabizi,F055,synthetic_template_v1,False
+samaahni merci barcha yaatik essa7a,UNKNOWN,train,latin,F161,synthetic_template_v1,False
+3aychek nheb transfert w zeda température,AMBIGUOUS,train,arabizi,F134,synthetic_template_v1,False
+salam nheb net2aked elli LOT-511 msajel,VERIFY_BATCH,train,latin,F058,synthetic_template_v1,False
+sama7ni mazel 3andkom serum fel pharmacie?,CHECK_STOCK,train,arabizi,F002,synthetic_template_v1,False
+بربي ثبتلي في الدفعة LOT-519,VERIFY_BATCH,train,arabic,F059,synthetic_template_v1,False
+سلام نحب نعرف المخزون وتاريخ الصلاحية,AMBIGUOUS,train,arabic,F139,synthetic_template_v1,False
+"behi dwa wfe mel pharmacie, fama rupture?",CHECK_SHORTAGE,train,latin,F031,synthetic_template_v1,False
+لو سمحت قداش باقي من serum في قابس؟,CHECK_STOCK,train,arabic,F007,synthetic_template_v1,False
+svp vérifie authenticité mta3 LOT-542 svp,VERIFY_BATCH,train,mixed,F063,synthetic_template_v1,False
+bonjour contrôle traçabilité du lot LOT-588,VERIFY_BATCH,train,mixed,F069,synthetic_template_v1,False
+donne historique des capteurs frigorifiques LOT-814,CHECK_COLD_CHAIN,test,mixed,F102,synthetic_template_v1,False
+عيشك نحب نعرف كان الدفعة أصلية ومسجلة,VERIFY_BATCH,train,arabic,F062,synthetic_template_v1,False
+"pourriez-vous, analyser les excursions thermiques du lot LOT-742",CHECK_COLD_CHAIN,train,french,F091,synthetic_template_v1,False
+svp j'ai un souci mais je sais pas si quantité ou date,AMBIGUOUS,test,mixed,F154,synthetic_template_v1,False
+"bonjour, consulter la pénurie et vérifier ce lot",AMBIGUOUS,train,french,F147,synthetic_template_v1,False
+mezel fama chwaya mel serum walla lkol tbe3?,CHECK_STOCK,test,arabizi,F022,synthetic_template_v1,False
+ثبتلي في الدفعة LOT-513,VERIFY_BATCH,train,arabic,F059,synthetic_template_v1,False
+سلام شنوة الأدوية اللي باش توفى غدوة؟,CHECK_SHORTAGE,train,arabic,F034,synthetic_template_v1,False
+svp inventory actuel stp pour serum,CHECK_STOCK,validation,mixed,F021,synthetic_template_v1,False
+bellehi matab3athch 7atta 3alba l Nabeul,UNKNOWN,train,arabizi,F158,synthetic_template_v1,True
+sama7ni choufli kol chay mta3 el dwa hedha,AMBIGUOUS,train,arabizi,F133,synthetic_template_v1,False
+stock et transfert à traiter ensemble,AMBIGUOUS,train,mixed,F140,synthetic_template_v1,False
+لو سمحت ما تبعثش الدوا إلى بنزرت,UNKNOWN,train,arabic,F163,synthetic_template_v1,True
+svp demande rééquilibrage de médicaments vers Bizerte,REQUEST_TRANSFER,train,mixed,F121,synthetic_template_v1,False
+svp na9l el dwa lel pharmacie lokhra Tataouine LOT-134,REQUEST_TRANSFER,train,arabizi,F119,synthetic_template_v1,False
+"el capteur 3ta 1 degrés, normal? LOT-751",CHECK_COLD_CHAIN,train,arabizi,F093,synthetic_template_v1,False
+عيشك نقل الدوا ولا نراجع صلوحيته؟,AMBIGUOUS,train,arabic,F137,synthetic_template_v1,False
+لو سمحت فما دوا في الصيدلية ولا؟,CHECK_STOCK,train,arabic,F009,synthetic_template_v1,False
+"hello, verify registration of batch LOT-564",VERIFY_BATCH,train,english,F066,synthetic_template_v1,False
+please forecast a shortage of vaccin over the next day,CHECK_SHORTAGE,train,english,F040,synthetic_template_v1,False
+svp choufli stock w temperature mta3 LOT-211,AMBIGUOUS,train,arabizi,F130,synthetic_template_v1,False
+عيشك ما نيش متأكد من تاريخ الصلاحية متاع LOT-626,VERIFY_BATCH,test,arabic,F075,synthetic_template_v1,False
+ahla 9adech darjet el 7rara fel camion LOT-672?,CHECK_COLD_CHAIN,train,arabizi,F081,synthetic_template_v1,False
+demander le transfert de 5 unités du lot LOT-119 00000009000018 vers Le Kef,REQUEST_TRANSFER,train,french,F117,synthetic_template_v1,False
+vérifie le lot et affiche aussi le stock disponible,AMBIGUOUS,test,french,F155,synthetic_template_v1,False
+svp choufli déficit de stock fi Kebili,CHECK_SHORTAGE,train,mixed,F038,synthetic_template_v1,False
+sama7ni chneya identité el produit code 00000090000010?,VERIFY_BATCH,train,arabizi,F067,synthetic_template_v1,False
+inspect refrigeration history for LOT-744,CHECK_COLD_CHAIN,train,english,F092,synthetic_template_v1,False
+nheb nechri insuline est ce disponible?,CHECK_STOCK,test,latin,F024,synthetic_template_v1,False
+chneya identité el produit code 00000009000025?,VERIFY_BATCH,train,arabizi,F067,synthetic_template_v1,False
+bonjour prévision dérive thermique prochaine heure LOT-770,CHECK_COLD_CHAIN,train,mixed,F095,synthetic_template_v1,False
+3aychek scan GS1 00000090000010 lot LOT-552,VERIFY_BATCH,train,mixed,F064,synthetic_template_v1,False
+sama7ni choufli s5ana mta3 el dwa LOT-657,CHECK_COLD_CHAIN,train,arabizi,F079,synthetic_template_v1,False
+"pourriez-vous, ne transfère aucune boîte vers Siliana",UNKNOWN,train,french,F169,synthetic_template_v1,False
+"ken ma jetch livraison ghodwa, el dwa ykafi?",CHECK_SHORTAGE,test,arabizi,F048,synthetic_template_v1,False
+سلام الدوا تجمد وقت النقل LOT-706,CHECK_COLD_CHAIN,train,arabic,F086,synthetic_template_v1,False
+nheb transfert w zeda température,AMBIGUOUS,train,arabizi,F134,synthetic_template_v1,False
+tawa check cold chain mta3 LOT-730,CHECK_COLD_CHAIN,train,mixed,F089,synthetic_template_v1,False
+check disponibilité au dépôt Mahdia,CHECK_STOCK,train,mixed,F017,synthetic_template_v1,False
+سامحني هل رقم الدفعة موجود في السجل؟ LOT-579,VERIFY_BATCH,train,arabic,F068,synthetic_template_v1,False
+sama7ni 3andna ch7al men unité mel produit hedha?,CHECK_STOCK,train,arabizi,F015,synthetic_template_v1,False
+بربي نحب نحول 100 وحدة من الدفعة LOT-890 00000009000025 إلى صفاقس,REQUEST_TRANSFER,train,arabic,F112,synthetic_template_v1,False
+بالله الدوا تجمد وقت النقل LOT-704,CHECK_COLD_CHAIN,train,arabic,F086,synthetic_template_v1,False
+bonjour stock et transfert à traiter ensemble,AMBIGUOUS,train,mixed,F140,synthetic_template_v1,False
+stp contrôle traçabilité du lot LOT-586,VERIFY_BATCH,train,mixed,F069,synthetic_template_v1,False
+3aychek 9adech darjet el 7rara fel camion LOT-669?,CHECK_COLD_CHAIN,train,arabizi,F081,synthetic_template_v1,False
+sama7ni ma famech dwa bel quantité suffisante,CHECK_SHORTAGE,train,arabizi,F027,synthetic_template_v1,False
+عيشك ما نحبش نحول الدفعة LOT-449,UNKNOWN,train,arabic,F164,synthetic_template_v1,True
+سامحني ألغي طلب النقل من فضلك,UNKNOWN,train,arabic,F166,synthetic_template_v1,True
+ahla na9l el dwa lel pharmacie lokhra Tunis LOT-138,REQUEST_TRANSFER,train,arabizi,F119,synthetic_template_v1,False
+ahla 9adech ba9i mel antibiotique fi Zaghouan?,CHECK_STOCK,train,arabizi,F000,synthetic_template_v1,False
+وزع 5 علبة من الدوا LOT-898 00000009000018 لقابس,REQUEST_TRANSFER,train,arabic,F114,synthetic_template_v1,False
+عيشك ما فماش كمية كافية من الدوا,CHECK_SHORTAGE,train,arabic,F036,synthetic_template_v1,False
+behi awel demande redistribution 35 unités LOT-852 00000090000010 l Siliana,REQUEST_TRANSFER,train,arabizi,F107,synthetic_template_v1,False
+3aychek el temperature tal3et fel frigo LOT-648,CHECK_COLD_CHAIN,train,arabizi,F078,synthetic_template_v1,False
+"hey, do not transfer this batch LOT-497",UNKNOWN,train,english,F170,synthetic_template_v1,True
+tawa chnowa el dwa elli ma3adech nal9awh?,CHECK_SHORTAGE,train,arabizi,F029,synthetic_template_v1,False
+توا قداش درجة الحرارة في المخزن؟ LOT-721,CHECK_COLD_CHAIN,train,arabic,F088,synthetic_template_v1,False
+vérifie authenticité mta3 LOT-541 svp,VERIFY_BATCH,train,mixed,F063,synthetic_template_v1,False
+kindly do not transfer this batch LOT-494,UNKNOWN,train,english,F170,synthetic_template_v1,True
+يلزم نوديو 5 علبة للفرع في سوسة LOT-189 00000009000025,REQUEST_TRANSFER,test,arabic,F127,synthetic_template_v1,False
+thabbitli code produit 00000009000018 fel registre,VERIFY_BATCH,validation,latin,F072,synthetic_template_v1,False
+عيشك صباح الخير كيفاش حالك؟,UNKNOWN,train,arabic,F165,synthetic_template_v1,False
+samaahni chnowa elli be9i men metformine?,CHECK_STOCK,train,latin,F005,synthetic_template_v1,False
+ma tna9elch el dwa LOT-399,UNKNOWN,train,arabizi,F157,synthetic_template_v1,True
+warini chnowa fama fil reserve,CHECK_STOCK,validation,latin,F020,synthetic_template_v1,False
+behi 9olli ken vaccin bech yet9ata3,CHECK_SHORTAGE,train,arabizi,F030,synthetic_template_v1,False
+bellehi j'ai un souci mais je sais pas si quantité ou date,AMBIGUOUS,test,mixed,F154,synthetic_template_v1,False
+بالله الكمية ما تكفيش المرضى نهار آخر,CHECK_SHORTAGE,validation,arabic,F045,synthetic_template_v1,False
+bellehi thabetli el lot w chouf na9s fel stock,AMBIGUOUS,train,arabizi,F132,synthetic_template_v1,False
+توا نحب نعرف المخزون وتاريخ الصلاحية,AMBIGUOUS,train,arabic,F139,synthetic_template_v1,False
+tawa thabetli fel lot LOT-471,VERIFY_BATCH,train,arabizi,F052,synthetic_template_v1,False
+tawa el frigo bared barcha LOT-667,CHECK_COLD_CHAIN,train,arabizi,F080,synthetic_template_v1,False
+3aychek bech ykafi el dwa lel talabet mta3 ghodwa?,CHECK_SHORTAGE,train,arabizi,F041,synthetic_template_v1,False
+بربي احسبلي عدد العلب المتوفرة,CHECK_STOCK,train,arabic,F010,synthetic_template_v1,False
+ahla fama na9s fel heparine fi Kairouan?,CHECK_SHORTAGE,train,arabizi,F026,synthetic_template_v1,False
+لو سمحت عندي مشكل في الدوا ما نعرفش شنوة بالضبط,AMBIGUOUS,train,arabic,F145,synthetic_template_v1,False
+svp ab3eth 12 unités men LOT-836 00000009000025 l Tozeur,REQUEST_TRANSFER,train,arabizi,F105,synthetic_template_v1,False
+svp baathli dawa lel far3 mtaa Gafsa,REQUEST_TRANSFER,validation,latin,F124,synthetic_template_v1,False
+نحب نحول 5 وحدة من الدفعة LOT-884 00000009000025 إلى جندوبة,REQUEST_TRANSFER,train,arabic,F112,synthetic_template_v1,False
+tawa prépare demande de transfert 200 boites LOT-112 00000090000010 l Bizerte,REQUEST_TRANSFER,train,mixed,F115,synthetic_template_v1,False
+please do not transfer this batch LOT-491,UNKNOWN,train,english,F170,synthetic_template_v1,True
+بالله الناس قاعدة تطلب برشة والدوا قرب يوفى,CHECK_SHORTAGE,test,arabic,F049,synthetic_template_v1,False
+could you inspect refrigeration history for LOT-749,CHECK_COLD_CHAIN,train,english,F092,synthetic_template_v1,False
+behi chnowa lezem naamel bel dawa?,AMBIGUOUS,train,latin,F135,synthetic_template_v1,False
+لو سمحت اطلب نقل 200 علبة 00000009000018 LOT-898 إلى تطاوين,REQUEST_TRANSFER,train,arabic,F113,synthetic_template_v1,False
+اطلب نقل 5 علبة 00000090000010 LOT-891 إلى مهدية,REQUEST_TRANSFER,train,arabic,F113,synthetic_template_v1,False
+ahla bech ykafi el dwa lel talabet mta3 ghodwa?,CHECK_SHORTAGE,train,arabizi,F041,synthetic_template_v1,False
+tawa estime risque de manque avant livraison,CHECK_SHORTAGE,train,mixed,F043,synthetic_template_v1,False
+9adech ba9i mel insuline fi Tunis?,CHECK_STOCK,train,arabizi,F000,synthetic_template_v1,False
+عيشك الحرارة طلعت في الثلاجة متاع LOT-696,CHECK_COLD_CHAIN,train,arabic,F085,synthetic_template_v1,False
+لو سمحت وقتاش توفى صلوحية الدوا LOT-534؟,VERIFY_BATCH,train,arabic,F061,synthetic_template_v1,False
+3aychek estime risque de manque avant livraison,CHECK_SHORTAGE,train,mixed,F043,synthetic_template_v1,False
+بربي ثبتلي في سلسلة التبريد متاع الدفعة LOT-715,CHECK_COLD_CHAIN,train,arabic,F087,synthetic_template_v1,False
+"bellehi el capteur 3ta 13 degrés, normal? LOT-757",CHECK_COLD_CHAIN,train,arabizi,F093,synthetic_template_v1,False
+مانيش موافق على نقل الدفعة LOT-553,UNKNOWN,test,arabic,F179,synthetic_template_v1,True
+اعمل اللازم في الدفعة هذي,AMBIGUOUS,train,arabic,F138,synthetic_template_v1,False
+behi vérifie authenticité mta3 LOT-547 svp,VERIFY_BATCH,train,mixed,F063,synthetic_template_v1,False
+tawa ma3andich sou2el taw,UNKNOWN,train,arabizi,F171,synthetic_template_v1,False
+بربي اطلب نقل 100 علبة 00000090000010 LOT-897 إلى مدنين,REQUEST_TRANSFER,train,arabic,F113,synthetic_template_v1,False
+سلام نحب نبعث الدفعة للصيدلية الأخرى,REQUEST_TRANSFER,train,arabic,F120,synthetic_template_v1,False
+بربي ثبتلي إذا الدوا باش ينقطع من السوق,CHECK_SHORTAGE,train,arabic,F042,synthetic_template_v1,False
+"today, check stock and move the batch at the same time",AMBIGUOUS,train,english,F143,synthetic_template_v1,False
+bellehi je veux pas envoyer de médicaments,UNKNOWN,train,mixed,F168,synthetic_template_v1,False
+بالله نحب نعرف كان الدفعة أصلية ومسجلة,VERIFY_BATCH,train,arabic,F062,synthetic_template_v1,False
+عيشك الكمية ما تكفيش المرضى نهار آخر,CHECK_SHORTAGE,validation,arabic,F045,synthetic_template_v1,False
+tawa choufli s5ana mta3 el dwa LOT-660,CHECK_COLD_CHAIN,train,arabizi,F079,synthetic_template_v1,False
+svp je demande redistribution vers dépôt Sidi Bouzid pour LOT-197,REQUEST_TRANSFER,test,mixed,F128,synthetic_template_v1,False
+tawa 3andna ch7al men unité mel produit hedha?,CHECK_STOCK,train,arabizi,F015,synthetic_template_v1,False
+sama7ni ab3eth 50 unités men LOT-839 00000009000025 l Ariana,REQUEST_TRANSFER,train,arabizi,F105,synthetic_template_v1,False
+بربي الثلاجة وقفت تخدم والدوا سخن LOT-764,CHECK_COLD_CHAIN,train,arabic,F094,synthetic_template_v1,False
+svp fama haja fel stock wala el frigo?,AMBIGUOUS,validation,arabizi,F148,synthetic_template_v1,False
+بالله شنوة الوقت توا؟,UNKNOWN,train,arabic,F172,synthetic_template_v1,False
+عندي مشكل في الدوا ما نعرفش شنوة بالضبط,AMBIGUOUS,train,arabic,F145,synthetic_template_v1,False
+sama7ni wa9tech youfa date expiration mta3 LOT-496?,VERIFY_BATCH,train,arabizi,F056,synthetic_template_v1,False
+svp 9olli ken heparine bech yet9ata3,CHECK_SHORTAGE,train,arabizi,F030,synthetic_template_v1,False
+samaahni el dwa t7at fi skhana barcha LOT-688,CHECK_COLD_CHAIN,train,latin,F083,synthetic_template_v1,False
+sama7ni 9adech darjet el 7rara fel camion LOT-671?,CHECK_COLD_CHAIN,train,arabizi,F081,synthetic_template_v1,False
+توا ما نحبش نحول الدفعة LOT-453,UNKNOWN,train,arabic,F164,synthetic_template_v1,True
+توا نحب نبعث الدفعة للصيدلية الأخرى,REQUEST_TRANSFER,train,arabic,F120,synthetic_template_v1,False
+sama7ni ma3andich sou2el taw,UNKNOWN,train,arabizi,F171,synthetic_template_v1,False
+3aychek prévision rupture mta3 vaccin demain,CHECK_SHORTAGE,train,mixed,F037,synthetic_template_v1,False
+samaahni chnowa lezem naamel bel dawa?,AMBIGUOUS,train,latin,F135,synthetic_template_v1,False
+stp contrôle global svp sans préciser,AMBIGUOUS,train,mixed,F146,synthetic_template_v1,False
+بالله ثبتلي في الدفعة LOT-515,VERIFY_BATCH,train,arabic,F059,synthetic_template_v1,False
+bellehi nheb n7awel 100 3alba LOT-848 00000009000025 l Jendouba,REQUEST_TRANSFER,train,arabizi,F106,synthetic_template_v1,False
+behi el frigo bared barcha LOT-663,CHECK_COLD_CHAIN,train,arabizi,F080,synthetic_template_v1,False
+kindly inspect refrigeration history for LOT-748,CHECK_COLD_CHAIN,train,english,F092,synthetic_template_v1,False
+merci de contrôler la date de péremption du lot LOT-561,VERIFY_BATCH,train,french,F065,synthetic_template_v1,False
+3aychek choufli stock w temperature mta3 LOT-212,AMBIGUOUS,train,arabizi,F130,synthetic_template_v1,False
+svp LOT-479 mazel صالح wala perimé?,VERIFY_BATCH,train,arabizi,F054,synthetic_template_v1,False
+"aujourd’hui, contrôler la date de péremption du lot LOT-559",VERIFY_BATCH,train,french,F065,synthetic_template_v1,False
+"bonjour, analyser les excursions thermiques du lot LOT-739",CHECK_COLD_CHAIN,train,french,F091,synthetic_template_v1,False
+merci de vérifier simultanément péremption et température,AMBIGUOUS,train,french,F142,synthetic_template_v1,False
+"samaahni baath el dawa lel depot Tunis, 200 boites LOT-870 00000090000010",REQUEST_TRANSFER,train,latin,F109,synthetic_template_v1,False
+stop transfert mta3 LOT-469,UNKNOWN,train,mixed,F167,synthetic_template_v1,True
+bellehi check cold chain mta3 LOT-725,CHECK_COLD_CHAIN,train,mixed,F089,synthetic_template_v1,False
+bellehi ma famech dwa bel quantité suffisante,CHECK_SHORTAGE,train,arabizi,F027,synthetic_template_v1,False
+bellehi choufli stock w temperature mta3 LOT-216,AMBIGUOUS,train,arabizi,F130,synthetic_template_v1,False
+bellehi na9l el dwa lel pharmacie lokhra Ariana LOT-139,REQUEST_TRANSFER,train,arabizi,F119,synthetic_template_v1,False
+sama7ni nheb na3ref chnowa el stock fi Medenine,CHECK_STOCK,train,arabizi,F003,synthetic_template_v1,False
+behi thabetli fel lot LOT-467,VERIFY_BATCH,train,arabizi,F052,synthetic_template_v1,False
+"bonjour, vérifier simultanément péremption et température",AMBIGUOUS,train,french,F142,synthetic_template_v1,False
+tawa nheb n7awel 200 3alba LOT-849 00000090000010 l Le Kef,REQUEST_TRANSFER,train,arabizi,F106,synthetic_template_v1,False
+عيشك وقتاش توفى صلوحية الدوا LOT-528؟,VERIFY_BATCH,train,arabic,F061,synthetic_template_v1,False
+svp el frigo bared barcha LOT-661,CHECK_COLD_CHAIN,train,arabizi,F080,synthetic_template_v1,False
+aaychek ken el frigo ywalli 5 degré chnowa na3mlou?,CHECK_COLD_CHAIN,validation,latin,F098,synthetic_template_v1,False
+tawa LOT-485 mazel صالح wala perimé?,VERIFY_BATCH,train,arabizi,F054,synthetic_template_v1,False
+svp a3ti Mahdia 12 boites mel LOT-857 00000009000025,REQUEST_TRANSFER,train,arabizi,F108,synthetic_template_v1,False
+لو سمحت نحب نعرف شنوة موجود توا في المخزن,CHECK_STOCK,train,arabic,F008,synthetic_template_v1,False
+bonjour verifier lot + prévision rupture,AMBIGUOUS,train,mixed,F141,synthetic_template_v1,False
+thabetli fel lot LOT-464,VERIFY_BATCH,train,arabizi,F052,synthetic_template_v1,False
+bellehi aslema chnowa a7welek?,UNKNOWN,train,arabizi,F156,synthetic_template_v1,False
+ahla chnowa el dwa elli ma3adech nal9awh?,CHECK_SHORTAGE,train,arabizi,F029,synthetic_template_v1,False
+behi na9el 35 boites mta3 00000090000010 lot LOT-831 l Medenine,REQUEST_TRANSFER,train,arabizi,F104,synthetic_template_v1,False
+nheb na3ref chnowa el stock fi Kairouan,CHECK_STOCK,train,arabizi,F003,synthetic_template_v1,False
+bellehi annuli el transfert eli 9oltlek 3lih,UNKNOWN,train,latin,F162,synthetic_template_v1,True
+عيشك شنوة الأدوية اللي باش توفى غدوة؟,CHECK_SHORTAGE,train,arabic,F034,synthetic_template_v1,False
+el demande tal3et w el réserve 9lila,CHECK_SHORTAGE,validation,arabizi,F044,synthetic_template_v1,False
+bellehi LOT-484 mazel صالح wala perimé?,VERIFY_BATCH,train,arabizi,F054,synthetic_template_v1,False
+لو سمحت هل رقم الدفعة موجود في السجل؟ LOT-583,VERIFY_BATCH,train,arabic,F068,synthetic_template_v1,False
+sama7ni 9olli ken amoxicilline bech yet9ata3,CHECK_SHORTAGE,train,arabizi,F030,synthetic_template_v1,False
+سامحني فما نقص في metformine في تونس؟,CHECK_SHORTAGE,train,arabic,F033,synthetic_template_v1,False
+svp el 3alba hedhi mazelt tetsta3mel? LOT-591,VERIFY_BATCH,validation,arabizi,F070,synthetic_template_v1,False
+chneya el meteo ghodwa?,UNKNOWN,train,arabizi,F160,synthetic_template_v1,False
+samaahni nheb net2aked elli LOT-513 msajel,VERIFY_BATCH,train,latin,F058,synthetic_template_v1,False
+merci de combien de boîtes disponibles de paracetamol à Kebili ?,CHECK_STOCK,train,french,F013,synthetic_template_v1,False
+"taw baath el dawa lel depot Kebili, 100 boites LOT-869 00000009000025",REQUEST_TRANSFER,train,latin,F109,synthetic_template_v1,False
+"hello, do not transfer this batch LOT-492",UNKNOWN,train,english,F170,synthetic_template_v1,True
+svp quels médicaments risquent une pénurie dans Nabeul ?,CHECK_SHORTAGE,train,french,F039,synthetic_template_v1,False
+"pourriez-vous, vérifier simultanément péremption et température",AMBIGUOUS,train,french,F142,synthetic_template_v1,False
+sama7ni choufli stock w temperature mta3 LOT-214,AMBIGUOUS,train,arabizi,F130,synthetic_template_v1,False
+توا نحب نعرف كان الدفعة أصلية ومسجلة,VERIFY_BATCH,train,arabic,F062,synthetic_template_v1,False
+sama7ni thabetli fel lot LOT-468,VERIFY_BATCH,train,arabizi,F052,synthetic_template_v1,False
+tawa ma famech dwa bel quantité suffisante,CHECK_SHORTAGE,train,arabizi,F027,synthetic_template_v1,False
+svp nheb na3ref chnowa el stock fi Kasserine,CHECK_STOCK,train,arabizi,F003,synthetic_template_v1,False
+بربي نحب نعرف كان الدفعة أصلية ومسجلة,VERIFY_BATCH,train,arabic,F062,synthetic_template_v1,False
+ahla ma famech dwa bel quantité suffisante,CHECK_SHORTAGE,train,arabizi,F027,synthetic_template_v1,False
+svp donne le niveau du stock restant dans Bizerte,CHECK_STOCK,test,french,F025,synthetic_template_v1,False
+بالله نحب نعرف المخزون وتاريخ الصلاحية,AMBIGUOUS,train,arabic,F139,synthetic_template_v1,False
+ثبتلي في الحرارة والمخزون مع بعضهم,AMBIGUOUS,train,arabic,F136,synthetic_template_v1,False
+سامحني الثلاجة وقفت تخدم والدوا سخن LOT-761,CHECK_COLD_CHAIN,train,arabic,F094,synthetic_template_v1,False
+نحب نعرف المخزون وتاريخ الصلاحية,AMBIGUOUS,train,arabic,F139,synthetic_template_v1,False
+توا الدوا تجمد وقت النقل LOT-707,CHECK_COLD_CHAIN,train,arabic,F086,synthetic_template_v1,False
+tawa choufli LOT-315 w ba3ed nchofo chna3mlou,AMBIGUOUS,train,arabizi,F144,synthetic_template_v1,False
+svp combien de boîtes disponibles de serum à Gabes ?,CHECK_STOCK,train,french,F013,synthetic_template_v1,False
+3aychek ab3eth 20 unités men LOT-837 00000090000010 l Kebili,REQUEST_TRANSFER,train,arabizi,F105,synthetic_template_v1,False
+stp verifier lot + prévision rupture,AMBIGUOUS,train,mixed,F141,synthetic_template_v1,False
+3aychek awel demande redistribution 20 unités LOT-851 00000009000025 l Le Kef,REQUEST_TRANSFER,train,arabizi,F107,synthetic_template_v1,False
+urgent: request shipment of 100 units of LOT-132 00000009000025 to Tataouine,REQUEST_TRANSFER,train,english,F118,synthetic_template_v1,False
+bellehi choufli asl el dwa hedha LOT-491,VERIFY_BATCH,train,arabizi,F055,synthetic_template_v1,False
+tawa na9el wala nkhalih fel depot?,AMBIGUOUS,train,arabizi,F131,synthetic_template_v1,False
+ahla wa9tech youfa date expiration mta3 LOT-497?,VERIFY_BATCH,train,arabizi,F056,synthetic_template_v1,False
+الكمية ما تكفيش المرضى نهار آخر,CHECK_SHORTAGE,validation,arabic,F045,synthetic_template_v1,False
+aaychek chnowa elli be9i men heparine?,CHECK_STOCK,train,latin,F005,synthetic_template_v1,False
+توا ما تبعثش الدوا إلى نابل,UNKNOWN,train,arabic,F163,synthetic_template_v1,True
+"svp merci, annule cette demande",UNKNOWN,train,mixed,F173,synthetic_template_v1,False
+svp warini chnowa fama fil reserve,CHECK_STOCK,validation,latin,F020,synthetic_template_v1,False
+توا الحرارة طلعت في الثلاجة متاع LOT-700,CHECK_COLD_CHAIN,train,arabic,F085,synthetic_template_v1,False
+3aychek check cold chain mta3 LOT-727,CHECK_COLD_CHAIN,train,mixed,F089,synthetic_template_v1,False
+najmou nwaslou 5 boites LOT-154 00000090000010 l Siliana?,REQUEST_TRANSFER,validation,arabizi,F122,synthetic_template_v1,False
+sama7ni 9addeh men 3alba mawjoudin taw?,CHECK_STOCK,train,arabizi,F004,synthetic_template_v1,False
+taw chouf el refroidissement mtaa LOT-694,CHECK_COLD_CHAIN,train,latin,F084,synthetic_template_v1,False
+aaychek warini chnowa fama fil reserve,CHECK_STOCK,validation,latin,F020,synthetic_template_v1,False
+behi a3ti Kairouan 35 boites mel LOT-859 00000009000018,REQUEST_TRANSFER,train,arabizi,F108,synthetic_template_v1,False
+annuli el transfert eli 9oltlek 3lih,UNKNOWN,train,latin,F162,synthetic_template_v1,True
+3aychek stop transfert mta3 LOT-473,UNKNOWN,train,mixed,F167,synthetic_template_v1,True
+3aychek khalli 20 unités yemchiw l Jendouba men LOT-184 00000090000010,REQUEST_TRANSFER,test,arabizi,F126,synthetic_template_v1,False
+بربي الدوا تجمد وقت النقل LOT-708,CHECK_COLD_CHAIN,train,arabic,F086,synthetic_template_v1,False
+bonjour scan GS1 00000009000018 lot LOT-553,VERIFY_BATCH,train,mixed,F064,synthetic_template_v1,False
+aaychek nheb naamel transfert 20 units LOT-872 00000009000025 vers Tunis,REQUEST_TRANSFER,train,latin,F110,synthetic_template_v1,False
+سلام الحرارة طلعت في الثلاجة متاع LOT-699,CHECK_COLD_CHAIN,train,arabic,F085,synthetic_template_v1,False
+kindly verify registration of batch LOT-566,VERIFY_BATCH,train,english,F066,synthetic_template_v1,False
+لو سمحت وزع 200 علبة من الدوا LOT-105 00000009000025 لاريانة,REQUEST_TRANSFER,train,arabic,F114,synthetic_template_v1,False
+donne le niveau du stock restant dans Zaghouan,CHECK_STOCK,test,french,F025,synthetic_template_v1,False
+3aychek choufli déficit de stock fi Ben Arous,CHECK_SHORTAGE,train,mixed,F038,synthetic_template_v1,False
+عيشك نحب نراجع قياسات البرد للدفعة LOT-780,CHECK_COLD_CHAIN,validation,arabic,F097,synthetic_template_v1,False
+توا وريني الرصيد متاع الدوا اليوم,CHECK_STOCK,train,arabic,F016,synthetic_template_v1,False
+ahla thabetli fel lot LOT-469,VERIFY_BATCH,train,arabizi,F052,synthetic_template_v1,False
+behi 9adech ba9i mel paracetamol fi Manouba?,CHECK_STOCK,train,arabizi,F000,synthetic_template_v1,False
+salam chnowa elli be9i men amoxicilline?,CHECK_STOCK,train,latin,F005,synthetic_template_v1,False
+بربي ما نحبش نحول الدفعة LOT-454,UNKNOWN,train,arabic,F164,synthetic_template_v1,True
+نقل الدوا ولا نراجع صلوحيته؟,AMBIGUOUS,train,arabic,F137,synthetic_template_v1,False
+please request shipment of 12 units of LOT-127 00000090000010 to Kairouan,REQUEST_TRANSFER,train,english,F118,synthetic_template_v1,False
+behi svp chouf disponibilité vaccin fi Mahdia,CHECK_STOCK,train,mixed,F011,synthetic_template_v1,False
+bellehi famma menou fel depot taw?,CHECK_STOCK,train,latin,F006,synthetic_template_v1,False
+ahla matab3athch 7atta 3alba l Manouba,UNKNOWN,train,arabizi,F158,synthetic_template_v1,True
+bellehi cherche la fiche d'identification de LOT-634,VERIFY_BATCH,test,mixed,F076,synthetic_template_v1,False
+ahla choufli s5ana mta3 el dwa LOT-658,CHECK_COLD_CHAIN,train,arabizi,F079,synthetic_template_v1,False
+tawa na9l el dwa lel pharmacie lokhra Ben Arous LOT-140,REQUEST_TRANSFER,train,arabizi,F119,synthetic_template_v1,False
+svp el glaciere t7allet w el dwa skhen LOT-773,CHECK_COLD_CHAIN,validation,arabizi,F096,synthetic_template_v1,False
+tawa awel demande redistribution 200 unités LOT-856 00000009000018 l Sfax,REQUEST_TRANSFER,train,arabizi,F107,synthetic_template_v1,False
+"dwa wfe mel pharmacie, fama rupture?",CHECK_SHORTAGE,train,latin,F031,synthetic_template_v1,False
+tawa el barcode 00000009000018 s7i7?,VERIFY_BATCH,train,arabizi,F053,synthetic_template_v1,False
+بربي ابعث 100 علبة من LOT-883 00000009000018 إلى الكاف,REQUEST_TRANSFER,train,arabic,F111,synthetic_template_v1,False
+"samaahni dwa wfe mel pharmacie, fama rupture?",CHECK_SHORTAGE,train,latin,F031,synthetic_template_v1,False
+"today, inspect refrigeration history for LOT-747",CHECK_COLD_CHAIN,train,english,F092,synthetic_template_v1,False
+bech ykafi el dwa lel talabet mta3 ghodwa?,CHECK_SHORTAGE,train,arabizi,F041,synthetic_template_v1,False
+merci de quels médicaments risquent une pénurie dans Le Kef ?,CHECK_SHORTAGE,train,french,F039,synthetic_template_v1,False
+قداش عنا علبة في الرفوف توا؟,CHECK_STOCK,test,arabic,F023,synthetic_template_v1,False
+بربي الحرارة طلعت في الثلاجة متاع LOT-701,CHECK_COLD_CHAIN,train,arabic,F085,synthetic_template_v1,False
+prépare demande de transfert 5 boites LOT-105 00000009000025 l Kebili,REQUEST_TRANSFER,train,mixed,F115,synthetic_template_v1,False
+"pourriez-vous, combien de boîtes disponibles de amoxicilline à Tozeur ?",CHECK_STOCK,train,french,F013,synthetic_template_v1,False
+behi manich nheb na3mel transfert,UNKNOWN,train,arabizi,F159,synthetic_template_v1,True
+behi choufli déficit de stock fi Nabeul,CHECK_SHORTAGE,train,mixed,F038,synthetic_template_v1,False
+svp check disponibilité au dépôt Sfax,CHECK_STOCK,train,mixed,F017,synthetic_template_v1,False
+"bonjour, combien de boîtes disponibles de heparine à Medenine ?",CHECK_STOCK,train,french,F013,synthetic_template_v1,False
+tawa na9el 200 boites mta3 00000009000018 lot LOT-835 l Kebili,REQUEST_TRANSFER,train,arabizi,F104,synthetic_template_v1,False
+bellehi estime risque de manque avant livraison,CHECK_SHORTAGE,train,mixed,F043,synthetic_template_v1,False
+نحب نحول الدوا ونتأكد من الحرارة زادة,AMBIGUOUS,test,arabic,F153,synthetic_template_v1,False
+behi ab3eth 35 unités men LOT-838 00000009000018 l Tunis,REQUEST_TRANSFER,train,arabizi,F105,synthetic_template_v1,False
+choufli el quantité disponible mta3 vaccin,CHECK_STOCK,train,arabizi,F001,synthetic_template_v1,False
+عيشك شنوة الوقت توا؟,UNKNOWN,train,arabic,F172,synthetic_template_v1,False
+بالله ألغي طلب النقل من فضلك,UNKNOWN,train,arabic,F166,synthetic_template_v1,True
+"3aychek el capteur 3ta 5 degrés, normal? LOT-753",CHECK_COLD_CHAIN,train,arabizi,F093,synthetic_template_v1,False
+bonjour estime risque de manque avant livraison,CHECK_SHORTAGE,train,mixed,F043,synthetic_template_v1,False
+nheb naamel transfert 5 units LOT-870 00000090000010 vers Tozeur,REQUEST_TRANSFER,train,latin,F110,synthetic_template_v1,False
+bellehi chouf el refroidissement mtaa LOT-692,CHECK_COLD_CHAIN,train,latin,F084,synthetic_template_v1,False
+سلام ما نحبش نحول الدفعة LOT-452,UNKNOWN,train,arabic,F164,synthetic_template_v1,True
+tawa choufli kol chay mta3 el dwa hedha,AMBIGUOUS,train,arabizi,F133,synthetic_template_v1,False
+behi bech ykafi el dwa lel talabet mta3 ghodwa?,CHECK_SHORTAGE,train,arabizi,F041,synthetic_template_v1,False
+aaychek athabet fel code barre mtaa el 3alba,VERIFY_BATCH,train,latin,F057,synthetic_template_v1,False
+بالله ما فماش كمية كافية من الدوا,CHECK_SHORTAGE,train,arabic,F036,synthetic_template_v1,False
+matab3athch 7atta 3alba l Tozeur,UNKNOWN,train,arabizi,F158,synthetic_template_v1,True
+ahla LOT-483 mazel صالح wala perimé?,VERIFY_BATCH,train,arabizi,F054,synthetic_template_v1,False
+consulter la pénurie et vérifier ce lot,AMBIGUOUS,train,french,F147,synthetic_template_v1,False
+choufli stock w temperature mta3 LOT-210,AMBIGUOUS,train,arabizi,F130,synthetic_template_v1,False
+bellehi choufli s5ana mta3 el dwa LOT-659,CHECK_COLD_CHAIN,train,arabizi,F079,synthetic_template_v1,False
+توا اعمل اللازم في الدفعة هذي,AMBIGUOUS,train,arabic,F138,synthetic_template_v1,False
+taw el dwa t7at fi skhana barcha LOT-687,CHECK_COLD_CHAIN,train,latin,F083,synthetic_template_v1,False
+سامحني فما دوا في الصيدلية ولا؟,CHECK_STOCK,train,arabic,F009,synthetic_template_v1,False
+behi montant stock actuel mta3 amoxicilline?,CHECK_STOCK,train,mixed,F012,synthetic_template_v1,False
+ثبتلي في سلسلة التبريد متاع الدفعة LOT-709,CHECK_COLD_CHAIN,train,arabic,F087,synthetic_template_v1,False
+سلام الثلاجة وقفت تخدم والدوا سخن LOT-762,CHECK_COLD_CHAIN,train,arabic,F094,synthetic_template_v1,False
+stp stop transfert mta3 LOT-472,UNKNOWN,train,mixed,F167,synthetic_template_v1,True
+svp choufli el quantité disponible mta3 amoxicilline,CHECK_STOCK,train,arabizi,F001,synthetic_template_v1,False
+بالله فما دوا في الصيدلية ولا؟,CHECK_STOCK,train,arabic,F009,synthetic_template_v1,False
+svp redistribution demandée 12 unités LOT-113 00000009000018 destination Zaghouan,REQUEST_TRANSFER,train,mixed,F116,synthetic_template_v1,False
+tawa choufli stock w temperature mta3 LOT-217,AMBIGUOUS,train,arabizi,F130,synthetic_template_v1,False
+سلام هل رقم الدفعة موجود في السجل؟ LOT-580,VERIFY_BATCH,train,arabic,F068,synthetic_template_v1,False
+stp estime risque de manque avant livraison,CHECK_SHORTAGE,train,mixed,F043,synthetic_template_v1,False
+el courant t9atta3 w el vaccin 9a3ed barra LOT-800,CHECK_COLD_CHAIN,test,arabizi,F100,synthetic_template_v1,False
+ahla aslema chnowa a7welek?,UNKNOWN,train,arabizi,F156,synthetic_template_v1,False
+بربي وريني الرصيد متاع الدوا اليوم,CHECK_STOCK,train,arabic,F016,synthetic_template_v1,False
+توا الباركود 00000090000010 صحيح ولا؟,VERIFY_BATCH,train,arabic,F060,synthetic_template_v1,False
+توا نقل الدوا ولا نراجع صلوحيته؟,AMBIGUOUS,train,arabic,F137,synthetic_template_v1,False
+سلام الطلب أكثر من الموجود في المخزن,CHECK_SHORTAGE,train,arabic,F035,synthetic_template_v1,False
+bellehi nheb transfert w zeda température,AMBIGUOUS,train,arabizi,F134,synthetic_template_v1,False
+توا ابعث 75 علبة من LOT-882 00000090000010 إلى جندوبة,REQUEST_TRANSFER,train,arabic,F111,synthetic_template_v1,False
+"aujourd’hui, consulter la pénurie et vérifier ce lot",AMBIGUOUS,train,french,F147,synthetic_template_v1,False
+لو سمحت شنوة الوقت توا؟,UNKNOWN,train,arabic,F172,synthetic_template_v1,False
+stp choufli déficit de stock fi Ariana,CHECK_SHORTAGE,train,mixed,F038,synthetic_template_v1,False
+svp annuli el transfert eli 9oltlek 3lih,UNKNOWN,train,latin,F162,synthetic_template_v1,True
+tawa 9adech darjet el 7rara fel camion LOT-674?,CHECK_COLD_CHAIN,train,arabizi,F081,synthetic_template_v1,False
+بالله ثبتلي في سلسلة التبريد متاع الدفعة LOT-711,CHECK_COLD_CHAIN,train,arabic,F087,synthetic_template_v1,False
+bonjour check cold chain mta3 LOT-728,CHECK_COLD_CHAIN,train,mixed,F089,synthetic_template_v1,False
+svp na9el 12 boites mta3 00000009000018 lot LOT-829 l Sidi Bouzid,REQUEST_TRANSFER,train,arabizi,F104,synthetic_template_v1,False
+ne transfère aucune boîte vers Zaghouan,UNKNOWN,train,french,F169,synthetic_template_v1,False
+سامحني احسبلي عدد العلب المتوفرة,CHECK_STOCK,train,arabic,F010,synthetic_template_v1,False
+بالله الثلاجة وقفت تخدم والدوا سخن LOT-760,CHECK_COLD_CHAIN,train,arabic,F094,synthetic_template_v1,False
+chnowa elli be9i men antibiotique?,CHECK_STOCK,train,latin,F005,synthetic_template_v1,False
+analyser les excursions thermiques du lot LOT-737,CHECK_COLD_CHAIN,train,french,F091,synthetic_template_v1,False
+"today, do not transfer this batch LOT-493",UNKNOWN,train,english,F170,synthetic_template_v1,True
+سلام ما فماش كمية كافية من الدوا,CHECK_SHORTAGE,train,arabic,F036,synthetic_template_v1,False
+لو سمحت ثبتلي في سلسلة التبريد متاع الدفعة LOT-716,CHECK_COLD_CHAIN,train,arabic,F087,synthetic_template_v1,False
+3aychek 3andna ch7al men unité mel produit hedha?,CHECK_STOCK,train,arabizi,F015,synthetic_template_v1,False
+توا وقتاش توفى صلوحية الدوا LOT-532؟,VERIFY_BATCH,train,arabic,F061,synthetic_template_v1,False
+الطلب أكثر من الموجود في المخزن,CHECK_SHORTAGE,train,arabic,F035,synthetic_template_v1,False
+behi nheb n7awel 35 3alba LOT-845 00000009000025 l Zaghouan,REQUEST_TRANSFER,train,arabizi,F106,synthetic_template_v1,False
+بالله شوفلي الكمية والباركود في نفس الوقت,AMBIGUOUS,validation,arabic,F149,synthetic_template_v1,False
+svp analyser les excursions thermiques du lot LOT-738,CHECK_COLD_CHAIN,train,french,F091,synthetic_template_v1,False
+بربي نحب نعرف شنوة موجود توا في المخزن,CHECK_STOCK,train,arabic,F008,synthetic_template_v1,False
+bellehi el stock bech youfa ghodwa?,CHECK_SHORTAGE,train,arabizi,F028,synthetic_template_v1,False
+بالله احسبلي عدد العلب المتوفرة,CHECK_STOCK,train,arabic,F010,synthetic_template_v1,False
+el frigo bared barcha LOT-660,CHECK_COLD_CHAIN,train,arabizi,F080,synthetic_template_v1,False
+بالله صباح الخير كيفاش حالك؟,UNKNOWN,train,arabic,F165,synthetic_template_v1,False
+svp manich nheb na3mel transfert,UNKNOWN,train,arabizi,F159,synthetic_template_v1,True
+tawa fama anomalie thermique mel bare7 LOT-681?,CHECK_COLD_CHAIN,train,arabizi,F082,synthetic_template_v1,False
+عيشك ما تبعثش الدوا إلى تونس,UNKNOWN,train,arabic,F163,synthetic_template_v1,True
+aaychek thabbitli code produit 00000090000010 fel registre,VERIFY_BATCH,validation,latin,F072,synthetic_template_v1,False
+behi check cold chain mta3 LOT-729,CHECK_COLD_CHAIN,train,mixed,F089,synthetic_template_v1,False
+bellehi stock et transfert à traiter ensemble,AMBIGUOUS,train,mixed,F140,synthetic_template_v1,False
+بالله قداش باقي من vaccin في مهدية؟,CHECK_STOCK,train,arabic,F007,synthetic_template_v1,False
+anticiper les médicaments en rupture imminente,CHECK_SHORTAGE,validation,french,F047,synthetic_template_v1,False
+ahla chneya el meteo ghodwa?,UNKNOWN,train,arabizi,F160,synthetic_template_v1,False
+kindly check stock and move the batch at the same time,AMBIGUOUS,train,english,F143,synthetic_template_v1,False
+behi chouf el refroidissement mtaa LOT-691,CHECK_COLD_CHAIN,train,latin,F084,synthetic_template_v1,False
+عيشك وزع 12 علبة من الدوا LOT-899 00000009000025 لمدنين,REQUEST_TRANSFER,train,arabic,F114,synthetic_template_v1,False
+svp check cold chain mta3 LOT-724,CHECK_COLD_CHAIN,train,mixed,F089,synthetic_template_v1,False
+سامحني قداش باقي من amoxicilline في صفاقس؟,CHECK_STOCK,train,arabic,F007,synthetic_template_v1,False
+taw nakess barcha men serum fi Tozeur,CHECK_SHORTAGE,train,latin,F032,synthetic_template_v1,False
+لو سمحت ثبتلي إذا الدوا باش ينقطع من السوق,CHECK_SHORTAGE,train,arabic,F042,synthetic_template_v1,False
+ألغي طلب النقل من فضلك,UNKNOWN,train,arabic,F166,synthetic_template_v1,True
+3aychek mezel fama chwaya mel insuline walla lkol tbe3?,CHECK_STOCK,test,arabizi,F022,synthetic_template_v1,False
+cherche la fiche d'identification de LOT-632,VERIFY_BATCH,test,mixed,F076,synthetic_template_v1,False
+سامحني شنوة الوقت توا؟,UNKNOWN,train,arabic,F172,synthetic_template_v1,False
+ahla na9el 75 boites mta3 00000009000025 lot LOT-833 l Gafsa,REQUEST_TRANSFER,train,arabizi,F104,synthetic_template_v1,False
+merci de ne transfère aucune boîte vers Sousse,UNKNOWN,train,french,F169,synthetic_template_v1,False
+سلام نقل الدوا ولا نراجع صلوحيته؟,AMBIGUOUS,train,arabic,F137,synthetic_template_v1,False
+سلام اطلب نقل 50 علبة 00000009000018 LOT-895 إلى سيدي بوزيد,REQUEST_TRANSFER,train,arabic,F113,synthetic_template_v1,False
+"svp baath el dawa lel depot Gabes, 12 boites LOT-864 00000090000010",REQUEST_TRANSFER,train,latin,F109,synthetic_template_v1,False
+بالله ما تبعثش الدوا إلى اريانة,UNKNOWN,train,arabic,F163,synthetic_template_v1,True
+لو سمحت صباح الخير كيفاش حالك؟,UNKNOWN,train,arabic,F165,synthetic_template_v1,False
+عيشك هل رقم الدفعة موجود في السجل؟ LOT-577,VERIFY_BATCH,train,arabic,F068,synthetic_template_v1,False
+contrôle global svp sans préciser,AMBIGUOUS,train,mixed,F146,synthetic_template_v1,False
+بالله نحب نبعث الدفعة للصيدلية الأخرى,REQUEST_TRANSFER,train,arabic,F120,synthetic_template_v1,False
+tawa choufli déficit de stock fi Zaghouan,CHECK_SHORTAGE,train,mixed,F038,synthetic_template_v1,False
+لو سمحت ثبتلي في الدفعة LOT-520,VERIFY_BATCH,train,arabic,F059,synthetic_template_v1,False
+3aychek 9adech ba9i mel amoxicilline fi Ben Arous?,CHECK_STOCK,train,arabizi,F000,synthetic_template_v1,False
+bellehi nheb net2aked elli LOT-510 msajel,VERIFY_BATCH,train,latin,F058,synthetic_template_v1,False
+fama na9s fel amoxicilline fi Siliana?,CHECK_SHORTAGE,train,arabizi,F026,synthetic_template_v1,False
+svp analyse stock puis transfert ou contrôle thermique,AMBIGUOUS,validation,mixed,F150,synthetic_template_v1,False
+بالله وقتاش توفى صلوحية الدوا LOT-529؟,VERIFY_BATCH,train,arabic,F061,synthetic_template_v1,False
+salam chnowa lezem naamel bel dawa?,AMBIGUOUS,train,latin,F135,synthetic_template_v1,False
+aaychek nakess barcha men amoxicilline fi Gabes,CHECK_SHORTAGE,train,latin,F032,synthetic_template_v1,False
+chrit dwa w nheb net2aked men originalité LOT-618,VERIFY_BATCH,test,arabizi,F074,synthetic_template_v1,False
+"s’il vous plaît, consulter la pénurie et vérifier ce lot",AMBIGUOUS,train,french,F147,synthetic_template_v1,False
+توا عندي مشكل في الدوا ما نعرفش شنوة بالضبط,AMBIGUOUS,train,arabic,F145,synthetic_template_v1,False
+3aychek fama na9s fel metformine fi Monastir?,CHECK_SHORTAGE,train,arabizi,F026,synthetic_template_v1,False
+بالله الطلب أكثر من الموجود في المخزن,CHECK_SHORTAGE,train,arabic,F035,synthetic_template_v1,False
+ahla choufli kol chay mta3 el dwa hedha,AMBIGUOUS,train,arabizi,F133,synthetic_template_v1,False
+stp redistribution demandée 35 unités LOT-115 00000090000010 destination Beja,REQUEST_TRANSFER,train,mixed,F116,synthetic_template_v1,False
+tawa svp chouf disponibilité amoxicilline fi Sfax,CHECK_STOCK,train,mixed,F011,synthetic_template_v1,False
+tawa choufli el quantité disponible mta3 insuline,CHECK_STOCK,train,arabizi,F001,synthetic_template_v1,False
+thabetli el lot w chouf na9s fel stock,AMBIGUOUS,train,arabizi,F132,synthetic_template_v1,False
+svp chouf el refroidissement mtaa LOT-689,CHECK_COLD_CHAIN,train,latin,F084,synthetic_template_v1,False
+svp donne historique des capteurs frigorifiques LOT-815,CHECK_COLD_CHAIN,test,mixed,F102,synthetic_template_v1,False
+svp je refuse que le lot LOT-568 soit déplacé,UNKNOWN,test,french,F181,synthetic_template_v1,False
+could you check stock and move the batch at the same time,AMBIGUOUS,train,english,F143,synthetic_template_v1,False
+je refuse que le lot LOT-567 soit déplacé,UNKNOWN,test,french,F181,synthetic_template_v1,False
+sama7ni nheb transfert w zeda température,AMBIGUOUS,train,arabizi,F134,synthetic_template_v1,False
+"urgent, vérifier simultanément péremption et température",AMBIGUOUS,train,french,F142,synthetic_template_v1,False
+"bonjour, organiser un envoi de 20 unités LOT-177 00000009000025 à Manouba",REQUEST_TRANSFER,validation,french,F125,synthetic_template_v1,False
+could you verify registration of batch LOT-567,VERIFY_BATCH,train,english,F066,synthetic_template_v1,False
+توا فما دوا في الصيدلية ولا؟,CHECK_STOCK,train,arabic,F009,synthetic_template_v1,False
+لو سمحت ثبتلي في الحرارة والمخزون مع بعضهم,AMBIGUOUS,train,arabic,F136,synthetic_template_v1,False
+ahla ma3andich sou2el taw,UNKNOWN,train,arabizi,F171,synthetic_template_v1,False
+svp contrôle traçabilité du lot LOT-584,VERIFY_BATCH,train,mixed,F069,synthetic_template_v1,False
+"pourriez-vous, consulter la pénurie et vérifier ce lot",AMBIGUOUS,train,french,F147,synthetic_template_v1,False
+behi el stock bech youfa ghodwa?,CHECK_SHORTAGE,train,arabizi,F028,synthetic_template_v1,False
+3aychek je veux pas envoyer de médicaments,UNKNOWN,train,mixed,F168,synthetic_template_v1,False
+tawa check disponibilité au dépôt Tataouine,CHECK_STOCK,train,mixed,F017,synthetic_template_v1,False
+behi chneya identité el produit code 00000009000025?,VERIFY_BATCH,train,arabizi,F067,synthetic_template_v1,False
+salam el dwa t7at fi skhana barcha LOT-686,CHECK_COLD_CHAIN,train,latin,F083,synthetic_template_v1,False
+سلام عندي مشكل في الدوا ما نعرفش شنوة بالضبط,AMBIGUOUS,train,arabic,F145,synthetic_template_v1,False
+sama7ni chnowa el dwa elli ma3adech nal9awh?,CHECK_SHORTAGE,train,arabizi,F029,synthetic_template_v1,False
+بربي ما فماش كمية كافية من الدوا,CHECK_SHORTAGE,train,arabic,F036,synthetic_template_v1,False
+"urgent, combien de boîtes disponibles de metformine à Tunis ?",CHECK_STOCK,train,french,F013,synthetic_template_v1,False
+aaychek chnowa lezem naamel bel dawa?,AMBIGUOUS,train,latin,F135,synthetic_template_v1,False
+حولولي 5 علبة من المخزن للجهة قيروان LOT-161 00000009000018,REQUEST_TRANSFER,validation,arabic,F123,synthetic_template_v1,False
+behi el barcode 00000090000010 s7i7?,VERIFY_BATCH,train,arabizi,F053,synthetic_template_v1,False
+عيشك اطلب نقل 12 علبة 00000009000018 LOT-892 إلى صفاقس,REQUEST_TRANSFER,train,arabic,F113,synthetic_template_v1,False
+سلام وقتاش توفى صلوحية الدوا LOT-531؟,VERIFY_BATCH,train,arabic,F061,synthetic_template_v1,False
+بربي قداش باقي من antibiotique في سيدي بوزيد؟,CHECK_STOCK,train,arabic,F007,synthetic_template_v1,False
+3aychek montant stock actuel mta3 insuline?,CHECK_STOCK,train,mixed,F012,synthetic_template_v1,False
+svp el courant t9atta3 w el vaccin 9a3ed barra LOT-801,CHECK_COLD_CHAIN,test,arabizi,F100,synthetic_template_v1,False
+was the batch LOT-821 exposed to freezing?,CHECK_COLD_CHAIN,test,english,F103,synthetic_template_v1,False
+"merci, annule cette demande",UNKNOWN,train,mixed,F173,synthetic_template_v1,False
+samaahni famma menou fel depot taw?,CHECK_STOCK,train,latin,F006,synthetic_template_v1,False
+بالله اطلب نقل 20 علبة 00000009000025 LOT-893 إلى قيروان,REQUEST_TRANSFER,train,arabic,F113,synthetic_template_v1,False
+bellehi chnowa lezem naamel bel dawa?,AMBIGUOUS,train,latin,F135,synthetic_template_v1,False
+behi contrôle traçabilité du lot LOT-589,VERIFY_BATCH,train,mixed,F069,synthetic_template_v1,False
+سلام نحب نعرف كان الدفعة أصلية ومسجلة,VERIFY_BATCH,train,arabic,F062,synthetic_template_v1,False
+tawa ma tna9elch el dwa LOT-406,UNKNOWN,train,arabizi,F157,synthetic_template_v1,True
+3aychek choufli asl el dwa hedha LOT-487,VERIFY_BATCH,train,arabizi,F055,synthetic_template_v1,False
+svp contrôler la date de péremption du lot LOT-556,VERIFY_BATCH,train,french,F065,synthetic_template_v1,False
+3aychek na9el 20 boites mta3 00000009000025 lot LOT-830 l Gabes,REQUEST_TRANSFER,train,arabizi,F104,synthetic_template_v1,False
+stp montant stock actuel mta3 heparine?,CHECK_STOCK,train,mixed,F012,synthetic_template_v1,False
+بالله ما نحبش نحول الدفعة LOT-450,UNKNOWN,train,arabic,F164,synthetic_template_v1,True
+3aychek chnowa el dwa elli ma3adech nal9awh?,CHECK_SHORTAGE,train,arabizi,F029,synthetic_template_v1,False
+نحب نعرف كان الدفعة أصلية ومسجلة,VERIFY_BATCH,train,arabic,F062,synthetic_template_v1,False
+svp organiser un envoi de 12 unités LOT-176 00000009000018 à Ben Arous,REQUEST_TRANSFER,validation,french,F125,synthetic_template_v1,False
+bellehi contrôle global svp sans préciser,AMBIGUOUS,train,mixed,F146,synthetic_template_v1,False
+سامحني نحب نبعث الدفعة للصيدلية الأخرى,REQUEST_TRANSFER,train,arabic,F120,synthetic_template_v1,False
+ما فماش كمية كافية من الدوا,CHECK_SHORTAGE,train,arabic,F036,synthetic_template_v1,False
+عيشك نجم نثق في رقم الدفعة LOT-598؟,VERIFY_BATCH,validation,arabic,F071,synthetic_template_v1,False
+بربي قداش درجة الحرارة في المخزن؟ LOT-722,CHECK_COLD_CHAIN,train,arabic,F088,synthetic_template_v1,False
+قداش درجة الحرارة في المخزن؟ LOT-716,CHECK_COLD_CHAIN,train,arabic,F088,synthetic_template_v1,False
+لو سمحت نقل الدوا ولا نراجع صلوحيته؟,AMBIGUOUS,train,arabic,F137,synthetic_template_v1,False
+ahla choufli LOT-313 w ba3ed nchofo chna3mlou,AMBIGUOUS,train,arabizi,F144,synthetic_template_v1,False
+ma3andich sou2el taw,UNKNOWN,train,arabizi,F171,synthetic_template_v1,False
+بربي ألغي طلب النقل من فضلك,UNKNOWN,train,arabic,F166,synthetic_template_v1,True
+ahla ma tna9elch el dwa LOT-404,UNKNOWN,train,arabizi,F157,synthetic_template_v1,True
+behi nakess barcha men paracetamol fi Medenine,CHECK_SHORTAGE,train,latin,F032,synthetic_template_v1,False
+بالله ما نيش متأكد من تاريخ الصلاحية متاع LOT-627,VERIFY_BATCH,test,arabic,F075,synthetic_template_v1,False
+ahla ab3eth 75 unités men LOT-840 00000090000010 l Ben Arous,REQUEST_TRANSFER,train,arabizi,F105,synthetic_template_v1,False
+توا صباح الخير كيفاش حالك؟,UNKNOWN,train,arabic,F165,synthetic_template_v1,False
+سامحني الطلب أكثر من الموجود في المخزن,CHECK_SHORTAGE,train,arabic,F035,synthetic_template_v1,False
+bellehi el frigo bared barcha LOT-666,CHECK_COLD_CHAIN,train,arabizi,F080,synthetic_template_v1,False
+please verify authenticity and forecast demand shortage,AMBIGUOUS,validation,english,F151,synthetic_template_v1,False
+3aychek matab3athch 7atta 3alba l Tunis,UNKNOWN,train,arabizi,F158,synthetic_template_v1,True
+chnowa lezem naamel bel dawa?,AMBIGUOUS,train,latin,F135,synthetic_template_v1,False
+9addeh men 3alba mawjoudin taw?,CHECK_STOCK,train,arabizi,F004,synthetic_template_v1,False
+tawa stock et transfert à traiter ensemble,AMBIGUOUS,train,mixed,F140,synthetic_template_v1,False
+توا نحب نعرف شنوة موجود توا في المخزن,CHECK_STOCK,train,arabic,F008,synthetic_template_v1,False
+samaahni annuli el transfert eli 9oltlek 3lih,UNKNOWN,train,latin,F162,synthetic_template_v1,True
+سلام قداش باقي من paracetamol في قيروان؟,CHECK_STOCK,train,arabic,F007,synthetic_template_v1,False
+svp stop transfert mta3 LOT-470,UNKNOWN,train,mixed,F167,synthetic_template_v1,True
+bellehi nheb naamel transfert 50 units LOT-874 00000009000018 vers Ben Arous,REQUEST_TRANSFER,train,latin,F110,synthetic_template_v1,False
+فما دوا في الصيدلية ولا؟,CHECK_STOCK,train,arabic,F009,synthetic_template_v1,False
+tawa 9adech ba9i mel heparine fi Beja?,CHECK_STOCK,train,arabizi,F000,synthetic_template_v1,False
+عيشك فما نقص في amoxicilline في توزر؟,CHECK_SHORTAGE,train,arabic,F033,synthetic_template_v1,False
+svp chneya el meteo ghodwa?,UNKNOWN,train,arabizi,F160,synthetic_template_v1,False
+سامحني شنوة الأدوية اللي باش توفى غدوة؟,CHECK_SHORTAGE,train,arabic,F034,synthetic_template_v1,False
+لو سمحت الحرارة طلعت في الثلاجة متاع LOT-702,CHECK_COLD_CHAIN,train,arabic,F085,synthetic_template_v1,False
+bellehi alerte température fi Tataouine lot LOT-732,CHECK_COLD_CHAIN,train,mixed,F090,synthetic_template_v1,False
+ahla mazel 3andkom heparine fel pharmacie?,CHECK_STOCK,train,arabizi,F002,synthetic_template_v1,False
+3aychek el barcode 00000009000025 s7i7?,VERIFY_BATCH,train,arabizi,F053,synthetic_template_v1,False
+bellehi ma3andich sou2el taw,UNKNOWN,train,arabizi,F171,synthetic_template_v1,False
+بربي فما نقص في heparine في منوبه؟,CHECK_SHORTAGE,train,arabic,F033,synthetic_template_v1,False
+توا ما فماش كمية كافية من الدوا,CHECK_SHORTAGE,train,arabic,F036,synthetic_template_v1,False
+behi 3andna ch7al men unité mel produit hedha?,CHECK_STOCK,train,arabizi,F015,synthetic_template_v1,False
+bellehi chneya identité el produit code 00000009000025?,VERIFY_BATCH,train,arabizi,F067,synthetic_template_v1,False
+svp 9adech darjet el 7rara fel camion LOT-668?,CHECK_COLD_CHAIN,train,arabizi,F081,synthetic_template_v1,False
+svp stock et transfert à traiter ensemble,AMBIGUOUS,train,mixed,F140,synthetic_template_v1,False
+verify registration of batch LOT-562,VERIFY_BATCH,train,english,F066,synthetic_template_v1,False
+taw athabet fel code barre mtaa el 3alba,VERIFY_BATCH,train,latin,F057,synthetic_template_v1,False
+بالله فما خطر على الدوا خاطر ما تبردش مليح LOT-809,CHECK_COLD_CHAIN,test,arabic,F101,synthetic_template_v1,False
+tawa ab3eth 200 unités men LOT-842 00000009000025 l Nabeul,REQUEST_TRANSFER,train,arabizi,F105,synthetic_template_v1,False
+وقتاش توفى صلوحية الدوا LOT-527؟,VERIFY_BATCH,train,arabic,F061,synthetic_template_v1,False
+svp waktach netwa93ou naf9dou heparine?,CHECK_SHORTAGE,validation,latin,F046,synthetic_template_v1,False
+بالله ابعث 20 علبة من LOT-879 00000090000010 إلى زغوان,REQUEST_TRANSFER,train,arabic,F111,synthetic_template_v1,False
+ahla 9olli ken paracetamol bech yet9ata3,CHECK_SHORTAGE,train,arabizi,F030,synthetic_template_v1,False
+3aychek a3ti Sfax 20 boites mel LOT-858 00000090000010,REQUEST_TRANSFER,train,arabizi,F108,synthetic_template_v1,False
+عيشك خلي الدوا في بلاصتو ما تحركوش,UNKNOWN,validation,arabic,F175,synthetic_template_v1,False
+bonjour redistribution demandée 75 unités LOT-117 00000009000025 destination Le Kef,REQUEST_TRANSFER,train,mixed,F116,synthetic_template_v1,False
+tawa stop transfert mta3 LOT-476,UNKNOWN,train,mixed,F167,synthetic_template_v1,True
+"hey, check stock and move the batch at the same time",AMBIGUOUS,train,english,F143,synthetic_template_v1,False
+svp scan GS1 00000090000010 lot LOT-549,VERIFY_BATCH,train,mixed,F064,synthetic_template_v1,False
+3aychek choufli kol chay mta3 el dwa hedha,AMBIGUOUS,train,arabizi,F133,synthetic_template_v1,False
+بربي صباح الخير كيفاش حالك؟,UNKNOWN,train,arabic,F165,synthetic_template_v1,False
+3aychek thabetli fel lot LOT-466,VERIFY_BATCH,train,arabizi,F052,synthetic_template_v1,False
+bonjour contrôle global svp sans préciser,AMBIGUOUS,train,mixed,F146,synthetic_template_v1,False
+behi prévision rupture mta3 paracetamol demain,CHECK_SHORTAGE,train,mixed,F037,synthetic_template_v1,False
+svp prévision rupture mta3 serum demain,CHECK_SHORTAGE,train,mixed,F037,synthetic_template_v1,False
+bonjour check disponibilité au dépôt Gabes,CHECK_STOCK,train,mixed,F017,synthetic_template_v1,False
+"hello, verify authenticity and forecast demand shortage",AMBIGUOUS,validation,english,F151,synthetic_template_v1,False
+tawa fama na9s fel vaccin fi Sidi Bouzid?,CHECK_SHORTAGE,train,arabizi,F026,synthetic_template_v1,False
+behi ma3andich sou2el taw,UNKNOWN,train,arabizi,F171,synthetic_template_v1,False
+svp chrit dwa w nheb net2aked men originalité LOT-619,VERIFY_BATCH,test,arabizi,F074,synthetic_template_v1,False
+urgent: show current inventory of metformine in Nabeul,CHECK_STOCK,train,english,F014,synthetic_template_v1,False
+please is this medicine batch past its expiry? LOT-612,VERIFY_BATCH,validation,english,F073,synthetic_template_v1,False
+"ahla el capteur 3ta 11 degrés, normal? LOT-756",CHECK_COLD_CHAIN,train,arabizi,F093,synthetic_template_v1,False
+لو سمحت نحب نحول 200 وحدة من الدفعة LOT-891 00000090000010 إلى قيروان,REQUEST_TRANSFER,train,arabic,F112,synthetic_template_v1,False
+توا فما نقص في serum في بن عروس؟,CHECK_SHORTAGE,train,arabic,F033,synthetic_template_v1,False
+tawa 9addeh men 3alba mawjoudin taw?,CHECK_STOCK,train,arabizi,F004,synthetic_template_v1,False
+عيشك نحب نحول الدوا ونتأكد من الحرارة زادة,AMBIGUOUS,test,arabic,F153,synthetic_template_v1,False
+فما خطر على الدوا خاطر ما تبردش مليح LOT-807,CHECK_COLD_CHAIN,test,arabic,F101,synthetic_template_v1,False
+svp 9adech ba9i mel vaccin fi Ariana?,CHECK_STOCK,train,arabizi,F000,synthetic_template_v1,False
+nheb tableau des produits bientôt épuisés fi Siliana,CHECK_SHORTAGE,test,mixed,F050,synthetic_template_v1,False
+bonjour prépare demande de transfert 75 boites LOT-110 00000009000018 l Nabeul,REQUEST_TRANSFER,train,mixed,F115,synthetic_template_v1,False
+ما نحبش نحول الدفعة LOT-448,UNKNOWN,train,arabic,F164,synthetic_template_v1,True
+بالله خلي الدوا في بلاصتو ما تحركوش,UNKNOWN,validation,arabic,F175,synthetic_template_v1,False
+behi merci barcha yaatik essa7a,UNKNOWN,train,latin,F161,synthetic_template_v1,False
+"s’il vous plaît, analyser les excursions thermiques du lot LOT-740",CHECK_COLD_CHAIN,train,french,F091,synthetic_template_v1,False
+svp nakess barcha men vaccin fi Sidi Bouzid,CHECK_SHORTAGE,train,latin,F032,synthetic_template_v1,False
+tawa manich nheb na3mel transfert,UNKNOWN,train,arabizi,F159,synthetic_template_v1,True
+ahla choufli asl el dwa hedha LOT-490,VERIFY_BATCH,train,arabizi,F055,synthetic_template_v1,False
+svp matab3athch 7atta 3alba l Kebili,UNKNOWN,train,arabizi,F158,synthetic_template_v1,True
+behi fama anomalie thermique mel bare7 LOT-677?,CHECK_COLD_CHAIN,train,arabizi,F082,synthetic_template_v1,False
+bellehi 9adech ba9i mel serum fi Bizerte?,CHECK_STOCK,train,arabizi,F000,synthetic_template_v1,False
+svp verifier lot + prévision rupture,AMBIGUOUS,train,mixed,F141,synthetic_template_v1,False
+"bonjour, anticiper les médicaments en rupture imminente",CHECK_SHORTAGE,validation,french,F047,synthetic_template_v1,False
+بالله ثبتلي في الحرارة والمخزون مع بعضهم,AMBIGUOUS,train,arabic,F136,synthetic_template_v1,False
+svp alerte température fi Medenine lot LOT-731,CHECK_COLD_CHAIN,train,mixed,F090,synthetic_template_v1,False
+"bonjour, je refuse que le lot LOT-569 soit déplacé",UNKNOWN,test,french,F181,synthetic_template_v1,False
+"3aychek merci, annule cette demande",UNKNOWN,train,mixed,F173,synthetic_template_v1,False
+tawa je veux pas envoyer de médicaments,UNKNOWN,train,mixed,F168,synthetic_template_v1,False
+بالله شنوة الأدوية اللي باش توفى غدوة؟,CHECK_SHORTAGE,train,arabic,F034,synthetic_template_v1,False
+tawa mazel 3andkom vaccin fel pharmacie?,CHECK_STOCK,train,arabizi,F002,synthetic_template_v1,False
+3aychek choufli s5ana mta3 el dwa LOT-655,CHECK_COLD_CHAIN,train,arabizi,F079,synthetic_template_v1,False
+bellehi choufli LOT-314 w ba3ed nchofo chna3mlou,AMBIGUOUS,train,arabizi,F144,synthetic_template_v1,False
+"pourriez-vous, demander le transfert de 75 unités du lot LOT-124 00000090000010 vers Sfax",REQUEST_TRANSFER,train,french,F117,synthetic_template_v1,False
+kindly request shipment of 50 units of LOT-130 00000090000010 to Gabes,REQUEST_TRANSFER,train,english,F118,synthetic_template_v1,False
+بالله وريني الرصيد متاع الدوا اليوم,CHECK_STOCK,train,arabic,F016,synthetic_template_v1,False
+3aychek mat7awelch el dwa lel depot Nabeul,UNKNOWN,test,arabizi,F178,synthetic_template_v1,True
+الناس قاعدة تطلب برشة والدوا قرب يوفى,CHECK_SHORTAGE,test,arabic,F049,synthetic_template_v1,False
+svp el demande tal3et w el réserve 9lila,CHECK_SHORTAGE,validation,arabizi,F044,synthetic_template_v1,False
+فما نقص في vaccin في قفصة؟,CHECK_SHORTAGE,train,arabic,F033,synthetic_template_v1,False
+montant stock actuel mta3 metformine?,CHECK_STOCK,train,mixed,F012,synthetic_template_v1,False
+3aychek el stock bech youfa ghodwa?,CHECK_SHORTAGE,train,arabizi,F028,synthetic_template_v1,False
+3aychek aslema chnowa a7welek?,UNKNOWN,train,arabizi,F156,synthetic_template_v1,False
+behi chneya el meteo ghodwa?,UNKNOWN,train,arabizi,F160,synthetic_template_v1,False
+"today, forecast a shortage of paracetamol over the next day",CHECK_SHORTAGE,train,english,F040,synthetic_template_v1,False
+behi stop transfert mta3 LOT-475,UNKNOWN,train,mixed,F167,synthetic_template_v1,True
+توا نحب نحول 75 وحدة من الدفعة LOT-889 00000009000018 إلى مهدية,REQUEST_TRANSFER,train,arabic,F112,synthetic_template_v1,False
+svp najmou nwaslou 12 boites LOT-155 00000009000018 l Sousse?,REQUEST_TRANSFER,validation,arabizi,F122,synthetic_template_v1,False
+ahla nheb transfert w zeda température,AMBIGUOUS,train,arabizi,F134,synthetic_template_v1,False
+3aychek fama anomalie thermique mel bare7 LOT-676?,CHECK_COLD_CHAIN,train,arabizi,F082,synthetic_template_v1,False
+svp el temperature tal3et fel frigo LOT-647,CHECK_COLD_CHAIN,train,arabizi,F078,synthetic_template_v1,False
+non surtout pas de transfert de LOT-560,UNKNOWN,test,mixed,F180,synthetic_template_v1,True
+bellehi fama anomalie thermique mel bare7 LOT-680?,CHECK_COLD_CHAIN,train,arabizi,F082,synthetic_template_v1,False
+sama7ni bech ykafi el dwa lel talabet mta3 ghodwa?,CHECK_SHORTAGE,train,arabizi,F041,synthetic_template_v1,False
+"s’il vous plaît, vérifier simultanément péremption et température",AMBIGUOUS,train,french,F142,synthetic_template_v1,False
+bellehi demande rééquilibrage de médicaments vers Beja,REQUEST_TRANSFER,train,mixed,F121,synthetic_template_v1,False
+bellehi ma tna9elch el dwa LOT-405,UNKNOWN,train,arabizi,F157,synthetic_template_v1,True
+stp scan GS1 00000009000025 lot LOT-551,VERIFY_BATCH,train,mixed,F064,synthetic_template_v1,False
+3aychek prévision dérive thermique prochaine heure LOT-769,CHECK_COLD_CHAIN,train,mixed,F095,synthetic_template_v1,False
+scan GS1 00000009000025 lot LOT-548,VERIFY_BATCH,train,mixed,F064,synthetic_template_v1,False
+لو سمحت وريني الرصيد متاع الدوا اليوم,CHECK_STOCK,train,arabic,F016,synthetic_template_v1,False
+bellehi el dwa t7at fi skhana barcha LOT-685,CHECK_COLD_CHAIN,train,latin,F083,synthetic_template_v1,False
+بالله حولولي 20 علبة من المخزن للجهة سيدي بوزيد LOT-163 00000090000010,REQUEST_TRANSFER,validation,arabic,F123,synthetic_template_v1,False
+behi prévision dérive thermique prochaine heure LOT-771,CHECK_COLD_CHAIN,train,mixed,F095,synthetic_template_v1,False
+svp mat7awelch el dwa lel depot Manouba,UNKNOWN,test,arabizi,F178,synthetic_template_v1,True
+توا هل رقم الدفعة موجود في السجل؟ LOT-581,VERIFY_BATCH,train,arabic,F068,synthetic_template_v1,False
+"hello, show current inventory of insuline in Tunis",CHECK_STOCK,train,english,F014,synthetic_template_v1,False
+عيشك فما خطر على الدوا خاطر ما تبردش مليح LOT-808,CHECK_COLD_CHAIN,test,arabic,F101,synthetic_template_v1,False
+please verify registration of batch LOT-563,VERIFY_BATCH,train,english,F066,synthetic_template_v1,False
+chouf el refroidissement mtaa LOT-688,CHECK_COLD_CHAIN,train,latin,F084,synthetic_template_v1,False
+svp demander le transfert de 12 unités du lot LOT-120 00000009000025 vers Siliana,REQUEST_TRANSFER,train,french,F117,synthetic_template_v1,False
+"hello, check stock and move the batch at the same time",AMBIGUOUS,train,english,F143,synthetic_template_v1,False
+please which medicines will run out soon?,CHECK_SHORTAGE,test,english,F051,synthetic_template_v1,False
+bellehi non surtout pas de transfert de LOT-562,UNKNOWN,test,mixed,F180,synthetic_template_v1,True
+توا ألغي طلب النقل من فضلك,UNKNOWN,train,arabic,F166,synthetic_template_v1,True
+bellehi el barcode 00000090000010 s7i7?,VERIFY_BATCH,train,arabizi,F053,synthetic_template_v1,False
+3aychek najjem nal9a metformine taw fi Tataouine?,CHECK_STOCK,validation,arabizi,F018,synthetic_template_v1,False
+aaychek el dwa t7at fi skhana barcha LOT-683,CHECK_COLD_CHAIN,train,latin,F083,synthetic_template_v1,False
+bonjour vérifie authenticité mta3 LOT-546 svp,VERIFY_BATCH,train,mixed,F063,synthetic_template_v1,False
+samaahni nheb naamel transfert 200 units LOT-877 00000009000018 vers Zaghouan,REQUEST_TRANSFER,train,latin,F110,synthetic_template_v1,False
+بربي وزع 100 علبة من الدوا LOT-104 00000009000018 لتونس,REQUEST_TRANSFER,train,arabic,F114,synthetic_template_v1,False
+which medicines will run out soon?,CHECK_SHORTAGE,test,english,F051,synthetic_template_v1,False
+سامحني اطلب نقل 35 علبة 00000090000010 LOT-894 إلى قصرين,REQUEST_TRANSFER,train,arabic,F113,synthetic_template_v1,False
+verifier lot + prévision rupture,AMBIGUOUS,train,mixed,F141,synthetic_template_v1,False
+"stp merci, annule cette demande",UNKNOWN,train,mixed,F173,synthetic_template_v1,False
+توا شنوة الوقت توا؟,UNKNOWN,train,arabic,F172,synthetic_template_v1,False
+bellehi 9olli ken metformine bech yet9ata3,CHECK_SHORTAGE,train,arabizi,F030,synthetic_template_v1,False
+cancel the redistribution request,UNKNOWN,validation,english,F177,synthetic_template_v1,True
+svp nheb nechri vaccin est ce disponible?,CHECK_STOCK,test,latin,F024,synthetic_template_v1,False
+check cold chain mta3 LOT-723,CHECK_COLD_CHAIN,train,mixed,F089,synthetic_template_v1,False
+بالله هل رقم الدفعة موجود في السجل؟ LOT-578,VERIFY_BATCH,train,arabic,F068,synthetic_template_v1,False
+bonjour svp chouf disponibilité insuline fi Monastir,CHECK_STOCK,train,mixed,F011,synthetic_template_v1,False
+behi check disponibilité au dépôt Medenine,CHECK_STOCK,train,mixed,F017,synthetic_template_v1,False
+عيشك ثبتلي في الدفعة LOT-514,VERIFY_BATCH,train,arabic,F059,synthetic_template_v1,False
+سلام نحب نحول 50 وحدة من الدفعة LOT-888 00000090000010 إلى منستير,REQUEST_TRANSFER,train,arabic,F112,synthetic_template_v1,False
+alerte température fi Gabes lot LOT-730,CHECK_COLD_CHAIN,train,mixed,F090,synthetic_template_v1,False
+3aychek ma3andich sou2el taw,UNKNOWN,train,arabizi,F171,synthetic_template_v1,False
+بالله قداش عنا علبة في الرفوف توا؟,CHECK_STOCK,test,arabic,F023,synthetic_template_v1,False
+tawa redistribution demandée 200 unités LOT-119 00000009000018 destination Sousse,REQUEST_TRANSFER,train,mixed,F116,synthetic_template_v1,False
+لو سمحت ما فماش كمية كافية من الدوا,CHECK_SHORTAGE,train,arabic,F036,synthetic_template_v1,False
+bellehi stop transfert mta3 LOT-471,UNKNOWN,train,mixed,F167,synthetic_template_v1,True
+"aujourd’hui, vérifier simultanément péremption et température",AMBIGUOUS,train,french,F142,synthetic_template_v1,False
+svp chouf disponibilité paracetamol fi Beja,CHECK_STOCK,train,mixed,F011,synthetic_template_v1,False
+ahla fama anomalie thermique mel bare7 LOT-679?,CHECK_COLD_CHAIN,train,arabizi,F082,synthetic_template_v1,False
+a3ti Monastir 5 boites mel LOT-856 00000009000018,REQUEST_TRANSFER,train,arabizi,F108,synthetic_template_v1,False
+لو سمحت ابعث 200 علبة من LOT-884 00000009000025 إلى سليانة,REQUEST_TRANSFER,train,arabic,F111,synthetic_template_v1,False
+bellehi chnowa el dwa elli ma3adech nal9awh?,CHECK_SHORTAGE,train,arabizi,F029,synthetic_template_v1,False
+"bonjour, demander le transfert de 20 unités du lot LOT-121 00000090000010 vers Sousse",REQUEST_TRANSFER,train,french,F117,synthetic_template_v1,False
+ahla el stock bech youfa ghodwa?,CHECK_SHORTAGE,train,arabizi,F028,synthetic_template_v1,False
+بالله مانيش موافق على نقل الدفعة LOT-555,UNKNOWN,test,arabic,F179,synthetic_template_v1,True
+svp nheb n7awel 12 3alba LOT-843 00000090000010 l Manouba,REQUEST_TRANSFER,train,arabizi,F106,synthetic_template_v1,False
+contrôler la date de péremption du lot LOT-555,VERIFY_BATCH,train,french,F065,synthetic_template_v1,False
+waktach netwa93ou naf9dou serum?,CHECK_SHORTAGE,validation,latin,F046,synthetic_template_v1,False
+ma n7ebbech tab3eth el LOT-518,UNKNOWN,validation,arabizi,F174,synthetic_template_v1,True
+awel demande redistribution 5 unités LOT-849 00000090000010 l Beja,REQUEST_TRANSFER,train,arabizi,F107,synthetic_template_v1,False
+svp choufli kol chay mta3 el dwa hedha,AMBIGUOUS,train,arabizi,F133,synthetic_template_v1,False
+"3aychek ken ma jetch livraison ghodwa, el dwa ykafi?",CHECK_SHORTAGE,test,arabizi,F048,synthetic_template_v1,False
+ahla choufli el quantité disponible mta3 serum,CHECK_STOCK,train,arabizi,F001,synthetic_template_v1,False
+عيشك الدوا تجمد وقت النقل LOT-703,CHECK_COLD_CHAIN,train,arabic,F086,synthetic_template_v1,False
+لو سمحت نحب نعرف المخزون وتاريخ الصلاحية,AMBIGUOUS,train,arabic,F139,synthetic_template_v1,False
+"today, verify registration of batch LOT-565",VERIFY_BATCH,train,english,F066,synthetic_template_v1,False
+behi thabetli el lot w chouf na9s fel stock,AMBIGUOUS,train,arabizi,F132,synthetic_template_v1,False
+عيشك مانيش موافق على نقل الدفعة LOT-554,UNKNOWN,test,arabic,F179,synthetic_template_v1,True
+لو سمحت الباركود 00000009000025 صحيح ولا؟,VERIFY_BATCH,train,arabic,F060,synthetic_template_v1,False
+"bonjour merci, annule cette demande",UNKNOWN,train,mixed,F173,synthetic_template_v1,False
+taw famma menou fel depot taw?,CHECK_STOCK,train,latin,F006,synthetic_template_v1,False
+3aychek manich nheb na3mel transfert,UNKNOWN,train,arabizi,F159,synthetic_template_v1,True
+3aychek contrôle traçabilité du lot LOT-587,VERIFY_BATCH,train,mixed,F069,synthetic_template_v1,False
+"urgent, contrôler la date de péremption du lot LOT-562",VERIFY_BATCH,train,french,F065,synthetic_template_v1,False
+tawa el stock bech youfa ghodwa?,CHECK_SHORTAGE,train,arabizi,F028,synthetic_template_v1,False
+توا قداش باقي من metformine في قصرين؟,CHECK_STOCK,train,arabic,F007,synthetic_template_v1,False
+عيشك نحب نعرف شنوة موجود توا في المخزن,CHECK_STOCK,train,arabic,F008,synthetic_template_v1,False
+choufli kol chay mta3 el dwa hedha,AMBIGUOUS,train,arabizi,F133,synthetic_template_v1,False
+3aychek ma famech dwa bel quantité suffisante,CHECK_SHORTAGE,train,arabizi,F027,synthetic_template_v1,False
+"aujourd’hui, ne transfère aucune boîte vers Le Kef",UNKNOWN,train,french,F169,synthetic_template_v1,False
+"svp dwa wfe mel pharmacie, fama rupture?",CHECK_SHORTAGE,train,latin,F031,synthetic_template_v1,False
+could you forecast a shortage of antibiotique over the next day,CHECK_SHORTAGE,train,english,F040,synthetic_template_v1,False
+svp chneya identité el produit code 00000090000010?,VERIFY_BATCH,train,arabizi,F067,synthetic_template_v1,False
+est-ce que cette référence 00000090000010 est enregistrée ?,VERIFY_BATCH,test,french,F077,synthetic_template_v1,False
+سامحني الحرارة طلعت في الثلاجة متاع LOT-698,CHECK_COLD_CHAIN,train,arabic,F085,synthetic_template_v1,False
+behi famma menou fel depot taw?,CHECK_STOCK,train,latin,F006,synthetic_template_v1,False
+سلام فما نقص في antibiotique في اريانة؟,CHECK_SHORTAGE,train,arabic,F033,synthetic_template_v1,False

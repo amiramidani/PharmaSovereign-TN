@@ -1,0 +1,182 @@
+CHECK_STOCK	train	arabizi	9adech ba9i mel {drug} fi {region}?
+CHECK_STOCK	train	arabizi	choufli el quantité disponible mta3 {drug}
+CHECK_STOCK	train	arabizi	mazel 3andkom {drug} fel pharmacie?
+CHECK_STOCK	train	arabizi	nheb na3ref chnowa el stock fi {region}
+CHECK_STOCK	train	arabizi	9addeh men 3alba mawjoudin taw?
+CHECK_STOCK	train	latin	chnowa elli be9i men {drug}?
+CHECK_STOCK	train	latin	famma menou fel depot taw?
+CHECK_STOCK	train	arabic	قداش باقي من {drug} في {region}؟
+CHECK_STOCK	train	arabic	نحب نعرف شنوة موجود توا في المخزن
+CHECK_STOCK	train	arabic	فما دوا في الصيدلية ولا؟
+CHECK_STOCK	train	arabic	احسبلي عدد العلب المتوفرة
+CHECK_STOCK	train	mixed	svp chouf disponibilité {drug} fi {region}
+CHECK_STOCK	train	mixed	montant stock actuel mta3 {drug}?
+CHECK_STOCK	train	french	combien de boîtes disponibles de {drug} à {region} ?
+CHECK_STOCK	train	english	show current inventory of {drug} in {region}
+CHECK_STOCK	train	arabizi	3andna ch7al men unité mel produit hedha?
+CHECK_STOCK	train	arabic	وريني الرصيد متاع الدوا اليوم
+CHECK_STOCK	train	mixed	check disponibilité au dépôt {region}
+CHECK_STOCK	validation	arabizi	najjem nal9a {drug} taw fi {region}?
+CHECK_STOCK	validation	arabic	شنية الكمية اللي مزالت في الصيدلية؟
+CHECK_STOCK	validation	latin	warini chnowa fama fil reserve
+CHECK_STOCK	validation	mixed	inventory actuel stp pour {drug}
+CHECK_STOCK	test	arabizi	mezel fama chwaya mel {drug} walla lkol tbe3?
+CHECK_STOCK	test	arabic	قداش عنا علبة في الرفوف توا؟
+CHECK_STOCK	test	latin	nheb nechri {drug} est ce disponible?
+CHECK_STOCK	test	french	donne le niveau du stock restant dans {region}
+CHECK_SHORTAGE	train	arabizi	fama na9s fel {drug} fi {region}?
+CHECK_SHORTAGE	train	arabizi	ma famech dwa bel quantité suffisante
+CHECK_SHORTAGE	train	arabizi	el stock bech youfa ghodwa?
+CHECK_SHORTAGE	train	arabizi	chnowa el dwa elli ma3adech nal9awh?
+CHECK_SHORTAGE	train	arabizi	9olli ken {drug} bech yet9ata3
+CHECK_SHORTAGE	train	latin	dwa wfe mel pharmacie, fama rupture?
+CHECK_SHORTAGE	train	latin	nakess barcha men {drug} fi {region}
+CHECK_SHORTAGE	train	arabic	فما نقص في {drug} في {region}؟
+CHECK_SHORTAGE	train	arabic	شنوة الأدوية اللي باش توفى غدوة؟
+CHECK_SHORTAGE	train	arabic	الطلب أكثر من الموجود في المخزن
+CHECK_SHORTAGE	train	arabic	ما فماش كمية كافية من الدوا
+CHECK_SHORTAGE	train	mixed	prévision rupture mta3 {drug} demain
+CHECK_SHORTAGE	train	mixed	choufli déficit de stock fi {region}
+CHECK_SHORTAGE	train	french	quels médicaments risquent une pénurie dans {region} ?
+CHECK_SHORTAGE	train	english	forecast a shortage of {drug} over the next day
+CHECK_SHORTAGE	train	arabizi	bech ykafi el dwa lel talabet mta3 ghodwa?
+CHECK_SHORTAGE	train	arabic	ثبتلي إذا الدوا باش ينقطع من السوق
+CHECK_SHORTAGE	train	mixed	estime risque de manque avant livraison
+CHECK_SHORTAGE	validation	arabizi	el demande tal3et w el réserve 9lila
+CHECK_SHORTAGE	validation	arabic	الكمية ما تكفيش المرضى نهار آخر
+CHECK_SHORTAGE	validation	latin	waktach netwa93ou naf9dou {drug}?
+CHECK_SHORTAGE	validation	french	anticiper les médicaments en rupture imminente
+CHECK_SHORTAGE	test	arabizi	ken ma jetch livraison ghodwa, el dwa ykafi?
+CHECK_SHORTAGE	test	arabic	الناس قاعدة تطلب برشة والدوا قرب يوفى
+CHECK_SHORTAGE	test	mixed	nheb tableau des produits bientôt épuisés fi {region}
+CHECK_SHORTAGE	test	english	which medicines will run out soon?
+VERIFY_BATCH	train	arabizi	thabetli fel lot {lot}
+VERIFY_BATCH	train	arabizi	el barcode {gtin} s7i7?
+VERIFY_BATCH	train	arabizi	{lot} mazel صالح wala perimé?
+VERIFY_BATCH	train	arabizi	choufli asl el dwa hedha {lot}
+VERIFY_BATCH	train	arabizi	wa9tech youfa date expiration mta3 {lot}?
+VERIFY_BATCH	train	latin	athabet fel code barre mtaa el 3alba
+VERIFY_BATCH	train	latin	nheb net2aked elli {lot} msajel
+VERIFY_BATCH	train	arabic	ثبتلي في الدفعة {lot}
+VERIFY_BATCH	train	arabic	الباركود {gtin} صحيح ولا؟
+VERIFY_BATCH	train	arabic	وقتاش توفى صلوحية الدوا {lot}؟
+VERIFY_BATCH	train	arabic	نحب نعرف كان الدفعة أصلية ومسجلة
+VERIFY_BATCH	train	mixed	vérifie authenticité mta3 {lot} svp
+VERIFY_BATCH	train	mixed	scan GS1 {gtin} lot {lot}
+VERIFY_BATCH	train	french	contrôler la date de péremption du lot {lot}
+VERIFY_BATCH	train	english	verify registration of batch {lot}
+VERIFY_BATCH	train	arabizi	chneya identité el produit code {gtin}?
+VERIFY_BATCH	train	arabic	هل رقم الدفعة موجود في السجل؟ {lot}
+VERIFY_BATCH	train	mixed	contrôle traçabilité du lot {lot}
+VERIFY_BATCH	validation	arabizi	el 3alba hedhi mazelt tetsta3mel? {lot}
+VERIFY_BATCH	validation	arabic	نجم نثق في رقم الدفعة {lot}؟
+VERIFY_BATCH	validation	latin	thabbitli code produit {gtin} fel registre
+VERIFY_BATCH	validation	english	is this medicine batch past its expiry? {lot}
+VERIFY_BATCH	test	arabizi	chrit dwa w nheb net2aked men originalité {lot}
+VERIFY_BATCH	test	arabic	ما نيش متأكد من تاريخ الصلاحية متاع {lot}
+VERIFY_BATCH	test	mixed	cherche la fiche d'identification de {lot}
+VERIFY_BATCH	test	french	est-ce que cette référence {gtin} est enregistrée ?
+CHECK_COLD_CHAIN	train	arabizi	el temperature tal3et fel frigo {lot}
+CHECK_COLD_CHAIN	train	arabizi	choufli s5ana mta3 el dwa {lot}
+CHECK_COLD_CHAIN	train	arabizi	el frigo bared barcha {lot}
+CHECK_COLD_CHAIN	train	arabizi	9adech darjet el 7rara fel camion {lot}?
+CHECK_COLD_CHAIN	train	arabizi	fama anomalie thermique mel bare7 {lot}?
+CHECK_COLD_CHAIN	train	latin	el dwa t7at fi skhana barcha {lot}
+CHECK_COLD_CHAIN	train	latin	chouf el refroidissement mtaa {lot}
+CHECK_COLD_CHAIN	train	arabic	الحرارة طلعت في الثلاجة متاع {lot}
+CHECK_COLD_CHAIN	train	arabic	الدوا تجمد وقت النقل {lot}
+CHECK_COLD_CHAIN	train	arabic	ثبتلي في سلسلة التبريد متاع الدفعة {lot}
+CHECK_COLD_CHAIN	train	arabic	قداش درجة الحرارة في المخزن؟ {lot}
+CHECK_COLD_CHAIN	train	mixed	check cold chain mta3 {lot}
+CHECK_COLD_CHAIN	train	mixed	alerte température fi {region} lot {lot}
+CHECK_COLD_CHAIN	train	french	analyser les excursions thermiques du lot {lot}
+CHECK_COLD_CHAIN	train	english	inspect refrigeration history for {lot}
+CHECK_COLD_CHAIN	train	arabizi	el capteur 3ta {temp} degrés, normal? {lot}
+CHECK_COLD_CHAIN	train	arabic	الثلاجة وقفت تخدم والدوا سخن {lot}
+CHECK_COLD_CHAIN	train	mixed	prévision dérive thermique prochaine heure {lot}
+CHECK_COLD_CHAIN	validation	arabizi	el glaciere t7allet w el dwa skhen {lot}
+CHECK_COLD_CHAIN	validation	arabic	نحب نراجع قياسات البرد للدفعة {lot}
+CHECK_COLD_CHAIN	validation	latin	ken el frigo ywalli {temp} degré chnowa na3mlou?
+CHECK_COLD_CHAIN	validation	french	contrôler la température pendant le transport de {lot}
+CHECK_COLD_CHAIN	test	arabizi	el courant t9atta3 w el vaccin 9a3ed barra {lot}
+CHECK_COLD_CHAIN	test	arabic	فما خطر على الدوا خاطر ما تبردش مليح {lot}
+CHECK_COLD_CHAIN	test	mixed	donne historique des capteurs frigorifiques {lot}
+CHECK_COLD_CHAIN	test	english	was the batch {lot} exposed to freezing?
+REQUEST_TRANSFER	train	arabizi	na9el {qty} boites mta3 {gtin} lot {lot} l {region}
+REQUEST_TRANSFER	train	arabizi	ab3eth {qty} unités men {lot} {gtin} l {region}
+REQUEST_TRANSFER	train	arabizi	nheb n7awel {qty} 3alba {lot} {gtin} l {region}
+REQUEST_TRANSFER	train	arabizi	awel demande redistribution {qty} unités {lot} {gtin} l {region}
+REQUEST_TRANSFER	train	arabizi	a3ti {region} {qty} boites mel {lot} {gtin}
+REQUEST_TRANSFER	train	latin	baath el dawa lel depot {region}, {qty} boites {lot} {gtin}
+REQUEST_TRANSFER	train	latin	nheb naamel transfert {qty} units {lot} {gtin} vers {region}
+REQUEST_TRANSFER	train	arabic	ابعث {qty} علبة من {lot} {gtin} إلى {region}
+REQUEST_TRANSFER	train	arabic	نحب نحول {qty} وحدة من الدفعة {lot} {gtin} إلى {region}
+REQUEST_TRANSFER	train	arabic	اطلب نقل {qty} علبة {gtin} {lot} إلى {region}
+REQUEST_TRANSFER	train	arabic	وزع {qty} علبة من الدوا {lot} {gtin} ل{region}
+REQUEST_TRANSFER	train	mixed	prépare demande de transfert {qty} boites {lot} {gtin} l {region}
+REQUEST_TRANSFER	train	mixed	redistribution demandée {qty} unités {lot} {gtin} destination {region}
+REQUEST_TRANSFER	train	french	demander le transfert de {qty} unités du lot {lot} {gtin} vers {region}
+REQUEST_TRANSFER	train	english	request shipment of {qty} units of {lot} {gtin} to {region}
+REQUEST_TRANSFER	train	arabizi	na9l el dwa lel pharmacie lokhra {region} {lot}
+REQUEST_TRANSFER	train	arabic	نحب نبعث الدفعة للصيدلية الأخرى
+REQUEST_TRANSFER	train	mixed	demande rééquilibrage de médicaments vers {region}
+REQUEST_TRANSFER	validation	arabizi	najmou nwaslou {qty} boites {lot} {gtin} l {region}?
+REQUEST_TRANSFER	validation	arabic	حولولي {qty} علبة من المخزن للجهة {region} {lot} {gtin}
+REQUEST_TRANSFER	validation	latin	baathli dawa lel far3 mtaa {region}
+REQUEST_TRANSFER	validation	french	organiser un envoi de {qty} unités {lot} {gtin} à {region}
+REQUEST_TRANSFER	test	arabizi	khalli {qty} unités yemchiw l {region} men {lot} {gtin}
+REQUEST_TRANSFER	test	arabic	يلزم نوديو {qty} علبة للفرع في {region} {lot} {gtin}
+REQUEST_TRANSFER	test	mixed	je demande redistribution vers dépôt {region} pour {lot}
+REQUEST_TRANSFER	test	english	move {qty} medicine units from this batch {lot} {gtin} to {region}
+AMBIGUOUS	train	arabizi	choufli stock w temperature mta3 {lot}
+AMBIGUOUS	train	arabizi	na9el wala nkhalih fel depot?
+AMBIGUOUS	train	arabizi	thabetli el lot w chouf na9s fel stock
+AMBIGUOUS	train	arabizi	choufli kol chay mta3 el dwa hedha
+AMBIGUOUS	train	arabizi	nheb transfert w zeda température
+AMBIGUOUS	train	latin	chnowa lezem naamel bel dawa?
+AMBIGUOUS	train	arabic	ثبتلي في الحرارة والمخزون مع بعضهم
+AMBIGUOUS	train	arabic	نقل الدوا ولا نراجع صلوحيته؟
+AMBIGUOUS	train	arabic	اعمل اللازم في الدفعة هذي
+AMBIGUOUS	train	arabic	نحب نعرف المخزون وتاريخ الصلاحية
+AMBIGUOUS	train	mixed	stock et transfert à traiter ensemble
+AMBIGUOUS	train	mixed	verifier lot + prévision rupture
+AMBIGUOUS	train	french	vérifier simultanément péremption et température
+AMBIGUOUS	train	english	check stock and move the batch at the same time
+AMBIGUOUS	train	arabizi	choufli {lot} w ba3ed nchofo chna3mlou
+AMBIGUOUS	train	arabic	عندي مشكل في الدوا ما نعرفش شنوة بالضبط
+AMBIGUOUS	train	mixed	contrôle global svp sans préciser
+AMBIGUOUS	train	french	consulter la pénurie et vérifier ce lot
+AMBIGUOUS	validation	arabizi	fama haja fel stock wala el frigo?
+AMBIGUOUS	validation	arabic	شوفلي الكمية والباركود في نفس الوقت
+AMBIGUOUS	validation	mixed	analyse stock puis transfert ou contrôle thermique
+AMBIGUOUS	validation	english	verify authenticity and forecast demand shortage
+AMBIGUOUS	test	arabizi	thabetli {lot} w 9olli ken bech youfa el stock ghodwa
+AMBIGUOUS	test	arabic	نحب نحول الدوا ونتأكد من الحرارة زادة
+AMBIGUOUS	test	mixed	j'ai un souci mais je sais pas si quantité ou date
+AMBIGUOUS	test	french	vérifie le lot et affiche aussi le stock disponible
+UNKNOWN	train	arabizi	aslema chnowa a7welek?
+UNKNOWN	train	arabizi	ma tna9elch el dwa {lot}
+UNKNOWN	train	arabizi	matab3athch 7atta 3alba l {region}
+UNKNOWN	train	arabizi	manich nheb na3mel transfert
+UNKNOWN	train	arabizi	chneya el meteo ghodwa?
+UNKNOWN	train	latin	merci barcha yaatik essa7a
+UNKNOWN	train	latin	annuli el transfert eli 9oltlek 3lih
+UNKNOWN	train	arabic	ما تبعثش الدوا إلى {region}
+UNKNOWN	train	arabic	ما نحبش نحول الدفعة {lot}
+UNKNOWN	train	arabic	صباح الخير كيفاش حالك؟
+UNKNOWN	train	arabic	ألغي طلب النقل من فضلك
+UNKNOWN	train	mixed	stop transfert mta3 {lot}
+UNKNOWN	train	mixed	je veux pas envoyer de médicaments
+UNKNOWN	train	french	ne transfère aucune boîte vers {region}
+UNKNOWN	train	english	do not transfer this batch {lot}
+UNKNOWN	train	arabizi	ma3andich sou2el taw
+UNKNOWN	train	arabic	شنوة الوقت توا؟
+UNKNOWN	train	mixed	merci, annule cette demande
+UNKNOWN	validation	arabizi	ma n7ebbech tab3eth el {lot}
+UNKNOWN	validation	arabic	خلي الدوا في بلاصتو ما تحركوش
+UNKNOWN	validation	mixed	no shipment please, annule
+UNKNOWN	validation	english	cancel the redistribution request
+UNKNOWN	test	arabizi	mat7awelch el dwa lel depot {region}
+UNKNOWN	test	arabic	مانيش موافق على نقل الدفعة {lot}
+UNKNOWN	test	mixed	non surtout pas de transfert de {lot}
+UNKNOWN	test	french	je refuse que le lot {lot} soit déplacé

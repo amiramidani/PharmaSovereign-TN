@@ -1,0 +1,652 @@
+text,intent,split,language,family,source,negation
+chkoun 3andou vaccin fi Beja taw?,CHECK_STOCK,train,arabizi,V4-001,synthetic_authored_v4,False
+bellehi chkoun 3andou amoxicilline fi Siliana taw?,CHECK_STOCK,train,arabizi,V4-001,synthetic_authored_v4,False
+3aychek chkoun 3andou paracetamol fi Mahdia taw?,CHECK_STOCK,train,arabizi,V4-001,synthetic_authored_v4,False
+taw chkoun 3andou metformine fi Kasserine taw?,CHECK_STOCK,train,arabizi,V4-001,synthetic_authored_v4,False
+sama7ni chkoun 3andou heparine fi Medenine taw?,CHECK_STOCK,train,arabizi,V4-001,synthetic_authored_v4,False
+behi chkoun 3andou insuline fi Tozeur taw?,CHECK_STOCK,train,arabizi,V4-001,synthetic_authored_v4,False
+najem nechri amoxicilline men Sfax elyoum?,CHECK_STOCK,train,arabizi,V4-002,synthetic_authored_v4,False
+bellehi najem nechri paracetamol men Sidi Bouzid elyoum?,CHECK_STOCK,train,arabizi,V4-002,synthetic_authored_v4,False
+3aychek najem nechri metformine men Tataouine elyoum?,CHECK_STOCK,train,arabizi,V4-002,synthetic_authored_v4,False
+taw najem nechri heparine men Kebili elyoum?,CHECK_STOCK,train,arabizi,V4-002,synthetic_authored_v4,False
+sama7ni najem nechri insuline men Ben Arous elyoum?,CHECK_STOCK,train,arabizi,V4-002,synthetic_authored_v4,False
+behi najem nechri vaccin men Zaghouan elyoum?,CHECK_STOCK,train,arabizi,V4-002,synthetic_authored_v4,False
+9addech fadhel fel magasin mel paracetamol?,CHECK_STOCK,train,arabizi,V4-003,synthetic_authored_v4,False
+bellehi 9addech fadhel fel magasin mel metformine?,CHECK_STOCK,train,arabizi,V4-003,synthetic_authored_v4,False
+3aychek 9addech fadhel fel magasin mel heparine?,CHECK_STOCK,train,arabizi,V4-003,synthetic_authored_v4,False
+taw 9addech fadhel fel magasin mel insuline?,CHECK_STOCK,train,arabizi,V4-003,synthetic_authored_v4,False
+sama7ni 9addech fadhel fel magasin mel vaccin?,CHECK_STOCK,train,arabizi,V4-003,synthetic_authored_v4,False
+behi 9addech fadhel fel magasin mel amoxicilline?,CHECK_STOCK,train,arabizi,V4-003,synthetic_authored_v4,False
+aandkomchi eddwa hedha fil reserve?,CHECK_STOCK,train,latin,V4-004,synthetic_authored_v4,False
+aaychek aandkomchi eddwa hedha fil reserve?,CHECK_STOCK,train,latin,V4-004,synthetic_authored_v4,False
+bellehi aandkomchi eddwa hedha fil reserve?,CHECK_STOCK,train,latin,V4-004,synthetic_authored_v4,False
+taw aandkomchi eddwa hedha fil reserve?,CHECK_STOCK,train,latin,V4-004,synthetic_authored_v4,False
+samaahni aandkomchi eddwa hedha fil reserve?,CHECK_STOCK,train,latin,V4-004,synthetic_authored_v4,False
+behi aandkomchi eddwa hedha fil reserve?,CHECK_STOCK,train,latin,V4-004,synthetic_authored_v4,False
+aatiini adad el aaleb eli mawjoudin,CHECK_STOCK,train,latin,V4-005,synthetic_authored_v4,False
+aaychek aatiini adad el aaleb eli mawjoudin,CHECK_STOCK,train,latin,V4-005,synthetic_authored_v4,False
+bellehi aatiini adad el aaleb eli mawjoudin,CHECK_STOCK,train,latin,V4-005,synthetic_authored_v4,False
+taw aatiini adad el aaleb eli mawjoudin,CHECK_STOCK,train,latin,V4-005,synthetic_authored_v4,False
+samaahni aatiini adad el aaleb eli mawjoudin,CHECK_STOCK,train,latin,V4-005,synthetic_authored_v4,False
+behi aatiini adad el aaleb eli mawjoudin,CHECK_STOCK,train,latin,V4-005,synthetic_authored_v4,False
+فاش موجود من أدوية في مخزن قابس؟,CHECK_STOCK,train,arabic,V4-006,synthetic_authored_v4,False
+بالله فاش موجود من أدوية في مخزن قفصة؟,CHECK_STOCK,train,arabic,V4-006,synthetic_authored_v4,False
+عيشك فاش موجود من أدوية في مخزن تونس؟,CHECK_STOCK,train,arabic,V4-006,synthetic_authored_v4,False
+توا فاش موجود من أدوية في مخزن منوبه؟,CHECK_STOCK,train,arabic,V4-006,synthetic_authored_v4,False
+سامحني فاش موجود من أدوية في مخزن بنزرت؟,CHECK_STOCK,train,arabic,V4-006,synthetic_authored_v4,False
+بربي فاش موجود من أدوية في مخزن الكاف؟,CHECK_STOCK,train,arabic,V4-006,synthetic_authored_v4,False
+نلقى شي vaccin في الصيدلية توا؟,CHECK_STOCK,train,arabic,V4-007,synthetic_authored_v4,False
+بالله نلقى شي amoxicilline في الصيدلية توا؟,CHECK_STOCK,train,arabic,V4-007,synthetic_authored_v4,False
+عيشك نلقى شي paracetamol في الصيدلية توا؟,CHECK_STOCK,train,arabic,V4-007,synthetic_authored_v4,False
+توا نلقى شي metformine في الصيدلية توا؟,CHECK_STOCK,train,arabic,V4-007,synthetic_authored_v4,False
+سامحني نلقى شي heparine في الصيدلية توا؟,CHECK_STOCK,train,arabic,V4-007,synthetic_authored_v4,False
+بربي نلقى شي insuline في الصيدلية توا؟,CHECK_STOCK,train,arabic,V4-007,synthetic_authored_v4,False
+احسبلي الموجود حاليا من amoxicilline,CHECK_STOCK,train,arabic,V4-008,synthetic_authored_v4,False
+بالله احسبلي الموجود حاليا من paracetamol,CHECK_STOCK,train,arabic,V4-008,synthetic_authored_v4,False
+عيشك احسبلي الموجود حاليا من metformine,CHECK_STOCK,train,arabic,V4-008,synthetic_authored_v4,False
+توا احسبلي الموجود حاليا من heparine,CHECK_STOCK,train,arabic,V4-008,synthetic_authored_v4,False
+سامحني احسبلي الموجود حاليا من insuline,CHECK_STOCK,train,arabic,V4-008,synthetic_authored_v4,False
+بربي احسبلي الموجود حاليا من vaccin,CHECK_STOCK,train,arabic,V4-008,synthetic_authored_v4,False
+dispo mta3 paracetamol win nal9aha fi Kairouan?,CHECK_STOCK,train,mixed,V4-009,synthetic_authored_v4,False
+stp dispo mta3 metformine win nal9aha fi Gabes?,CHECK_STOCK,train,mixed,V4-009,synthetic_authored_v4,False
+bellehi dispo mta3 heparine win nal9aha fi Gafsa?,CHECK_STOCK,train,mixed,V4-009,synthetic_authored_v4,False
+tawa dispo mta3 insuline win nal9aha fi Tunis?,CHECK_STOCK,train,mixed,V4-009,synthetic_authored_v4,False
+3aychek dispo mta3 vaccin win nal9aha fi Manouba?,CHECK_STOCK,train,mixed,V4-009,synthetic_authored_v4,False
+svp dispo mta3 amoxicilline win nal9aha fi Bizerte?,CHECK_STOCK,train,mixed,V4-009,synthetic_authored_v4,False
+ch7al le reliquat du dépôt Tozeur?,CHECK_STOCK,train,mixed,V4-010,synthetic_authored_v4,False
+stp ch7al le reliquat du dépôt Ariana?,CHECK_STOCK,train,mixed,V4-010,synthetic_authored_v4,False
+bellehi ch7al le reliquat du dépôt Nabeul?,CHECK_STOCK,train,mixed,V4-010,synthetic_authored_v4,False
+tawa ch7al le reliquat du dépôt Beja?,CHECK_STOCK,train,mixed,V4-010,synthetic_authored_v4,False
+3aychek ch7al le reliquat du dépôt Siliana?,CHECK_STOCK,train,mixed,V4-010,synthetic_authored_v4,False
+svp ch7al le reliquat du dépôt Mahdia?,CHECK_STOCK,train,mixed,V4-010,synthetic_authored_v4,False
+inventaire disponible à cet instant pour heparine,CHECK_STOCK,train,french,V4-011,synthetic_authored_v4,False
+svp inventaire disponible à cet instant pour insuline,CHECK_STOCK,train,french,V4-011,synthetic_authored_v4,False
+"bonjour, inventaire disponible à cet instant pour vaccin",CHECK_STOCK,train,french,V4-011,synthetic_authored_v4,False
+"merci, inventaire disponible à cet instant pour amoxicilline",CHECK_STOCK,train,french,V4-011,synthetic_authored_v4,False
+"urgent, inventaire disponible à cet instant pour paracetamol",CHECK_STOCK,train,french,V4-011,synthetic_authored_v4,False
+"aujourd’hui, inventaire disponible à cet instant pour metformine",CHECK_STOCK,train,french,V4-011,synthetic_authored_v4,False
+show the current on-hand count of insuline,CHECK_STOCK,train,english,V4-012,synthetic_authored_v4,False
+please show the current on-hand count of vaccin,CHECK_STOCK,train,english,V4-012,synthetic_authored_v4,False
+kindly show the current on-hand count of amoxicilline,CHECK_STOCK,train,english,V4-012,synthetic_authored_v4,False
+"today, show the current on-hand count of paracetamol",CHECK_STOCK,train,english,V4-012,synthetic_authored_v4,False
+urgent: show the current on-hand count of metformine,CHECK_STOCK,train,english,V4-012,synthetic_authored_v4,False
+"hello, show the current on-hand count of heparine",CHECK_STOCK,train,english,V4-012,synthetic_authored_v4,False
+"el amoxicilline maadech yetl9a fi Tataouine, famma 3ajz?",CHECK_SHORTAGE,train,arabizi,V4-020,synthetic_authored_v4,False
+"bellehi el paracetamol maadech yetl9a fi Kebili, famma 3ajz?",CHECK_SHORTAGE,train,arabizi,V4-020,synthetic_authored_v4,False
+"3aychek el metformine maadech yetl9a fi Ben Arous, famma 3ajz?",CHECK_SHORTAGE,train,arabizi,V4-020,synthetic_authored_v4,False
+"taw el heparine maadech yetl9a fi Zaghouan, famma 3ajz?",CHECK_SHORTAGE,train,arabizi,V4-020,synthetic_authored_v4,False
+"sama7ni el insuline maadech yetl9a fi Jendouba, famma 3ajz?",CHECK_SHORTAGE,train,arabizi,V4-020,synthetic_authored_v4,False
+"behi el vaccin maadech yetl9a fi Sousse, famma 3ajz?",CHECK_SHORTAGE,train,arabizi,V4-020,synthetic_authored_v4,False
+el reserve bich toufa 9bal ma tousel livraison,CHECK_SHORTAGE,train,arabizi,V4-021,synthetic_authored_v4,False
+bellehi el reserve bich toufa 9bal ma tousel livraison,CHECK_SHORTAGE,train,arabizi,V4-021,synthetic_authored_v4,False
+3aychek el reserve bich toufa 9bal ma tousel livraison,CHECK_SHORTAGE,train,arabizi,V4-021,synthetic_authored_v4,False
+taw el reserve bich toufa 9bal ma tousel livraison,CHECK_SHORTAGE,train,arabizi,V4-021,synthetic_authored_v4,False
+sama7ni el reserve bich toufa 9bal ma tousel livraison,CHECK_SHORTAGE,train,arabizi,V4-021,synthetic_authored_v4,False
+behi el reserve bich toufa 9bal ma tousel livraison,CHECK_SHORTAGE,train,arabizi,V4-021,synthetic_authored_v4,False
+"talab akther mel mawjoud, chnowa elli bch yon9os?",CHECK_SHORTAGE,train,arabizi,V4-022,synthetic_authored_v4,False
+"bellehi talab akther mel mawjoud, chnowa elli bch yon9os?",CHECK_SHORTAGE,train,arabizi,V4-022,synthetic_authored_v4,False
+"3aychek talab akther mel mawjoud, chnowa elli bch yon9os?",CHECK_SHORTAGE,train,arabizi,V4-022,synthetic_authored_v4,False
+"taw talab akther mel mawjoud, chnowa elli bch yon9os?",CHECK_SHORTAGE,train,arabizi,V4-022,synthetic_authored_v4,False
+"sama7ni talab akther mel mawjoud, chnowa elli bch yon9os?",CHECK_SHORTAGE,train,arabizi,V4-022,synthetic_authored_v4,False
+"behi talab akther mel mawjoud, chnowa elli bch yon9os?",CHECK_SHORTAGE,train,arabizi,V4-022,synthetic_authored_v4,False
+dwe maach ykafi el mardha ghodwa,CHECK_SHORTAGE,train,latin,V4-023,synthetic_authored_v4,False
+aaychek dwe maach ykafi el mardha ghodwa,CHECK_SHORTAGE,train,latin,V4-023,synthetic_authored_v4,False
+bellehi dwe maach ykafi el mardha ghodwa,CHECK_SHORTAGE,train,latin,V4-023,synthetic_authored_v4,False
+taw dwe maach ykafi el mardha ghodwa,CHECK_SHORTAGE,train,latin,V4-023,synthetic_authored_v4,False
+samaahni dwe maach ykafi el mardha ghodwa,CHECK_SHORTAGE,train,latin,V4-023,synthetic_authored_v4,False
+behi dwe maach ykafi el mardha ghodwa,CHECK_SHORTAGE,train,latin,V4-023,synthetic_authored_v4,False
+habbet el makhzoun barcha w el demande talaa,CHECK_SHORTAGE,train,latin,V4-024,synthetic_authored_v4,False
+aaychek habbet el makhzoun barcha w el demande talaa,CHECK_SHORTAGE,train,latin,V4-024,synthetic_authored_v4,False
+bellehi habbet el makhzoun barcha w el demande talaa,CHECK_SHORTAGE,train,latin,V4-024,synthetic_authored_v4,False
+taw habbet el makhzoun barcha w el demande talaa,CHECK_SHORTAGE,train,latin,V4-024,synthetic_authored_v4,False
+samaahni habbet el makhzoun barcha w el demande talaa,CHECK_SHORTAGE,train,latin,V4-024,synthetic_authored_v4,False
+behi habbet el makhzoun barcha w el demande talaa,CHECK_SHORTAGE,train,latin,V4-024,synthetic_authored_v4,False
+برشا مرضى ما لقاوش vaccin في باجه,CHECK_SHORTAGE,train,arabic,V4-025,synthetic_authored_v4,False
+بالله برشا مرضى ما لقاوش amoxicilline في سليانة,CHECK_SHORTAGE,train,arabic,V4-025,synthetic_authored_v4,False
+عيشك برشا مرضى ما لقاوش paracetamol في مهدية,CHECK_SHORTAGE,train,arabic,V4-025,synthetic_authored_v4,False
+توا برشا مرضى ما لقاوش metformine في قصرين,CHECK_SHORTAGE,train,arabic,V4-025,synthetic_authored_v4,False
+سامحني برشا مرضى ما لقاوش heparine في مدنين,CHECK_SHORTAGE,train,arabic,V4-025,synthetic_authored_v4,False
+بربي برشا مرضى ما لقاوش insuline في توزر,CHECK_SHORTAGE,train,arabic,V4-025,synthetic_authored_v4,False
+الطلب أكبر من الكمية الموجودة نحب توقع العجز,CHECK_SHORTAGE,train,arabic,V4-026,synthetic_authored_v4,False
+بالله الطلب أكبر من الكمية الموجودة نحب توقع العجز,CHECK_SHORTAGE,train,arabic,V4-026,synthetic_authored_v4,False
+عيشك الطلب أكبر من الكمية الموجودة نحب توقع العجز,CHECK_SHORTAGE,train,arabic,V4-026,synthetic_authored_v4,False
+توا الطلب أكبر من الكمية الموجودة نحب توقع العجز,CHECK_SHORTAGE,train,arabic,V4-026,synthetic_authored_v4,False
+سامحني الطلب أكبر من الكمية الموجودة نحب توقع العجز,CHECK_SHORTAGE,train,arabic,V4-026,synthetic_authored_v4,False
+بربي الطلب أكبر من الكمية الموجودة نحب توقع العجز,CHECK_SHORTAGE,train,arabic,V4-026,synthetic_authored_v4,False
+شنية الأدوية المهددة بالنفاد غدوة؟,CHECK_SHORTAGE,train,arabic,V4-027,synthetic_authored_v4,False
+بالله شنية الأدوية المهددة بالنفاد غدوة؟,CHECK_SHORTAGE,train,arabic,V4-027,synthetic_authored_v4,False
+عيشك شنية الأدوية المهددة بالنفاد غدوة؟,CHECK_SHORTAGE,train,arabic,V4-027,synthetic_authored_v4,False
+توا شنية الأدوية المهددة بالنفاد غدوة؟,CHECK_SHORTAGE,train,arabic,V4-027,synthetic_authored_v4,False
+سامحني شنية الأدوية المهددة بالنفاد غدوة؟,CHECK_SHORTAGE,train,arabic,V4-027,synthetic_authored_v4,False
+بربي شنية الأدوية المهددة بالنفاد غدوة؟,CHECK_SHORTAGE,train,arabic,V4-027,synthetic_authored_v4,False
+risque rupture mta3 metformine dans 24h?,CHECK_SHORTAGE,train,mixed,V4-028,synthetic_authored_v4,False
+stp risque rupture mta3 heparine dans 24h?,CHECK_SHORTAGE,train,mixed,V4-028,synthetic_authored_v4,False
+bellehi risque rupture mta3 insuline dans 24h?,CHECK_SHORTAGE,train,mixed,V4-028,synthetic_authored_v4,False
+tawa risque rupture mta3 vaccin dans 24h?,CHECK_SHORTAGE,train,mixed,V4-028,synthetic_authored_v4,False
+3aychek risque rupture mta3 amoxicilline dans 24h?,CHECK_SHORTAGE,train,mixed,V4-028,synthetic_authored_v4,False
+svp risque rupture mta3 paracetamol dans 24h?,CHECK_SHORTAGE,train,mixed,V4-028,synthetic_authored_v4,False
+predicti el déficit fi Sousse lel ghodwa,CHECK_SHORTAGE,train,mixed,V4-029,synthetic_authored_v4,False
+stp predicti el déficit fi Sfax lel ghodwa,CHECK_SHORTAGE,train,mixed,V4-029,synthetic_authored_v4,False
+bellehi predicti el déficit fi Sidi Bouzid lel ghodwa,CHECK_SHORTAGE,train,mixed,V4-029,synthetic_authored_v4,False
+tawa predicti el déficit fi Tataouine lel ghodwa,CHECK_SHORTAGE,train,mixed,V4-029,synthetic_authored_v4,False
+3aychek predicti el déficit fi Kebili lel ghodwa,CHECK_SHORTAGE,train,mixed,V4-029,synthetic_authored_v4,False
+svp predicti el déficit fi Ben Arous lel ghodwa,CHECK_SHORTAGE,train,mixed,V4-029,synthetic_authored_v4,False
+quelles références vont manquer avant le prochain arrivage ?,CHECK_SHORTAGE,train,french,V4-030,synthetic_authored_v4,False
+svp quelles références vont manquer avant le prochain arrivage ?,CHECK_SHORTAGE,train,french,V4-030,synthetic_authored_v4,False
+"bonjour, quelles références vont manquer avant le prochain arrivage ?",CHECK_SHORTAGE,train,french,V4-030,synthetic_authored_v4,False
+"merci, quelles références vont manquer avant le prochain arrivage ?",CHECK_SHORTAGE,train,french,V4-030,synthetic_authored_v4,False
+"urgent, quelles références vont manquer avant le prochain arrivage ?",CHECK_SHORTAGE,train,french,V4-030,synthetic_authored_v4,False
+"aujourd’hui, quelles références vont manquer avant le prochain arrivage ?",CHECK_SHORTAGE,train,french,V4-030,synthetic_authored_v4,False
+forecast the unmet demand for tomorrow at Ariana,CHECK_SHORTAGE,train,english,V4-031,synthetic_authored_v4,False
+please forecast the unmet demand for tomorrow at Nabeul,CHECK_SHORTAGE,train,english,V4-031,synthetic_authored_v4,False
+kindly forecast the unmet demand for tomorrow at Beja,CHECK_SHORTAGE,train,english,V4-031,synthetic_authored_v4,False
+"today, forecast the unmet demand for tomorrow at Siliana",CHECK_SHORTAGE,train,english,V4-031,synthetic_authored_v4,False
+urgent: forecast the unmet demand for tomorrow at Mahdia,CHECK_SHORTAGE,train,english,V4-031,synthetic_authored_v4,False
+"hello, forecast the unmet demand for tomorrow at Kasserine",CHECK_SHORTAGE,train,english,V4-031,synthetic_authored_v4,False
+"el thallaja t9at3et 3leha dhaw, chouf LOT-4234",CHECK_COLD_CHAIN,train,arabizi,V4-039,synthetic_authored_v4,False
+"bellehi el thallaja t9at3et 3leha dhaw, chouf LOT-4235",CHECK_COLD_CHAIN,train,arabizi,V4-039,synthetic_authored_v4,False
+"3aychek el thallaja t9at3et 3leha dhaw, chouf LOT-4236",CHECK_COLD_CHAIN,train,arabizi,V4-039,synthetic_authored_v4,False
+"taw el thallaja t9at3et 3leha dhaw, chouf LOT-4237",CHECK_COLD_CHAIN,train,arabizi,V4-039,synthetic_authored_v4,False
+"sama7ni el thallaja t9at3et 3leha dhaw, chouf LOT-4238",CHECK_COLD_CHAIN,train,arabizi,V4-039,synthetic_authored_v4,False
+"behi el thallaja t9at3et 3leha dhaw, chouf LOT-4239",CHECK_COLD_CHAIN,train,arabizi,V4-039,synthetic_authored_v4,False
+chneya sar lel bard mta3 LOT-4240 fel transport?,CHECK_COLD_CHAIN,train,arabizi,V4-040,synthetic_authored_v4,False
+bellehi chneya sar lel bard mta3 LOT-4241 fel transport?,CHECK_COLD_CHAIN,train,arabizi,V4-040,synthetic_authored_v4,False
+3aychek chneya sar lel bard mta3 LOT-4242 fel transport?,CHECK_COLD_CHAIN,train,arabizi,V4-040,synthetic_authored_v4,False
+taw chneya sar lel bard mta3 LOT-4243 fel transport?,CHECK_COLD_CHAIN,train,arabizi,V4-040,synthetic_authored_v4,False
+sama7ni chneya sar lel bard mta3 LOT-4244 fel transport?,CHECK_COLD_CHAIN,train,arabizi,V4-040,synthetic_authored_v4,False
+behi chneya sar lel bard mta3 LOT-4245 fel transport?,CHECK_COLD_CHAIN,train,arabizi,V4-040,synthetic_authored_v4,False
+"thermometre ya9ra 1 degres lel LOT-4246, normal?",CHECK_COLD_CHAIN,train,arabizi,V4-041,synthetic_authored_v4,False
+"bellehi thermometre ya9ra 4 degres lel LOT-4247, normal?",CHECK_COLD_CHAIN,train,arabizi,V4-041,synthetic_authored_v4,False
+"3aychek thermometre ya9ra 9 degres lel LOT-4248, normal?",CHECK_COLD_CHAIN,train,arabizi,V4-041,synthetic_authored_v4,False
+"taw thermometre ya9ra 10 degres lel LOT-4249, normal?",CHECK_COLD_CHAIN,train,arabizi,V4-041,synthetic_authored_v4,False
+"sama7ni thermometre ya9ra 13 degres lel LOT-4250, normal?",CHECK_COLD_CHAIN,train,arabizi,V4-041,synthetic_authored_v4,False
+"behi thermometre ya9ra 16 degres lel LOT-4251, normal?",CHECK_COLD_CHAIN,train,arabizi,V4-041,synthetic_authored_v4,False
+el boite frigorifique skhnet aal ekher LOT-4252,CHECK_COLD_CHAIN,train,latin,V4-042,synthetic_authored_v4,False
+aaychek el boite frigorifique skhnet aal ekher LOT-4253,CHECK_COLD_CHAIN,train,latin,V4-042,synthetic_authored_v4,False
+bellehi el boite frigorifique skhnet aal ekher LOT-4254,CHECK_COLD_CHAIN,train,latin,V4-042,synthetic_authored_v4,False
+taw el boite frigorifique skhnet aal ekher LOT-4255,CHECK_COLD_CHAIN,train,latin,V4-042,synthetic_authored_v4,False
+samaahni el boite frigorifique skhnet aal ekher LOT-4256,CHECK_COLD_CHAIN,train,latin,V4-042,synthetic_authored_v4,False
+behi el boite frigorifique skhnet aal ekher LOT-4257,CHECK_COLD_CHAIN,train,latin,V4-042,synthetic_authored_v4,False
+nheb naaref ken eddwa tejmed fel camion LOT-4258,CHECK_COLD_CHAIN,train,latin,V4-043,synthetic_authored_v4,False
+aaychek nheb naaref ken eddwa tejmed fel camion LOT-4259,CHECK_COLD_CHAIN,train,latin,V4-043,synthetic_authored_v4,False
+bellehi nheb naaref ken eddwa tejmed fel camion LOT-4260,CHECK_COLD_CHAIN,train,latin,V4-043,synthetic_authored_v4,False
+taw nheb naaref ken eddwa tejmed fel camion LOT-4261,CHECK_COLD_CHAIN,train,latin,V4-043,synthetic_authored_v4,False
+samaahni nheb naaref ken eddwa tejmed fel camion LOT-4262,CHECK_COLD_CHAIN,train,latin,V4-043,synthetic_authored_v4,False
+behi nheb naaref ken eddwa tejmed fel camion LOT-4263,CHECK_COLD_CHAIN,train,latin,V4-043,synthetic_authored_v4,False
+الكهرباء قصت على ثلاجة الدفعة LOT-4264,CHECK_COLD_CHAIN,train,arabic,V4-044,synthetic_authored_v4,False
+بالله الكهرباء قصت على ثلاجة الدفعة LOT-4265,CHECK_COLD_CHAIN,train,arabic,V4-044,synthetic_authored_v4,False
+عيشك الكهرباء قصت على ثلاجة الدفعة LOT-4266,CHECK_COLD_CHAIN,train,arabic,V4-044,synthetic_authored_v4,False
+توا الكهرباء قصت على ثلاجة الدفعة LOT-4267,CHECK_COLD_CHAIN,train,arabic,V4-044,synthetic_authored_v4,False
+سامحني الكهرباء قصت على ثلاجة الدفعة LOT-4268,CHECK_COLD_CHAIN,train,arabic,V4-044,synthetic_authored_v4,False
+بربي الكهرباء قصت على ثلاجة الدفعة LOT-4269,CHECK_COLD_CHAIN,train,arabic,V4-044,synthetic_authored_v4,False
+قيسلي السخانة متاع LOT-4270 وقت النقل,CHECK_COLD_CHAIN,train,arabic,V4-045,synthetic_authored_v4,False
+بالله قيسلي السخانة متاع LOT-4271 وقت النقل,CHECK_COLD_CHAIN,train,arabic,V4-045,synthetic_authored_v4,False
+عيشك قيسلي السخانة متاع LOT-4272 وقت النقل,CHECK_COLD_CHAIN,train,arabic,V4-045,synthetic_authored_v4,False
+توا قيسلي السخانة متاع LOT-4273 وقت النقل,CHECK_COLD_CHAIN,train,arabic,V4-045,synthetic_authored_v4,False
+سامحني قيسلي السخانة متاع LOT-4274 وقت النقل,CHECK_COLD_CHAIN,train,arabic,V4-045,synthetic_authored_v4,False
+بربي قيسلي السخانة متاع LOT-4275 وقت النقل,CHECK_COLD_CHAIN,train,arabic,V4-045,synthetic_authored_v4,False
+هل الدوا LOT-4276 تجمد في المخزن؟,CHECK_COLD_CHAIN,train,arabic,V4-046,synthetic_authored_v4,False
+بالله هل الدوا LOT-4277 تجمد في المخزن؟,CHECK_COLD_CHAIN,train,arabic,V4-046,synthetic_authored_v4,False
+عيشك هل الدوا LOT-4278 تجمد في المخزن؟,CHECK_COLD_CHAIN,train,arabic,V4-046,synthetic_authored_v4,False
+توا هل الدوا LOT-4279 تجمد في المخزن؟,CHECK_COLD_CHAIN,train,arabic,V4-046,synthetic_authored_v4,False
+سامحني هل الدوا LOT-4280 تجمد في المخزن؟,CHECK_COLD_CHAIN,train,arabic,V4-046,synthetic_authored_v4,False
+بربي هل الدوا LOT-4281 تجمد في المخزن؟,CHECK_COLD_CHAIN,train,arabic,V4-046,synthetic_authored_v4,False
+historique température mta3 LOT-4282 pendant livraison,CHECK_COLD_CHAIN,train,mixed,V4-047,synthetic_authored_v4,False
+stp historique température mta3 LOT-4283 pendant livraison,CHECK_COLD_CHAIN,train,mixed,V4-047,synthetic_authored_v4,False
+bellehi historique température mta3 LOT-4284 pendant livraison,CHECK_COLD_CHAIN,train,mixed,V4-047,synthetic_authored_v4,False
+tawa historique température mta3 LOT-4285 pendant livraison,CHECK_COLD_CHAIN,train,mixed,V4-047,synthetic_authored_v4,False
+3aychek historique température mta3 LOT-4286 pendant livraison,CHECK_COLD_CHAIN,train,mixed,V4-047,synthetic_authored_v4,False
+svp historique température mta3 LOT-4287 pendant livraison,CHECK_COLD_CHAIN,train,mixed,V4-047,synthetic_authored_v4,False
+"alarme chambre froide, verifie LOT-4288",CHECK_COLD_CHAIN,train,mixed,V4-048,synthetic_authored_v4,False
+"stp alarme chambre froide, verifie LOT-4289",CHECK_COLD_CHAIN,train,mixed,V4-048,synthetic_authored_v4,False
+"bellehi alarme chambre froide, verifie LOT-4290",CHECK_COLD_CHAIN,train,mixed,V4-048,synthetic_authored_v4,False
+"tawa alarme chambre froide, verifie LOT-4291",CHECK_COLD_CHAIN,train,mixed,V4-048,synthetic_authored_v4,False
+"3aychek alarme chambre froide, verifie LOT-4292",CHECK_COLD_CHAIN,train,mixed,V4-048,synthetic_authored_v4,False
+"svp alarme chambre froide, verifie LOT-4293",CHECK_COLD_CHAIN,train,mixed,V4-048,synthetic_authored_v4,False
+inspecter les excursions thermiques de LOT-4294,CHECK_COLD_CHAIN,train,french,V4-049,synthetic_authored_v4,False
+svp inspecter les excursions thermiques de LOT-4295,CHECK_COLD_CHAIN,train,french,V4-049,synthetic_authored_v4,False
+"bonjour, inspecter les excursions thermiques de LOT-4296",CHECK_COLD_CHAIN,train,french,V4-049,synthetic_authored_v4,False
+"merci, inspecter les excursions thermiques de LOT-4297",CHECK_COLD_CHAIN,train,french,V4-049,synthetic_authored_v4,False
+"urgent, inspecter les excursions thermiques de LOT-4298",CHECK_COLD_CHAIN,train,french,V4-049,synthetic_authored_v4,False
+"aujourd’hui, inspecter les excursions thermiques de LOT-4299",CHECK_COLD_CHAIN,train,french,V4-049,synthetic_authored_v4,False
+inspect refrigeration sensor readings for LOT-4300,CHECK_COLD_CHAIN,train,english,V4-050,synthetic_authored_v4,False
+please inspect refrigeration sensor readings for LOT-4301,CHECK_COLD_CHAIN,train,english,V4-050,synthetic_authored_v4,False
+kindly inspect refrigeration sensor readings for LOT-4302,CHECK_COLD_CHAIN,train,english,V4-050,synthetic_authored_v4,False
+"today, inspect refrigeration sensor readings for LOT-4303",CHECK_COLD_CHAIN,train,english,V4-050,synthetic_authored_v4,False
+urgent: inspect refrigeration sensor readings for LOT-4304,CHECK_COLD_CHAIN,train,english,V4-050,synthetic_authored_v4,False
+"hello, inspect refrigeration sensor readings for LOT-4305",CHECK_COLD_CHAIN,train,english,V4-050,synthetic_authored_v4,False
+el LOT-4348 asli walla mch ma3rouf?,VERIFY_BATCH,train,arabizi,V4-058,synthetic_authored_v4,False
+bellehi el LOT-4349 asli walla mch ma3rouf?,VERIFY_BATCH,train,arabizi,V4-058,synthetic_authored_v4,False
+3aychek el LOT-4350 asli walla mch ma3rouf?,VERIFY_BATCH,train,arabizi,V4-058,synthetic_authored_v4,False
+taw el LOT-4351 asli walla mch ma3rouf?,VERIFY_BATCH,train,arabizi,V4-058,synthetic_authored_v4,False
+sama7ni el LOT-4352 asli walla mch ma3rouf?,VERIFY_BATCH,train,arabizi,V4-058,synthetic_authored_v4,False
+behi el LOT-4353 asli walla mch ma3rouf?,VERIFY_BATCH,train,arabizi,V4-058,synthetic_authored_v4,False
+el code barre 00000090000010 s7i7?,VERIFY_BATCH,train,arabizi,V4-059,synthetic_authored_v4,False
+bellehi el code barre 00000009000018 s7i7?,VERIFY_BATCH,train,arabizi,V4-059,synthetic_authored_v4,False
+3aychek el code barre 00000009000025 s7i7?,VERIFY_BATCH,train,arabizi,V4-059,synthetic_authored_v4,False
+taw el code barre 00000090000010 s7i7?,VERIFY_BATCH,train,arabizi,V4-059,synthetic_authored_v4,False
+sama7ni el code barre 00000009000018 s7i7?,VERIFY_BATCH,train,arabizi,V4-059,synthetic_authored_v4,False
+behi el code barre 00000009000025 s7i7?,VERIFY_BATCH,train,arabizi,V4-059,synthetic_authored_v4,False
+chouf melin jet eddof3a LOT-4360,VERIFY_BATCH,train,arabizi,V4-060,synthetic_authored_v4,False
+bellehi chouf melin jet eddof3a LOT-4361,VERIFY_BATCH,train,arabizi,V4-060,synthetic_authored_v4,False
+3aychek chouf melin jet eddof3a LOT-4362,VERIFY_BATCH,train,arabizi,V4-060,synthetic_authored_v4,False
+taw chouf melin jet eddof3a LOT-4363,VERIFY_BATCH,train,arabizi,V4-060,synthetic_authored_v4,False
+sama7ni chouf melin jet eddof3a LOT-4364,VERIFY_BATCH,train,arabizi,V4-060,synthetic_authored_v4,False
+behi chouf melin jet eddof3a LOT-4365,VERIFY_BATCH,train,arabizi,V4-060,synthetic_authored_v4,False
+el tarikh mtaa salahiya lel LOT-4366 fet?,VERIFY_BATCH,train,latin,V4-061,synthetic_authored_v4,False
+aaychek el tarikh mtaa salahiya lel LOT-4367 fet?,VERIFY_BATCH,train,latin,V4-061,synthetic_authored_v4,False
+bellehi el tarikh mtaa salahiya lel LOT-4368 fet?,VERIFY_BATCH,train,latin,V4-061,synthetic_authored_v4,False
+taw el tarikh mtaa salahiya lel LOT-4369 fet?,VERIFY_BATCH,train,latin,V4-061,synthetic_authored_v4,False
+samaahni el tarikh mtaa salahiya lel LOT-4370 fet?,VERIFY_BATCH,train,latin,V4-061,synthetic_authored_v4,False
+behi el tarikh mtaa salahiya lel LOT-4371 fet?,VERIFY_BATCH,train,latin,V4-061,synthetic_authored_v4,False
+nheb nchouf historique mtaa la provenance LOT-4372,VERIFY_BATCH,train,latin,V4-062,synthetic_authored_v4,False
+aaychek nheb nchouf historique mtaa la provenance LOT-4373,VERIFY_BATCH,train,latin,V4-062,synthetic_authored_v4,False
+bellehi nheb nchouf historique mtaa la provenance LOT-4374,VERIFY_BATCH,train,latin,V4-062,synthetic_authored_v4,False
+taw nheb nchouf historique mtaa la provenance LOT-4375,VERIFY_BATCH,train,latin,V4-062,synthetic_authored_v4,False
+samaahni nheb nchouf historique mtaa la provenance LOT-4376,VERIFY_BATCH,train,latin,V4-062,synthetic_authored_v4,False
+behi nheb nchouf historique mtaa la provenance LOT-4377,VERIFY_BATCH,train,latin,V4-062,synthetic_authored_v4,False
+تأكدلي من رقم الدفعة LOT-4378 والأصل متاعها,VERIFY_BATCH,train,arabic,V4-063,synthetic_authored_v4,False
+بالله تأكدلي من رقم الدفعة LOT-4379 والأصل متاعها,VERIFY_BATCH,train,arabic,V4-063,synthetic_authored_v4,False
+عيشك تأكدلي من رقم الدفعة LOT-4380 والأصل متاعها,VERIFY_BATCH,train,arabic,V4-063,synthetic_authored_v4,False
+توا تأكدلي من رقم الدفعة LOT-4381 والأصل متاعها,VERIFY_BATCH,train,arabic,V4-063,synthetic_authored_v4,False
+سامحني تأكدلي من رقم الدفعة LOT-4382 والأصل متاعها,VERIFY_BATCH,train,arabic,V4-063,synthetic_authored_v4,False
+بربي تأكدلي من رقم الدفعة LOT-4383 والأصل متاعها,VERIFY_BATCH,train,arabic,V4-063,synthetic_authored_v4,False
+الباركود 00000009000025 مطابق للسجل ولا لا؟,VERIFY_BATCH,train,arabic,V4-064,synthetic_authored_v4,False
+بالله الباركود 00000090000010 مطابق للسجل ولا لا؟,VERIFY_BATCH,train,arabic,V4-064,synthetic_authored_v4,False
+عيشك الباركود 00000009000018 مطابق للسجل ولا لا؟,VERIFY_BATCH,train,arabic,V4-064,synthetic_authored_v4,False
+توا الباركود 00000009000025 مطابق للسجل ولا لا؟,VERIFY_BATCH,train,arabic,V4-064,synthetic_authored_v4,False
+سامحني الباركود 00000090000010 مطابق للسجل ولا لا؟,VERIFY_BATCH,train,arabic,V4-064,synthetic_authored_v4,False
+بربي الباركود 00000009000018 مطابق للسجل ولا لا؟,VERIFY_BATCH,train,arabic,V4-064,synthetic_authored_v4,False
+العلبة هاذي مازالت صالحة للاستعمال LOT-4390؟,VERIFY_BATCH,train,arabic,V4-065,synthetic_authored_v4,False
+بالله العلبة هاذي مازالت صالحة للاستعمال LOT-4391؟,VERIFY_BATCH,train,arabic,V4-065,synthetic_authored_v4,False
+عيشك العلبة هاذي مازالت صالحة للاستعمال LOT-4392؟,VERIFY_BATCH,train,arabic,V4-065,synthetic_authored_v4,False
+توا العلبة هاذي مازالت صالحة للاستعمال LOT-4393؟,VERIFY_BATCH,train,arabic,V4-065,synthetic_authored_v4,False
+سامحني العلبة هاذي مازالت صالحة للاستعمال LOT-4394؟,VERIFY_BATCH,train,arabic,V4-065,synthetic_authored_v4,False
+بربي العلبة هاذي مازالت صالحة للاستعمال LOT-4395؟,VERIFY_BATCH,train,arabic,V4-065,synthetic_authored_v4,False
+scanili le code GS1 00000009000018,VERIFY_BATCH,train,mixed,V4-066,synthetic_authored_v4,False
+stp scanili le code GS1 00000009000025,VERIFY_BATCH,train,mixed,V4-066,synthetic_authored_v4,False
+bellehi scanili le code GS1 00000090000010,VERIFY_BATCH,train,mixed,V4-066,synthetic_authored_v4,False
+tawa scanili le code GS1 00000009000018,VERIFY_BATCH,train,mixed,V4-066,synthetic_authored_v4,False
+3aychek scanili le code GS1 00000009000025,VERIFY_BATCH,train,mixed,V4-066,synthetic_authored_v4,False
+svp scanili le code GS1 00000090000010,VERIFY_BATCH,train,mixed,V4-066,synthetic_authored_v4,False
+traçabilité mta3 eddof3a LOT-4402 stp,VERIFY_BATCH,train,mixed,V4-067,synthetic_authored_v4,False
+stp traçabilité mta3 eddof3a LOT-4403 stp,VERIFY_BATCH,train,mixed,V4-067,synthetic_authored_v4,False
+bellehi traçabilité mta3 eddof3a LOT-4404 stp,VERIFY_BATCH,train,mixed,V4-067,synthetic_authored_v4,False
+tawa traçabilité mta3 eddof3a LOT-4405 stp,VERIFY_BATCH,train,mixed,V4-067,synthetic_authored_v4,False
+3aychek traçabilité mta3 eddof3a LOT-4406 stp,VERIFY_BATCH,train,mixed,V4-067,synthetic_authored_v4,False
+svp traçabilité mta3 eddof3a LOT-4407 stp,VERIFY_BATCH,train,mixed,V4-067,synthetic_authored_v4,False
+contrôler la date de péremption du numéro LOT-4408,VERIFY_BATCH,train,french,V4-068,synthetic_authored_v4,False
+svp contrôler la date de péremption du numéro LOT-4409,VERIFY_BATCH,train,french,V4-068,synthetic_authored_v4,False
+"bonjour, contrôler la date de péremption du numéro LOT-4410",VERIFY_BATCH,train,french,V4-068,synthetic_authored_v4,False
+"merci, contrôler la date de péremption du numéro LOT-4411",VERIFY_BATCH,train,french,V4-068,synthetic_authored_v4,False
+"urgent, contrôler la date de péremption du numéro LOT-4412",VERIFY_BATCH,train,french,V4-068,synthetic_authored_v4,False
+"aujourd’hui, contrôler la date de péremption du numéro LOT-4413",VERIFY_BATCH,train,french,V4-068,synthetic_authored_v4,False
+look up whether batch LOT-4414 is registered and unexpired,VERIFY_BATCH,train,english,V4-069,synthetic_authored_v4,False
+please look up whether batch LOT-4415 is registered and unexpired,VERIFY_BATCH,train,english,V4-069,synthetic_authored_v4,False
+kindly look up whether batch LOT-4416 is registered and unexpired,VERIFY_BATCH,train,english,V4-069,synthetic_authored_v4,False
+"today, look up whether batch LOT-4417 is registered and unexpired",VERIFY_BATCH,train,english,V4-069,synthetic_authored_v4,False
+urgent: look up whether batch LOT-4418 is registered and unexpired,VERIFY_BATCH,train,english,V4-069,synthetic_authored_v4,False
+"hello, look up whether batch LOT-4419 is registered and unexpired",VERIFY_BATCH,train,english,V4-069,synthetic_authored_v4,False
+nheb nhez 5 3alba LOT-4462 00000090000010 lel Sousse,REQUEST_TRANSFER,train,arabizi,V4-077,synthetic_authored_v4,False
+bellehi nheb nhez 12 3alba LOT-4463 00000009000018 lel Sfax,REQUEST_TRANSFER,train,arabizi,V4-077,synthetic_authored_v4,False
+3aychek nheb nhez 25 3alba LOT-4464 00000009000025 lel Sidi Bouzid,REQUEST_TRANSFER,train,arabizi,V4-077,synthetic_authored_v4,False
+taw nheb nhez 40 3alba LOT-4465 00000090000010 lel Tataouine,REQUEST_TRANSFER,train,arabizi,V4-077,synthetic_authored_v4,False
+sama7ni nheb nhez 80 3alba LOT-4466 00000009000018 lel Kebili,REQUEST_TRANSFER,train,arabizi,V4-077,synthetic_authored_v4,False
+behi nheb nhez 125 3alba LOT-4467 00000009000025 lel Ben Arous,REQUEST_TRANSFER,train,arabizi,V4-077,synthetic_authored_v4,False
+dabber transport 5 boites LOT-4468 00000009000018 l Gabes,REQUEST_TRANSFER,train,arabizi,V4-078,synthetic_authored_v4,False
+bellehi dabber transport 12 boites LOT-4469 00000009000025 l Gafsa,REQUEST_TRANSFER,train,arabizi,V4-078,synthetic_authored_v4,False
+3aychek dabber transport 25 boites LOT-4470 00000090000010 l Tunis,REQUEST_TRANSFER,train,arabizi,V4-078,synthetic_authored_v4,False
+taw dabber transport 40 boites LOT-4471 00000009000018 l Manouba,REQUEST_TRANSFER,train,arabizi,V4-078,synthetic_authored_v4,False
+sama7ni dabber transport 80 boites LOT-4472 00000009000025 l Bizerte,REQUEST_TRANSFER,train,arabizi,V4-078,synthetic_authored_v4,False
+behi dabber transport 125 boites LOT-4473 00000090000010 l Le Kef,REQUEST_TRANSFER,train,arabizi,V4-078,synthetic_authored_v4,False
+wassel 5 units LOT-4474 00000009000025 lel pharmacie Ariana,REQUEST_TRANSFER,train,arabizi,V4-079,synthetic_authored_v4,False
+bellehi wassel 12 units LOT-4475 00000090000010 lel pharmacie Nabeul,REQUEST_TRANSFER,train,arabizi,V4-079,synthetic_authored_v4,False
+3aychek wassel 25 units LOT-4476 00000009000018 lel pharmacie Beja,REQUEST_TRANSFER,train,arabizi,V4-079,synthetic_authored_v4,False
+taw wassel 40 units LOT-4477 00000009000025 lel pharmacie Siliana,REQUEST_TRANSFER,train,arabizi,V4-079,synthetic_authored_v4,False
+sama7ni wassel 80 units LOT-4478 00000090000010 lel pharmacie Mahdia,REQUEST_TRANSFER,train,arabizi,V4-079,synthetic_authored_v4,False
+behi wassel 125 units LOT-4479 00000009000018 lel pharmacie Kasserine,REQUEST_TRANSFER,train,arabizi,V4-079,synthetic_authored_v4,False
+nheb nousel eddofaa lel hopital Jendouba,REQUEST_TRANSFER,train,latin,V4-080,synthetic_authored_v4,False
+aaychek nheb nousel eddofaa lel hopital Sousse,REQUEST_TRANSFER,train,latin,V4-080,synthetic_authored_v4,False
+bellehi nheb nousel eddofaa lel hopital Sfax,REQUEST_TRANSFER,train,latin,V4-080,synthetic_authored_v4,False
+taw nheb nousel eddofaa lel hopital Sidi Bouzid,REQUEST_TRANSFER,train,latin,V4-080,synthetic_authored_v4,False
+samaahni nheb nousel eddofaa lel hopital Tataouine,REQUEST_TRANSFER,train,latin,V4-080,synthetic_authored_v4,False
+behi nheb nousel eddofaa lel hopital Kebili,REQUEST_TRANSFER,train,latin,V4-080,synthetic_authored_v4,False
+khallehom yodou el dawa lel makhzen el theni,REQUEST_TRANSFER,train,latin,V4-081,synthetic_authored_v4,False
+aaychek khallehom yodou el dawa lel makhzen el theni,REQUEST_TRANSFER,train,latin,V4-081,synthetic_authored_v4,False
+bellehi khallehom yodou el dawa lel makhzen el theni,REQUEST_TRANSFER,train,latin,V4-081,synthetic_authored_v4,False
+taw khallehom yodou el dawa lel makhzen el theni,REQUEST_TRANSFER,train,latin,V4-081,synthetic_authored_v4,False
+samaahni khallehom yodou el dawa lel makhzen el theni,REQUEST_TRANSFER,train,latin,V4-081,synthetic_authored_v4,False
+behi khallehom yodou el dawa lel makhzen el theni,REQUEST_TRANSFER,train,latin,V4-081,synthetic_authored_v4,False
+هبط 5 علبة من LOT-4492 00000009000025 للصيدلية في توزر,REQUEST_TRANSFER,train,arabic,V4-082,synthetic_authored_v4,False
+بالله هبط 12 علبة من LOT-4493 00000090000010 للصيدلية في اريانة,REQUEST_TRANSFER,train,arabic,V4-082,synthetic_authored_v4,False
+عيشك هبط 25 علبة من LOT-4494 00000009000018 للصيدلية في نابل,REQUEST_TRANSFER,train,arabic,V4-082,synthetic_authored_v4,False
+توا هبط 40 علبة من LOT-4495 00000009000025 للصيدلية في باجه,REQUEST_TRANSFER,train,arabic,V4-082,synthetic_authored_v4,False
+سامحني هبط 80 علبة من LOT-4496 00000090000010 للصيدلية في سليانة,REQUEST_TRANSFER,train,arabic,V4-082,synthetic_authored_v4,False
+بربي هبط 125 علبة من LOT-4497 00000009000018 للصيدلية في مهدية,REQUEST_TRANSFER,train,arabic,V4-082,synthetic_authored_v4,False
+اعمل طلب تزويد زغوان من الدفعة LOT-4498,REQUEST_TRANSFER,train,arabic,V4-083,synthetic_authored_v4,False
+بالله اعمل طلب تزويد جندوبة من الدفعة LOT-4499,REQUEST_TRANSFER,train,arabic,V4-083,synthetic_authored_v4,False
+عيشك اعمل طلب تزويد سوسة من الدفعة LOT-4500,REQUEST_TRANSFER,train,arabic,V4-083,synthetic_authored_v4,False
+توا اعمل طلب تزويد صفاقس من الدفعة LOT-4501,REQUEST_TRANSFER,train,arabic,V4-083,synthetic_authored_v4,False
+سامحني اعمل طلب تزويد سيدي بوزيد من الدفعة LOT-4502,REQUEST_TRANSFER,train,arabic,V4-083,synthetic_authored_v4,False
+بربي اعمل طلب تزويد تطاوين من الدفعة LOT-4503,REQUEST_TRANSFER,train,arabic,V4-083,synthetic_authored_v4,False
+نحب نحول 5 وحدة LOT-4504 00000009000018 لجهة منستير,REQUEST_TRANSFER,train,arabic,V4-084,synthetic_authored_v4,False
+بالله نحب نحول 12 وحدة LOT-4505 00000009000025 لجهة قيروان,REQUEST_TRANSFER,train,arabic,V4-084,synthetic_authored_v4,False
+عيشك نحب نحول 25 وحدة LOT-4506 00000090000010 لجهة قابس,REQUEST_TRANSFER,train,arabic,V4-084,synthetic_authored_v4,False
+توا نحب نحول 40 وحدة LOT-4507 00000009000018 لجهة قفصة,REQUEST_TRANSFER,train,arabic,V4-084,synthetic_authored_v4,False
+سامحني نحب نحول 80 وحدة LOT-4508 00000009000025 لجهة تونس,REQUEST_TRANSFER,train,arabic,V4-084,synthetic_authored_v4,False
+بربي نحب نحول 125 وحدة LOT-4509 00000090000010 لجهة منوبه,REQUEST_TRANSFER,train,arabic,V4-084,synthetic_authored_v4,False
+demande dispatch 5 boites LOT-4510 00000009000025 lel Medenine,REQUEST_TRANSFER,train,mixed,V4-085,synthetic_authored_v4,False
+stp demande dispatch 12 boites LOT-4511 00000090000010 lel Tozeur,REQUEST_TRANSFER,train,mixed,V4-085,synthetic_authored_v4,False
+bellehi demande dispatch 25 boites LOT-4512 00000009000018 lel Ariana,REQUEST_TRANSFER,train,mixed,V4-085,synthetic_authored_v4,False
+tawa demande dispatch 40 boites LOT-4513 00000009000025 lel Nabeul,REQUEST_TRANSFER,train,mixed,V4-085,synthetic_authored_v4,False
+3aychek demande dispatch 80 boites LOT-4514 00000090000010 lel Beja,REQUEST_TRANSFER,train,mixed,V4-085,synthetic_authored_v4,False
+svp demande dispatch 125 boites LOT-4515 00000009000018 lel Siliana,REQUEST_TRANSFER,train,mixed,V4-085,synthetic_authored_v4,False
+prépare redistribution mta3 LOT-4516 lel Ben Arous,REQUEST_TRANSFER,train,mixed,V4-086,synthetic_authored_v4,False
+stp prépare redistribution mta3 LOT-4517 lel Zaghouan,REQUEST_TRANSFER,train,mixed,V4-086,synthetic_authored_v4,False
+bellehi prépare redistribution mta3 LOT-4518 lel Jendouba,REQUEST_TRANSFER,train,mixed,V4-086,synthetic_authored_v4,False
+tawa prépare redistribution mta3 LOT-4519 lel Sousse,REQUEST_TRANSFER,train,mixed,V4-086,synthetic_authored_v4,False
+3aychek prépare redistribution mta3 LOT-4520 lel Sfax,REQUEST_TRANSFER,train,mixed,V4-086,synthetic_authored_v4,False
+svp prépare redistribution mta3 LOT-4521 lel Sidi Bouzid,REQUEST_TRANSFER,train,mixed,V4-086,synthetic_authored_v4,False
+demander le déplacement de 5 unités LOT-4522 00000009000018 vers Le Kef,REQUEST_TRANSFER,train,french,V4-087,synthetic_authored_v4,False
+svp demander le déplacement de 12 unités LOT-4523 00000009000025 vers Monastir,REQUEST_TRANSFER,train,french,V4-087,synthetic_authored_v4,False
+"bonjour, demander le déplacement de 25 unités LOT-4524 00000090000010 vers Kairouan",REQUEST_TRANSFER,train,french,V4-087,synthetic_authored_v4,False
+"merci, demander le déplacement de 40 unités LOT-4525 00000009000018 vers Gabes",REQUEST_TRANSFER,train,french,V4-087,synthetic_authored_v4,False
+"urgent, demander le déplacement de 80 unités LOT-4526 00000009000025 vers Gafsa",REQUEST_TRANSFER,train,french,V4-087,synthetic_authored_v4,False
+"aujourd’hui, demander le déplacement de 125 unités LOT-4527 00000090000010 vers Tunis",REQUEST_TRANSFER,train,french,V4-087,synthetic_authored_v4,False
+submit a request to relocate 5 units LOT-4528 00000009000025 to Kasserine,REQUEST_TRANSFER,train,english,V4-088,synthetic_authored_v4,False
+please submit a request to relocate 12 units LOT-4529 00000090000010 to Medenine,REQUEST_TRANSFER,train,english,V4-088,synthetic_authored_v4,False
+kindly submit a request to relocate 25 units LOT-4530 00000009000018 to Tozeur,REQUEST_TRANSFER,train,english,V4-088,synthetic_authored_v4,False
+"today, submit a request to relocate 40 units LOT-4531 00000009000025 to Ariana",REQUEST_TRANSFER,train,english,V4-088,synthetic_authored_v4,False
+urgent: submit a request to relocate 80 units LOT-4532 00000090000010 to Nabeul,REQUEST_TRANSFER,train,english,V4-088,synthetic_authored_v4,False
+"hello, submit a request to relocate 125 units LOT-4533 00000009000018 to Beja",REQUEST_TRANSFER,train,english,V4-088,synthetic_authored_v4,False
+"ma thezzouch LOT-4576 lel Tunis, raja3 el demande",UNKNOWN,train,arabizi,V4-096,synthetic_authored_v4,False
+"bellehi ma thezzouch LOT-4577 lel Manouba, raja3 el demande",UNKNOWN,train,arabizi,V4-096,synthetic_authored_v4,False
+"3aychek ma thezzouch LOT-4578 lel Bizerte, raja3 el demande",UNKNOWN,train,arabizi,V4-096,synthetic_authored_v4,False
+"taw ma thezzouch LOT-4579 lel Le Kef, raja3 el demande",UNKNOWN,train,arabizi,V4-096,synthetic_authored_v4,False
+"sama7ni ma thezzouch LOT-4580 lel Monastir, raja3 el demande",UNKNOWN,train,arabizi,V4-096,synthetic_authored_v4,False
+"behi ma thezzouch LOT-4581 lel Kairouan, raja3 el demande",UNKNOWN,train,arabizi,V4-096,synthetic_authored_v4,False
+"mouch bech nwasslou eddwa, battel el envoi",UNKNOWN,train,arabizi,V4-097,synthetic_authored_v4,False
+"bellehi mouch bech nwasslou eddwa, battel el envoi",UNKNOWN,train,arabizi,V4-097,synthetic_authored_v4,False
+"3aychek mouch bech nwasslou eddwa, battel el envoi",UNKNOWN,train,arabizi,V4-097,synthetic_authored_v4,False
+"taw mouch bech nwasslou eddwa, battel el envoi",UNKNOWN,train,arabizi,V4-097,synthetic_authored_v4,False
+"sama7ni mouch bech nwasslou eddwa, battel el envoi",UNKNOWN,train,arabizi,V4-097,synthetic_authored_v4,False
+"behi mouch bech nwasslou eddwa, battel el envoi",UNKNOWN,train,arabizi,V4-097,synthetic_authored_v4,False
+ma3adech nheb nab3ath 5 boites LOT-4588 00000090000010 l Sfax,UNKNOWN,train,arabizi,V4-098,synthetic_authored_v4,True
+bellehi ma3adech nheb nab3ath 12 boites LOT-4589 00000009000018 l Sidi Bouzid,UNKNOWN,train,arabizi,V4-098,synthetic_authored_v4,True
+3aychek ma3adech nheb nab3ath 25 boites LOT-4590 00000009000025 l Tataouine,UNKNOWN,train,arabizi,V4-098,synthetic_authored_v4,True
+taw ma3adech nheb nab3ath 40 boites LOT-4591 00000090000010 l Kebili,UNKNOWN,train,arabizi,V4-098,synthetic_authored_v4,True
+sama7ni ma3adech nheb nab3ath 80 boites LOT-4592 00000009000018 l Ben Arous,UNKNOWN,train,arabizi,V4-098,synthetic_authored_v4,True
+behi ma3adech nheb nab3ath 125 boites LOT-4593 00000009000025 l Zaghouan,UNKNOWN,train,arabizi,V4-098,synthetic_authored_v4,True
+"khalli el lot winou, ma tbaddel ch blasetou",UNKNOWN,train,latin,V4-099,synthetic_authored_v4,False
+"aaychek khalli el lot winou, ma tbaddel ch blasetou",UNKNOWN,train,latin,V4-099,synthetic_authored_v4,False
+"bellehi khalli el lot winou, ma tbaddel ch blasetou",UNKNOWN,train,latin,V4-099,synthetic_authored_v4,False
+"taw khalli el lot winou, ma tbaddel ch blasetou",UNKNOWN,train,latin,V4-099,synthetic_authored_v4,False
+"samaahni khalli el lot winou, ma tbaddel ch blasetou",UNKNOWN,train,latin,V4-099,synthetic_authored_v4,False
+"behi khalli el lot winou, ma tbaddel ch blasetou",UNKNOWN,train,latin,V4-099,synthetic_authored_v4,False
+ena ma naatini hata autorisation lel transfert,UNKNOWN,train,latin,V4-100,synthetic_authored_v4,True
+aaychek ena ma naatini hata autorisation lel transfert,UNKNOWN,train,latin,V4-100,synthetic_authored_v4,True
+bellehi ena ma naatini hata autorisation lel transfert,UNKNOWN,train,latin,V4-100,synthetic_authored_v4,True
+taw ena ma naatini hata autorisation lel transfert,UNKNOWN,train,latin,V4-100,synthetic_authored_v4,True
+samaahni ena ma naatini hata autorisation lel transfert,UNKNOWN,train,latin,V4-100,synthetic_authored_v4,True
+behi ena ma naatini hata autorisation lel transfert,UNKNOWN,train,latin,V4-100,synthetic_authored_v4,True
+ما تهزوش الدفعة LOT-4606 خلوها في بلاصتها,UNKNOWN,train,arabic,V4-101,synthetic_authored_v4,False
+بالله ما تهزوش الدفعة LOT-4607 خلوها في بلاصتها,UNKNOWN,train,arabic,V4-101,synthetic_authored_v4,False
+عيشك ما تهزوش الدفعة LOT-4608 خلوها في بلاصتها,UNKNOWN,train,arabic,V4-101,synthetic_authored_v4,False
+توا ما تهزوش الدفعة LOT-4609 خلوها في بلاصتها,UNKNOWN,train,arabic,V4-101,synthetic_authored_v4,False
+سامحني ما تهزوش الدفعة LOT-4610 خلوها في بلاصتها,UNKNOWN,train,arabic,V4-101,synthetic_authored_v4,False
+بربي ما تهزوش الدفعة LOT-4611 خلوها في بلاصتها,UNKNOWN,train,arabic,V4-101,synthetic_authored_v4,False
+بطل عملية التوزيع ما عادش نحبها,UNKNOWN,train,arabic,V4-102,synthetic_authored_v4,False
+بالله بطل عملية التوزيع ما عادش نحبها,UNKNOWN,train,arabic,V4-102,synthetic_authored_v4,False
+عيشك بطل عملية التوزيع ما عادش نحبها,UNKNOWN,train,arabic,V4-102,synthetic_authored_v4,False
+توا بطل عملية التوزيع ما عادش نحبها,UNKNOWN,train,arabic,V4-102,synthetic_authored_v4,False
+سامحني بطل عملية التوزيع ما عادش نحبها,UNKNOWN,train,arabic,V4-102,synthetic_authored_v4,False
+بربي بطل عملية التوزيع ما عادش نحبها,UNKNOWN,train,arabic,V4-102,synthetic_authored_v4,False
+نحب نعرف نتيجة الماتش,UNKNOWN,train,arabic,V4-103,synthetic_authored_v4,False
+بالله نحب نعرف نتيجة الماتش,UNKNOWN,train,arabic,V4-103,synthetic_authored_v4,False
+عيشك نحب نعرف نتيجة الماتش,UNKNOWN,train,arabic,V4-103,synthetic_authored_v4,False
+توا نحب نعرف نتيجة الماتش,UNKNOWN,train,arabic,V4-103,synthetic_authored_v4,False
+سامحني نحب نعرف نتيجة الماتش,UNKNOWN,train,arabic,V4-103,synthetic_authored_v4,False
+بربي نحب نعرف نتيجة الماتش,UNKNOWN,train,arabic,V4-103,synthetic_authored_v4,False
+stop livraison mta3 LOT-4624 ma tamchich,UNKNOWN,train,mixed,V4-104,synthetic_authored_v4,False
+stp stop livraison mta3 LOT-4625 ma tamchich,UNKNOWN,train,mixed,V4-104,synthetic_authored_v4,False
+bellehi stop livraison mta3 LOT-4626 ma tamchich,UNKNOWN,train,mixed,V4-104,synthetic_authored_v4,False
+tawa stop livraison mta3 LOT-4627 ma tamchich,UNKNOWN,train,mixed,V4-104,synthetic_authored_v4,False
+3aychek stop livraison mta3 LOT-4628 ma tamchich,UNKNOWN,train,mixed,V4-104,synthetic_authored_v4,False
+svp stop livraison mta3 LOT-4629 ma tamchich,UNKNOWN,train,mixed,V4-104,synthetic_authored_v4,False
+ma nhebch faire un déplacement de LOT-4630,UNKNOWN,train,mixed,V4-105,synthetic_authored_v4,False
+stp ma nhebch faire un déplacement de LOT-4631,UNKNOWN,train,mixed,V4-105,synthetic_authored_v4,False
+bellehi ma nhebch faire un déplacement de LOT-4632,UNKNOWN,train,mixed,V4-105,synthetic_authored_v4,False
+tawa ma nhebch faire un déplacement de LOT-4633,UNKNOWN,train,mixed,V4-105,synthetic_authored_v4,False
+3aychek ma nhebch faire un déplacement de LOT-4634,UNKNOWN,train,mixed,V4-105,synthetic_authored_v4,False
+svp ma nhebch faire un déplacement de LOT-4635,UNKNOWN,train,mixed,V4-105,synthetic_authored_v4,False
+ne pas expédier le lot LOT-4636 vers Tozeur,UNKNOWN,train,french,V4-106,synthetic_authored_v4,False
+svp ne pas expédier le lot LOT-4637 vers Ariana,UNKNOWN,train,french,V4-106,synthetic_authored_v4,False
+"bonjour, ne pas expédier le lot LOT-4638 vers Nabeul",UNKNOWN,train,french,V4-106,synthetic_authored_v4,False
+"merci, ne pas expédier le lot LOT-4639 vers Beja",UNKNOWN,train,french,V4-106,synthetic_authored_v4,False
+"urgent, ne pas expédier le lot LOT-4640 vers Siliana",UNKNOWN,train,french,V4-106,synthetic_authored_v4,False
+"aujourd’hui, ne pas expédier le lot LOT-4641 vers Mahdia",UNKNOWN,train,french,V4-106,synthetic_authored_v4,False
+withdraw the dispatch request and keep LOT-4642 in place,UNKNOWN,train,english,V4-107,synthetic_authored_v4,False
+please withdraw the dispatch request and keep LOT-4643 in place,UNKNOWN,train,english,V4-107,synthetic_authored_v4,False
+kindly withdraw the dispatch request and keep LOT-4644 in place,UNKNOWN,train,english,V4-107,synthetic_authored_v4,False
+"today, withdraw the dispatch request and keep LOT-4645 in place",UNKNOWN,train,english,V4-107,synthetic_authored_v4,False
+urgent: withdraw the dispatch request and keep LOT-4646 in place,UNKNOWN,train,english,V4-107,synthetic_authored_v4,False
+"hello, withdraw the dispatch request and keep LOT-4647 in place",UNKNOWN,train,english,V4-107,synthetic_authored_v4,False
+choufli el mawjoud w el tarikh mta3 LOT-4690,AMBIGUOUS,train,arabizi,V4-115,synthetic_authored_v4,False
+bellehi choufli el mawjoud w el tarikh mta3 LOT-4691,AMBIGUOUS,train,arabizi,V4-115,synthetic_authored_v4,False
+3aychek choufli el mawjoud w el tarikh mta3 LOT-4692,AMBIGUOUS,train,arabizi,V4-115,synthetic_authored_v4,False
+taw choufli el mawjoud w el tarikh mta3 LOT-4693,AMBIGUOUS,train,arabizi,V4-115,synthetic_authored_v4,False
+sama7ni choufli el mawjoud w el tarikh mta3 LOT-4694,AMBIGUOUS,train,arabizi,V4-115,synthetic_authored_v4,False
+behi choufli el mawjoud w el tarikh mta3 LOT-4695,AMBIGUOUS,train,arabizi,V4-115,synthetic_authored_v4,False
+9olli chneya na9es w zid aatini darjet el 7rara LOT-4696,AMBIGUOUS,train,arabizi,V4-116,synthetic_authored_v4,False
+bellehi 9olli chneya na9es w zid aatini darjet el 7rara LOT-4697,AMBIGUOUS,train,arabizi,V4-116,synthetic_authored_v4,False
+3aychek 9olli chneya na9es w zid aatini darjet el 7rara LOT-4698,AMBIGUOUS,train,arabizi,V4-116,synthetic_authored_v4,False
+taw 9olli chneya na9es w zid aatini darjet el 7rara LOT-4699,AMBIGUOUS,train,arabizi,V4-116,synthetic_authored_v4,False
+sama7ni 9olli chneya na9es w zid aatini darjet el 7rara LOT-4700,AMBIGUOUS,train,arabizi,V4-116,synthetic_authored_v4,False
+behi 9olli chneya na9es w zid aatini darjet el 7rara LOT-4701,AMBIGUOUS,train,arabizi,V4-116,synthetic_authored_v4,False
+nheb nhez el dwa w na3ref ken el stock mezel,AMBIGUOUS,train,arabizi,V4-117,synthetic_authored_v4,False
+bellehi nheb nhez el dwa w na3ref ken el stock mezel,AMBIGUOUS,train,arabizi,V4-117,synthetic_authored_v4,False
+3aychek nheb nhez el dwa w na3ref ken el stock mezel,AMBIGUOUS,train,arabizi,V4-117,synthetic_authored_v4,False
+taw nheb nhez el dwa w na3ref ken el stock mezel,AMBIGUOUS,train,arabizi,V4-117,synthetic_authored_v4,False
+sama7ni nheb nhez el dwa w na3ref ken el stock mezel,AMBIGUOUS,train,arabizi,V4-117,synthetic_authored_v4,False
+behi nheb nhez el dwa w na3ref ken el stock mezel,AMBIGUOUS,train,arabizi,V4-117,synthetic_authored_v4,False
+chouf el bard w verifie el code barre 00000009000025,AMBIGUOUS,train,latin,V4-118,synthetic_authored_v4,False
+aaychek chouf el bard w verifie el code barre 00000090000010,AMBIGUOUS,train,latin,V4-118,synthetic_authored_v4,False
+bellehi chouf el bard w verifie el code barre 00000009000018,AMBIGUOUS,train,latin,V4-118,synthetic_authored_v4,False
+taw chouf el bard w verifie el code barre 00000009000025,AMBIGUOUS,train,latin,V4-118,synthetic_authored_v4,False
+samaahni chouf el bard w verifie el code barre 00000090000010,AMBIGUOUS,train,latin,V4-118,synthetic_authored_v4,False
+behi chouf el bard w verifie el code barre 00000009000018,AMBIGUOUS,train,latin,V4-118,synthetic_authored_v4,False
+haja saret fel pharmacie ama ma fhemt ch,AMBIGUOUS,train,latin,V4-119,synthetic_authored_v4,False
+aaychek haja saret fel pharmacie ama ma fhemt ch,AMBIGUOUS,train,latin,V4-119,synthetic_authored_v4,False
+bellehi haja saret fel pharmacie ama ma fhemt ch,AMBIGUOUS,train,latin,V4-119,synthetic_authored_v4,False
+taw haja saret fel pharmacie ama ma fhemt ch,AMBIGUOUS,train,latin,V4-119,synthetic_authored_v4,False
+samaahni haja saret fel pharmacie ama ma fhemt ch,AMBIGUOUS,train,latin,V4-119,synthetic_authored_v4,False
+behi haja saret fel pharmacie ama ma fhemt ch,AMBIGUOUS,train,latin,V4-119,synthetic_authored_v4,False
+ثبتلي في الدفعة LOT-4720 واحسبلي الموجود في المخزن,AMBIGUOUS,train,arabic,V4-120,synthetic_authored_v4,False
+بالله ثبتلي في الدفعة LOT-4721 واحسبلي الموجود في المخزن,AMBIGUOUS,train,arabic,V4-120,synthetic_authored_v4,False
+عيشك ثبتلي في الدفعة LOT-4722 واحسبلي الموجود في المخزن,AMBIGUOUS,train,arabic,V4-120,synthetic_authored_v4,False
+توا ثبتلي في الدفعة LOT-4723 واحسبلي الموجود في المخزن,AMBIGUOUS,train,arabic,V4-120,synthetic_authored_v4,False
+سامحني ثبتلي في الدفعة LOT-4724 واحسبلي الموجود في المخزن,AMBIGUOUS,train,arabic,V4-120,synthetic_authored_v4,False
+بربي ثبتلي في الدفعة LOT-4725 واحسبلي الموجود في المخزن,AMBIGUOUS,train,arabic,V4-120,synthetic_authored_v4,False
+قداش باقي من الدوا وشنوة حرارة الثلاجة؟,AMBIGUOUS,train,arabic,V4-121,synthetic_authored_v4,False
+بالله قداش باقي من الدوا وشنوة حرارة الثلاجة؟,AMBIGUOUS,train,arabic,V4-121,synthetic_authored_v4,False
+عيشك قداش باقي من الدوا وشنوة حرارة الثلاجة؟,AMBIGUOUS,train,arabic,V4-121,synthetic_authored_v4,False
+توا قداش باقي من الدوا وشنوة حرارة الثلاجة؟,AMBIGUOUS,train,arabic,V4-121,synthetic_authored_v4,False
+سامحني قداش باقي من الدوا وشنوة حرارة الثلاجة؟,AMBIGUOUS,train,arabic,V4-121,synthetic_authored_v4,False
+بربي قداش باقي من الدوا وشنوة حرارة الثلاجة؟,AMBIGUOUS,train,arabic,V4-121,synthetic_authored_v4,False
+نحب نعرف النقص وزيد تثبتلي في الباركود 00000090000010,AMBIGUOUS,train,arabic,V4-122,synthetic_authored_v4,False
+بالله نحب نعرف النقص وزيد تثبتلي في الباركود 00000009000018,AMBIGUOUS,train,arabic,V4-122,synthetic_authored_v4,False
+عيشك نحب نعرف النقص وزيد تثبتلي في الباركود 00000009000025,AMBIGUOUS,train,arabic,V4-122,synthetic_authored_v4,False
+توا نحب نعرف النقص وزيد تثبتلي في الباركود 00000090000010,AMBIGUOUS,train,arabic,V4-122,synthetic_authored_v4,False
+سامحني نحب نعرف النقص وزيد تثبتلي في الباركود 00000009000018,AMBIGUOUS,train,arabic,V4-122,synthetic_authored_v4,False
+بربي نحب نعرف النقص وزيد تثبتلي في الباركود 00000009000025,AMBIGUOUS,train,arabic,V4-122,synthetic_authored_v4,False
+stock disponible w date expiration LOT-4738 ensemble,AMBIGUOUS,train,mixed,V4-123,synthetic_authored_v4,False
+stp stock disponible w date expiration LOT-4739 ensemble,AMBIGUOUS,train,mixed,V4-123,synthetic_authored_v4,False
+bellehi stock disponible w date expiration LOT-4740 ensemble,AMBIGUOUS,train,mixed,V4-123,synthetic_authored_v4,False
+tawa stock disponible w date expiration LOT-4741 ensemble,AMBIGUOUS,train,mixed,V4-123,synthetic_authored_v4,False
+3aychek stock disponible w date expiration LOT-4742 ensemble,AMBIGUOUS,train,mixed,V4-123,synthetic_authored_v4,False
+svp stock disponible w date expiration LOT-4743 ensemble,AMBIGUOUS,train,mixed,V4-123,synthetic_authored_v4,False
+chouf température et pénurie dans Nabeul,AMBIGUOUS,train,mixed,V4-124,synthetic_authored_v4,False
+stp chouf température et pénurie dans Beja,AMBIGUOUS,train,mixed,V4-124,synthetic_authored_v4,False
+bellehi chouf température et pénurie dans Siliana,AMBIGUOUS,train,mixed,V4-124,synthetic_authored_v4,False
+tawa chouf température et pénurie dans Mahdia,AMBIGUOUS,train,mixed,V4-124,synthetic_authored_v4,False
+3aychek chouf température et pénurie dans Kasserine,AMBIGUOUS,train,mixed,V4-124,synthetic_authored_v4,False
+svp chouf température et pénurie dans Medenine,AMBIGUOUS,train,mixed,V4-124,synthetic_authored_v4,False
+vérifier le lot LOT-4750 et prévoir les ruptures de stock,AMBIGUOUS,train,french,V4-125,synthetic_authored_v4,False
+svp vérifier le lot LOT-4751 et prévoir les ruptures de stock,AMBIGUOUS,train,french,V4-125,synthetic_authored_v4,False
+"bonjour, vérifier le lot LOT-4752 et prévoir les ruptures de stock",AMBIGUOUS,train,french,V4-125,synthetic_authored_v4,False
+"merci, vérifier le lot LOT-4753 et prévoir les ruptures de stock",AMBIGUOUS,train,french,V4-125,synthetic_authored_v4,False
+"urgent, vérifier le lot LOT-4754 et prévoir les ruptures de stock",AMBIGUOUS,train,french,V4-125,synthetic_authored_v4,False
+"aujourd’hui, vérifier le lot LOT-4755 et prévoir les ruptures de stock",AMBIGUOUS,train,french,V4-125,synthetic_authored_v4,False
+check stock availability and refrigeration at once,AMBIGUOUS,train,english,V4-126,synthetic_authored_v4,False
+please check stock availability and refrigeration at once,AMBIGUOUS,train,english,V4-126,synthetic_authored_v4,False
+kindly check stock availability and refrigeration at once,AMBIGUOUS,train,english,V4-126,synthetic_authored_v4,False
+"today, check stock availability and refrigeration at once",AMBIGUOUS,train,english,V4-126,synthetic_authored_v4,False
+urgent: check stock availability and refrigeration at once,AMBIGUOUS,train,english,V4-126,synthetic_authored_v4,False
+"hello, check stock availability and refrigeration at once",AMBIGUOUS,train,english,V4-126,synthetic_authored_v4,False
+famech men vaccin mazelt fil stock?,CHECK_STOCK,validation,arabizi,V4-013,synthetic_authored_v4,False
+bellehi famech men amoxicilline mazelt fil stock?,CHECK_STOCK,validation,arabizi,V4-013,synthetic_authored_v4,False
+3aychek famech men paracetamol mazelt fil stock?,CHECK_STOCK,validation,arabizi,V4-013,synthetic_authored_v4,False
+شنوّة المتوفر اليوم في صيدلية بن عروس؟,CHECK_STOCK,validation,arabic,V4-014,synthetic_authored_v4,False
+بالله شنوّة المتوفر اليوم في صيدلية زغوان؟,CHECK_STOCK,validation,arabic,V4-014,synthetic_authored_v4,False
+عيشك شنوّة المتوفر اليوم في صيدلية جندوبة؟,CHECK_STOCK,validation,arabic,V4-014,synthetic_authored_v4,False
+donne la disponibilité mta3 paracetamol taw,CHECK_STOCK,validation,mixed,V4-015,synthetic_authored_v4,False
+stp donne la disponibilité mta3 metformine taw,CHECK_STOCK,validation,mixed,V4-015,synthetic_authored_v4,False
+bellehi donne la disponibilité mta3 heparine taw,CHECK_STOCK,validation,mixed,V4-015,synthetic_authored_v4,False
+el pharmacie fergha mel amoxicilline w fama talab,CHECK_SHORTAGE,validation,arabizi,V4-032,synthetic_authored_v4,False
+bellehi el pharmacie fergha mel paracetamol w fama talab,CHECK_SHORTAGE,validation,arabizi,V4-032,synthetic_authored_v4,False
+3aychek el pharmacie fergha mel metformine w fama talab,CHECK_SHORTAGE,validation,arabizi,V4-032,synthetic_authored_v4,False
+هل الكميات تكفي حاجة المرضى نهار غدوة؟,CHECK_SHORTAGE,validation,arabic,V4-033,synthetic_authored_v4,False
+بالله هل الكميات تكفي حاجة المرضى نهار غدوة؟,CHECK_SHORTAGE,validation,arabic,V4-033,synthetic_authored_v4,False
+عيشك هل الكميات تكفي حاجة المرضى نهار غدوة؟,CHECK_SHORTAGE,validation,arabic,V4-033,synthetic_authored_v4,False
+choufli les alertes de pénurie imminente,CHECK_SHORTAGE,validation,mixed,V4-034,synthetic_authored_v4,False
+stp choufli les alertes de pénurie imminente,CHECK_SHORTAGE,validation,mixed,V4-034,synthetic_authored_v4,False
+bellehi choufli les alertes de pénurie imminente,CHECK_SHORTAGE,validation,mixed,V4-034,synthetic_authored_v4,False
+"el climatiseur mta3 el camion battal, LOT-4306 feha risque?",CHECK_COLD_CHAIN,validation,arabizi,V4-051,synthetic_authored_v4,False
+"bellehi el climatiseur mta3 el camion battal, LOT-4307 feha risque?",CHECK_COLD_CHAIN,validation,arabizi,V4-051,synthetic_authored_v4,False
+"3aychek el climatiseur mta3 el camion battal, LOT-4308 feha risque?",CHECK_COLD_CHAIN,validation,arabizi,V4-051,synthetic_authored_v4,False
+حرارة الدفعة LOT-4312 طلعت فوق العادة؟,CHECK_COLD_CHAIN,validation,arabic,V4-052,synthetic_authored_v4,False
+بالله حرارة الدفعة LOT-4313 طلعت فوق العادة؟,CHECK_COLD_CHAIN,validation,arabic,V4-052,synthetic_authored_v4,False
+عيشك حرارة الدفعة LOT-4314 طلعت فوق العادة؟,CHECK_COLD_CHAIN,validation,arabic,V4-052,synthetic_authored_v4,False
+choufli rupture de chaîne du froid LOT-4318,CHECK_COLD_CHAIN,validation,mixed,V4-053,synthetic_authored_v4,False
+stp choufli rupture de chaîne du froid LOT-4319,CHECK_COLD_CHAIN,validation,mixed,V4-053,synthetic_authored_v4,False
+bellehi choufli rupture de chaîne du froid LOT-4320,CHECK_COLD_CHAIN,validation,mixed,V4-053,synthetic_authored_v4,False
+thabetli ken el serial LOT-4420 mawjoud fel systeme,VERIFY_BATCH,validation,arabizi,V4-070,synthetic_authored_v4,False
+bellehi thabetli ken el serial LOT-4421 mawjoud fel systeme,VERIFY_BATCH,validation,arabizi,V4-070,synthetic_authored_v4,False
+3aychek thabetli ken el serial LOT-4422 mawjoud fel systeme,VERIFY_BATCH,validation,arabizi,V4-070,synthetic_authored_v4,False
+نحب نثبت في مصدر الدفعة LOT-4426,VERIFY_BATCH,validation,arabic,V4-071,synthetic_authored_v4,False
+بالله نحب نثبت في مصدر الدفعة LOT-4427,VERIFY_BATCH,validation,arabic,V4-071,synthetic_authored_v4,False
+عيشك نحب نثبت في مصدر الدفعة LOT-4428,VERIFY_BATCH,validation,arabic,V4-071,synthetic_authored_v4,False
+est-ce que 00000009000018 code valide fel registre?,VERIFY_BATCH,validation,mixed,V4-072,synthetic_authored_v4,False
+stp est-ce que 00000009000025 code valide fel registre?,VERIFY_BATCH,validation,mixed,V4-072,synthetic_authored_v4,False
+bellehi est-ce que 00000090000010 code valide fel registre?,VERIFY_BATCH,validation,mixed,V4-072,synthetic_authored_v4,False
+n7eb nsayeb 5 3alba LOT-4534 00000090000010 lel far3 fi Kebili,REQUEST_TRANSFER,validation,arabizi,V4-089,synthetic_authored_v4,False
+bellehi n7eb nsayeb 12 3alba LOT-4535 00000009000018 lel far3 fi Ben Arous,REQUEST_TRANSFER,validation,arabizi,V4-089,synthetic_authored_v4,False
+3aychek n7eb nsayeb 25 3alba LOT-4536 00000009000025 lel far3 fi Zaghouan,REQUEST_TRANSFER,validation,arabizi,V4-089,synthetic_authored_v4,False
+ابعث مطلب إعادة توزيع الدفعة LOT-4540 إلى بنزرت,REQUEST_TRANSFER,validation,arabic,V4-090,synthetic_authored_v4,False
+بالله ابعث مطلب إعادة توزيع الدفعة LOT-4541 إلى الكاف,REQUEST_TRANSFER,validation,arabic,V4-090,synthetic_authored_v4,False
+عيشك ابعث مطلب إعادة توزيع الدفعة LOT-4542 إلى منستير,REQUEST_TRANSFER,validation,arabic,V4-090,synthetic_authored_v4,False
+planifie un acheminement mta3 LOT-4546 vers Mahdia,REQUEST_TRANSFER,validation,mixed,V4-091,synthetic_authored_v4,False
+stp planifie un acheminement mta3 LOT-4547 vers Kasserine,REQUEST_TRANSFER,validation,mixed,V4-091,synthetic_authored_v4,False
+bellehi planifie un acheminement mta3 LOT-4548 vers Medenine,REQUEST_TRANSFER,validation,mixed,V4-091,synthetic_authored_v4,False
+"mathezch eddwa, el demande talghet",UNKNOWN,validation,arabizi,V4-108,synthetic_authored_v4,False
+"bellehi mathezch eddwa, el demande talghet",UNKNOWN,validation,arabizi,V4-108,synthetic_authored_v4,False
+"3aychek mathezch eddwa, el demande talghet",UNKNOWN,validation,arabizi,V4-108,synthetic_authored_v4,False
+إياك تحول الدفعة LOT-4654 لجهة مدنين,UNKNOWN,validation,arabic,V4-109,synthetic_authored_v4,False
+بالله إياك تحول الدفعة LOT-4655 لجهة توزر,UNKNOWN,validation,arabic,V4-109,synthetic_authored_v4,False
+عيشك إياك تحول الدفعة LOT-4656 لجهة اريانة,UNKNOWN,validation,arabic,V4-109,synthetic_authored_v4,False
+"refuse cette livraison, khalli el lot",UNKNOWN,validation,mixed,V4-110,synthetic_authored_v4,False
+"stp refuse cette livraison, khalli el lot",UNKNOWN,validation,mixed,V4-110,synthetic_authored_v4,False
+"bellehi refuse cette livraison, khalli el lot",UNKNOWN,validation,mixed,V4-110,synthetic_authored_v4,False
+9olli el frigo chnowa fih w 9addech mazelt mel dwa,AMBIGUOUS,validation,arabizi,V4-127,synthetic_authored_v4,False
+bellehi 9olli el frigo chnowa fih w 9addech mazelt mel dwa,AMBIGUOUS,validation,arabizi,V4-127,synthetic_authored_v4,False
+3aychek 9olli el frigo chnowa fih w 9addech mazelt mel dwa,AMBIGUOUS,validation,arabizi,V4-127,synthetic_authored_v4,False
+نحب نحول الدوا ونتثبت من تاريخ الصلاحية LOT-4768,AMBIGUOUS,validation,arabic,V4-128,synthetic_authored_v4,False
+بالله نحب نحول الدوا ونتثبت من تاريخ الصلاحية LOT-4769,AMBIGUOUS,validation,arabic,V4-128,synthetic_authored_v4,False
+عيشك نحب نحول الدوا ونتثبت من تاريخ الصلاحية LOT-4770,AMBIGUOUS,validation,arabic,V4-128,synthetic_authored_v4,False
+"GS1 et rupture prévue, chouf ezouz",AMBIGUOUS,validation,mixed,V4-129,synthetic_authored_v4,False
+"stp GS1 et rupture prévue, chouf ezouz",AMBIGUOUS,validation,mixed,V4-129,synthetic_authored_v4,False
+"bellehi GS1 et rupture prévue, chouf ezouz",AMBIGUOUS,validation,mixed,V4-129,synthetic_authored_v4,False
+wa9tech nemchi nal9a metformine mawjoud fi Kasserine?,CHECK_STOCK,test,arabizi,V4-016,synthetic_authored_v4,False
+bellehi wa9tech nemchi nal9a heparine mawjoud fi Medenine?,CHECK_STOCK,test,arabizi,V4-016,synthetic_authored_v4,False
+3aychek wa9tech nemchi nal9a insuline mawjoud fi Tozeur?,CHECK_STOCK,test,arabizi,V4-016,synthetic_authored_v4,False
+قدّاش فما علبة حاضرة في الرفوف؟,CHECK_STOCK,test,arabic,V4-017,synthetic_authored_v4,False
+بالله قدّاش فما علبة حاضرة في الرفوف؟,CHECK_STOCK,test,arabic,V4-017,synthetic_authored_v4,False
+عيشك قدّاش فما علبة حاضرة في الرفوف؟,CHECK_STOCK,test,arabic,V4-017,synthetic_authored_v4,False
+nheb nchouf el quantite elli ba9yet fl depot,CHECK_STOCK,test,latin,V4-018,synthetic_authored_v4,False
+aaychek nheb nchouf el quantite elli ba9yet fl depot,CHECK_STOCK,test,latin,V4-018,synthetic_authored_v4,False
+bellehi nheb nchouf el quantite elli ba9yet fl depot,CHECK_STOCK,test,latin,V4-018,synthetic_authored_v4,False
+report units available right now at Mahdia,CHECK_STOCK,test,english,V4-019,synthetic_authored_v4,False
+please report units available right now at Kasserine,CHECK_STOCK,test,english,V4-019,synthetic_authored_v4,False
+kindly report units available right now at Medenine,CHECK_STOCK,test,english,V4-019,synthetic_authored_v4,False
+bch yetsaker el stock mel heparine 9bal el commande ejjeya?,CHECK_SHORTAGE,test,arabizi,V4-035,synthetic_authored_v4,False
+bellehi bch yetsaker el stock mel insuline 9bal el commande ejjeya?,CHECK_SHORTAGE,test,arabizi,V4-035,synthetic_authored_v4,False
+3aychek bch yetsaker el stock mel vaccin 9bal el commande ejjeya?,CHECK_SHORTAGE,test,arabizi,V4-035,synthetic_authored_v4,False
+الدوا قاعد ينقص وما ثماش تزويد يكفي الطلب,CHECK_SHORTAGE,test,arabic,V4-036,synthetic_authored_v4,False
+بالله الدوا قاعد ينقص وما ثماش تزويد يكفي الطلب,CHECK_SHORTAGE,test,arabic,V4-036,synthetic_authored_v4,False
+عيشك الدوا قاعد ينقص وما ثماش تزويد يكفي الطلب,CHECK_SHORTAGE,test,arabic,V4-036,synthetic_authored_v4,False
+anahi el adweya elli bech nef9douhom fi Medenine?,CHECK_SHORTAGE,test,latin,V4-037,synthetic_authored_v4,False
+aaychek anahi el adweya elli bech nef9douhom fi Tozeur?,CHECK_SHORTAGE,test,latin,V4-037,synthetic_authored_v4,False
+bellehi anahi el adweya elli bech nef9douhom fi Ariana?,CHECK_SHORTAGE,test,latin,V4-037,synthetic_authored_v4,False
+identify medicines likely to run out before replenishment,CHECK_SHORTAGE,test,english,V4-038,synthetic_authored_v4,False
+please identify medicines likely to run out before replenishment,CHECK_SHORTAGE,test,english,V4-038,synthetic_authored_v4,False
+kindly identify medicines likely to run out before replenishment,CHECK_SHORTAGE,test,english,V4-038,synthetic_authored_v4,False
+el thermos ta3 el vaccin ma3adech ychad el bard LOT-4324,CHECK_COLD_CHAIN,test,arabizi,V4-054,synthetic_authored_v4,False
+bellehi el thermos ta3 el vaccin ma3adech ychad el bard LOT-4325,CHECK_COLD_CHAIN,test,arabizi,V4-054,synthetic_authored_v4,False
+3aychek el thermos ta3 el vaccin ma3adech ychad el bard LOT-4326,CHECK_COLD_CHAIN,test,arabizi,V4-054,synthetic_authored_v4,False
+الثلج ذاب وقت كانت الدفعة LOT-4330 في الكرهبة,CHECK_COLD_CHAIN,test,arabic,V4-055,synthetic_authored_v4,False
+بالله الثلج ذاب وقت كانت الدفعة LOT-4331 في الكرهبة,CHECK_COLD_CHAIN,test,arabic,V4-055,synthetic_authored_v4,False
+عيشك الثلج ذاب وقت كانت الدفعة LOT-4332 في الكرهبة,CHECK_COLD_CHAIN,test,arabic,V4-055,synthetic_authored_v4,False
+darjet el hrara tetbaddel barcha lel LOT-4336,CHECK_COLD_CHAIN,test,latin,V4-056,synthetic_authored_v4,False
+aaychek darjet el hrara tetbaddel barcha lel LOT-4337,CHECK_COLD_CHAIN,test,latin,V4-056,synthetic_authored_v4,False
+bellehi darjet el hrara tetbaddel barcha lel LOT-4338,CHECK_COLD_CHAIN,test,latin,V4-056,synthetic_authored_v4,False
+did the refrigerated container overheat during shipment of LOT-4342?,CHECK_COLD_CHAIN,test,english,V4-057,synthetic_authored_v4,False
+please did the refrigerated container overheat during shipment of LOT-4343?,CHECK_COLD_CHAIN,test,english,V4-057,synthetic_authored_v4,False
+kindly did the refrigerated container overheat during shipment of LOT-4344?,CHECK_COLD_CHAIN,test,english,V4-057,synthetic_authored_v4,False
+eddwa hedha men anahi depot je? LOT-4438,VERIFY_BATCH,test,arabizi,V4-073,synthetic_authored_v4,False
+bellehi eddwa hedha men anahi depot je? LOT-4439,VERIFY_BATCH,test,arabizi,V4-073,synthetic_authored_v4,False
+3aychek eddwa hedha men anahi depot je? LOT-4440,VERIFY_BATCH,test,arabizi,V4-073,synthetic_authored_v4,False
+اقرالي الرمز 00000090000010 وتثبت من تسجيله,VERIFY_BATCH,test,arabic,V4-074,synthetic_authored_v4,False
+بالله اقرالي الرمز 00000009000018 وتثبت من تسجيله,VERIFY_BATCH,test,arabic,V4-074,synthetic_authored_v4,False
+عيشك اقرالي الرمز 00000009000025 وتثبت من تسجيله,VERIFY_BATCH,test,arabic,V4-074,synthetic_authored_v4,False
+wa9tech ywalli mamnoua nestaamlou LOT-4450?,VERIFY_BATCH,test,latin,V4-075,synthetic_authored_v4,False
+aaychek wa9tech ywalli mamnoua nestaamlou LOT-4451?,VERIFY_BATCH,test,latin,V4-075,synthetic_authored_v4,False
+bellehi wa9tech ywalli mamnoua nestaamlou LOT-4452?,VERIFY_BATCH,test,latin,V4-075,synthetic_authored_v4,False
+check the expiry and registration of identifier LOT-4456,VERIFY_BATCH,test,english,V4-076,synthetic_authored_v4,False
+please check the expiry and registration of identifier LOT-4457,VERIFY_BATCH,test,english,V4-076,synthetic_authored_v4,False
+kindly check the expiry and registration of identifier LOT-4458,VERIFY_BATCH,test,english,V4-076,synthetic_authored_v4,False
+hazzou 5 boites mel LOT-4552 00000090000010 lel hopital Tataouine,REQUEST_TRANSFER,test,arabizi,V4-092,synthetic_authored_v4,False
+bellehi hazzou 12 boites mel LOT-4553 00000009000018 lel hopital Kebili,REQUEST_TRANSFER,test,arabizi,V4-092,synthetic_authored_v4,False
+3aychek hazzou 25 boites mel LOT-4554 00000009000025 lel hopital Ben Arous,REQUEST_TRANSFER,test,arabizi,V4-092,synthetic_authored_v4,False
+نطلب توفير 5 علبة من الدفعة LOT-4558 00000009000018 لجهة منوبه عبر النقل,REQUEST_TRANSFER,test,arabic,V4-093,synthetic_authored_v4,False
+بالله نطلب توفير 12 علبة من الدفعة LOT-4559 00000009000025 لجهة بنزرت عبر النقل,REQUEST_TRANSFER,test,arabic,V4-093,synthetic_authored_v4,False
+عيشك نطلب توفير 25 علبة من الدفعة LOT-4560 00000090000010 لجهة الكاف عبر النقل,REQUEST_TRANSFER,test,arabic,V4-093,synthetic_authored_v4,False
+nheb nrahhel eddofaa LOT-4564 men houni lel Siliana,REQUEST_TRANSFER,test,latin,V4-094,synthetic_authored_v4,False
+aaychek nheb nrahhel eddofaa LOT-4565 men houni lel Mahdia,REQUEST_TRANSFER,test,latin,V4-094,synthetic_authored_v4,False
+bellehi nheb nrahhel eddofaa LOT-4566 men houni lel Kasserine,REQUEST_TRANSFER,test,latin,V4-094,synthetic_authored_v4,False
+request that the depot reroute 5 units LOT-4570 00000090000010 to Sidi Bouzid,REQUEST_TRANSFER,test,english,V4-095,synthetic_authored_v4,False
+please request that the depot reroute 12 units LOT-4571 00000009000018 to Tataouine,REQUEST_TRANSFER,test,english,V4-095,synthetic_authored_v4,False
+kindly request that the depot reroute 25 units LOT-4572 00000009000025 to Kebili,REQUEST_TRANSFER,test,english,V4-095,synthetic_authored_v4,False
+la la ma tbadlouch el depot mta3 LOT-4666,UNKNOWN,test,arabizi,V4-111,synthetic_authored_v4,False
+bellehi la la ma tbadlouch el depot mta3 LOT-4667,UNKNOWN,test,arabizi,V4-111,synthetic_authored_v4,False
+3aychek la la ma tbadlouch el depot mta3 LOT-4668,UNKNOWN,test,arabizi,V4-111,synthetic_authored_v4,False
+ما نوافقش على ترحيل الدوا لجهة قصرين,UNKNOWN,test,arabic,V4-112,synthetic_authored_v4,False
+بالله ما نوافقش على ترحيل الدوا لجهة مدنين,UNKNOWN,test,arabic,V4-112,synthetic_authored_v4,False
+عيشك ما نوافقش على ترحيل الدوا لجهة توزر,UNKNOWN,test,arabic,V4-112,synthetic_authored_v4,False
+"mouch ena elli talab el envoi, annuleh",UNKNOWN,test,latin,V4-113,synthetic_authored_v4,False
+"aaychek mouch ena elli talab el envoi, annuleh",UNKNOWN,test,latin,V4-113,synthetic_authored_v4,False
+"bellehi mouch ena elli talab el envoi, annuleh",UNKNOWN,test,latin,V4-113,synthetic_authored_v4,False
+under no circumstances relocate this medicine,UNKNOWN,test,english,V4-114,synthetic_authored_v4,False
+please under no circumstances relocate this medicine,UNKNOWN,test,english,V4-114,synthetic_authored_v4,False
+kindly under no circumstances relocate this medicine,UNKNOWN,test,english,V4-114,synthetic_authored_v4,False
+choufli el 7rara w ektebli 9addech fama mel metformine,AMBIGUOUS,test,arabizi,V4-130,synthetic_authored_v4,False
+bellehi choufli el 7rara w ektebli 9addech fama mel heparine,AMBIGUOUS,test,arabizi,V4-130,synthetic_authored_v4,False
+3aychek choufli el 7rara w ektebli 9addech fama mel insuline,AMBIGUOUS,test,arabizi,V4-130,synthetic_authored_v4,False
+نحب نعرف منين جات الدفعة LOT-4786 وهل المخزون يكفي غدوة,AMBIGUOUS,test,arabic,V4-131,synthetic_authored_v4,False
+بالله نحب نعرف منين جات الدفعة LOT-4787 وهل المخزون يكفي غدوة,AMBIGUOUS,test,arabic,V4-131,synthetic_authored_v4,False
+عيشك نحب نعرف منين جات الدفعة LOT-4788 وهل المخزون يكفي غدوة,AMBIGUOUS,test,arabic,V4-131,synthetic_authored_v4,False
+thabet el date mtaa LOT-4792 w aatini el nombre disponible,AMBIGUOUS,test,latin,V4-132,synthetic_authored_v4,False
+aaychek thabet el date mtaa LOT-4793 w aatini el nombre disponible,AMBIGUOUS,test,latin,V4-132,synthetic_authored_v4,False
+bellehi thabet el date mtaa LOT-4794 w aatini el nombre disponible,AMBIGUOUS,test,latin,V4-132,synthetic_authored_v4,False
+inspect the batch registration and forecast tomorrow's shortages,AMBIGUOUS,test,english,V4-133,synthetic_authored_v4,False
+please inspect the batch registration and forecast tomorrow's shortages,AMBIGUOUS,test,english,V4-133,synthetic_authored_v4,False
+kindly inspect the batch registration and forecast tomorrow's shortages,AMBIGUOUS,test,english,V4-133,synthetic_authored_v4,False

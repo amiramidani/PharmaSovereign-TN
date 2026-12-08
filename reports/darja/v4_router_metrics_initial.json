@@ -1,0 +1,52 @@
+{
+  "source": "Synthetic test families already consulted for classifier evaluation; no independent human validation. Intent labels are not executable requests. Incomplete requests may correctly require clarification.",
+  "completed": true,
+  "selected": 14,
+  "metrics": {
+    "qwen": {
+      "n": 14,
+      "accuracy": 0.5714285714285714,
+      "macro_f1": 0.4952380952380952,
+      "false_transfer": 2,
+      "accepted": 14,
+      "accepted_accuracy": 0.5714285714285714,
+      "read_correct": 6,
+      "read_total": 8,
+      "transfer_review_count": 4
+    },
+    "hybrid_v3": {
+      "n": 14,
+      "accuracy": 0.2857142857142857,
+      "macro_f1": 0.23129251700680273,
+      "false_transfer": 0,
+      "accepted": 2,
+      "accepted_accuracy": 1.0,
+      "read_correct": 1,
+      "read_total": 8,
+      "transfer_review_count": 1
+    },
+    "hybrid_v4": {
+      "n": 14,
+      "accuracy": 0.35714285714285715,
+      "macro_f1": 0.32967032967032966,
+      "false_transfer": 0,
+      "accepted": 2,
+      "accepted_accuracy": 1.0,
+      "read_correct": 1,
+      "read_total": 8,
+      "transfer_review_count": 1
+    }
+  },
+  "v4_llm_calls": 10,
+  "qwen_errors": 0,
+  "v4_routes": {
+    "CLARIFY": 5,
+    "ENTITY_CONFLICT": 3,
+    "READ_LOCAL": 1,
+    "TRANSFER_REVIEW": 1,
+    "TRANSFER_INCOMPLETE": 1,
+    "TRANSFER_BLOCKED": 1,
+    "NEGATED_TRANSFER": 1,
+    "MULTIPLE_READ_CUES": 1
+  }
+}

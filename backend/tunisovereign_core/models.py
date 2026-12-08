@@ -117,8 +117,21 @@ class AnomalyAndForecastEvent(models.Model):
         null=True, blank=True
     )
 
+    # Separate provenance of rejected geographic observations; never a thermal reading.
+    diversion_fingerprint = models.CharField(max_length=64, unique=True, null=True, blank=True)
+    diversion_evidence_json = models.JSONField(default=dict, blank=True)
+
 
 class AgentLoopExecution(models.Model):
+
+    anomaly_event = models.ForeignKey(
+        "AnomalyAndForecastEvent",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="agent_executions",
+    )
+
     thread_id = models.CharField(max_length=64, db_index=True)
     trigger_source = models.CharField(max_length=64)
     darja_transcript = models.TextField(blank=True)
@@ -227,3 +240,153 @@ class MedicineInventorySnapshot(models.Model):
             f"{self.pharmacy_node.name} | "
             f"{self.gtin} | {self.date}"
         )
+
+class CustodyAnchorRequest(models.Model):
+
+    class Status(models.TextChoices):
+        PENDING = "PENDING", "Pending human approval"
+        APPROVED = "APPROVED", "Approved"
+        SUBMITTED = "SUBMITTED", "Blockchain submitted"
+        ANCHORED = "ANCHORED", "Blockchain verified"
+        REJECTED = "REJECTED", "Rejected"
+        ERROR = "ERROR", "Requires reconciliation"
+
+    transfer = models.OneToOneField(
+        CustodyTransfer,
+        on_delete=models.PROTECT,
+        related_name="anchor_request",
+    )
+
+    agent_execution = models.OneToOneField(
+        AgentLoopExecution,
+        on_delete=models.PROTECT,
+        related_name="custody_anchor_request",
+    )
+
+    approved_by = models.ForeignKey(
+        StakeholderUser,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="approved_custody_anchors",
+    )
+
+    status = models.CharField(
+        max_length=16,
+        choices=Status.choices,
+        default=Status.PENDING,
+        db_index=True,
+    )
+
+    commitment_hash = models.CharField(
+        max_length=66,
+        unique=True,
+        null=True,
+        blank=True,
+    )
+
+    tx_hash = models.CharField(
+        max_length=66,
+        unique=True,
+        null=True,
+        blank=True,
+    )
+
+    contract_address = models.CharField(
+        max_length=42,
+        blank=True,
+    )
+
+    chain_id = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+    )
+
+    approved_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True,
+    )
+
+    class Meta:
+
+        indexes = [
+            models.Index(
+                fields=["status", "created_at"]
+            )
+        ]
+
+
+class CustodyAnchorAuditEvent(models.Model):
+    """Administrative anchor audit event."""
+
+    class Phase(models.TextChoices):
+        STARTED = "STARTED", "Operation started"
+        FINISHED = "FINISHED", "Operation finished"
+
+    correlation_id = models.UUIDField(
+        db_index=True
+    )
+
+    actor_id = models.PositiveBigIntegerField(
+        db_index=True
+    )
+
+    request_id = models.PositiveBigIntegerField(
+        null=True,
+        blank=True,
+        db_index=True,
+    )
+
+    operation = models.CharField(
+        max_length=24
+    )
+
+    phase = models.CharField(
+        max_length=8,
+        choices=Phase.choices,
+    )
+
+    http_status = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    class Meta:
+
+        ordering = ["-created_at", "-pk"]
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=["correlation_id", "phase"],
+                name="unique_anchor_audit_phase",
+            )
+        ]
+
+        indexes = [
+            models.Index(
+                fields=["actor_id", "created_at"]
+            ),
+            models.Index(
+                fields=["operation", "created_at"]
+            ),
+        ]
+
+
+class PharmaNotification(models.Model):
+    """Local durable inbox populated by the authenticated n8n callback."""
+    event_key = models.CharField(max_length=100, unique=True)
+    kind = models.CharField(max_length=16)
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)

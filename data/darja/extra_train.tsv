@@ -1,0 +1,70 @@
+CHECK_STOCK	arabizi	3andkom {drug} tawwa fi {region} walla le?
+CHECK_STOCK	arabizi	9olli ch7al mazelt 3andna mel {drug}
+CHECK_STOCK	arabizi	fama men hedha fil pharmacie elyoum?
+CHECK_STOCK	latin	warini el reste mtaa el reserve fi {region}
+CHECK_STOCK	arabic	شنية العلب اللي عندنا توا في مخزن {region}؟
+CHECK_STOCK	arabic	نجم نلقى {drug} اليوم ولا لا؟
+CHECK_STOCK	arabic	وريني قداش مازال عندنا من الدوا
+CHECK_STOCK	mixed	bellehi quantité restante de {drug} au dépôt
+CHECK_STOCK	french	est-ce que le produit {drug} est actuellement en rayon ?
+CHECK_STOCK	english	how many packages are on hand at {region}?
+CHECK_SHORTAGE	arabizi	el dwa 9rib youfa w ma famech livraison
+CHECK_SHORTAGE	arabizi	chneya el adweya elli na9sin fi {region}?
+CHECK_SHORTAGE	arabizi	ma3adech nal9aw {drug} fi 7atta pharmacie
+CHECK_SHORTAGE	latin	el makhzen ma yekfich lel ayem ejjeya
+CHECK_SHORTAGE	arabic	الدوا موش متوفر بالكميات المطلوبة في {region}
+CHECK_SHORTAGE	arabic	هل نتوقعوا عجز في الأدوية الأيام الجاية؟
+CHECK_SHORTAGE	arabic	المخزون ما يكفيش الطلب المتزايد
+CHECK_SHORTAGE	mixed	choufli les produits en tension d'approvisionnement
+CHECK_SHORTAGE	french	quels produits ne pourront pas couvrir la demande de demain ?
+CHECK_SHORTAGE	english	which supplies cannot meet expected demand?
+CHECK_COLD_CHAIN	arabizi	el glacière ma b9atch tabred mli7 {lot}
+CHECK_COLD_CHAIN	arabizi	el dawa t3arra lel s5ana fel tri9 {lot}
+CHECK_COLD_CHAIN	arabizi	capteur el bard 3amel alerte {lot}
+CHECK_COLD_CHAIN	latin	el vaccin tkhalla barra men el thallaja {lot}
+CHECK_COLD_CHAIN	arabic	سجل البرودة متاع الدفعة {lot} فيه مشكلة؟
+CHECK_COLD_CHAIN	arabic	الدوا قعد في السخانة في الكرهبة {lot}
+CHECK_COLD_CHAIN	arabic	نحب نعرف كان التبريد متواصل ولا تقطع {lot}
+CHECK_COLD_CHAIN	mixed	le camion frigorifique ma3adech yebred {lot}
+CHECK_COLD_CHAIN	french	le lot {lot} a-t-il été conservé à une température correcte ?
+CHECK_COLD_CHAIN	english	was {lot} kept within the safe refrigeration range?
+VERIFY_BATCH	arabizi	choufli date limite mta3 el dwa {lot}
+VERIFY_BATCH	arabizi	nheb na3ref ken el 3alba hedhi msajla {lot}
+VERIFY_BATCH	arabizi	el code {gtin} ma3rouf fel registre?
+VERIFY_BATCH	latin	nheb net2aked men origine mtaa eddofaa {lot}
+VERIFY_BATCH	arabic	هل الدفعة {lot} موجودة في قاعدة البيانات؟
+VERIFY_BATCH	arabic	الرمز المكتوب على العلبة {gtin} مسجل؟
+VERIFY_BATCH	arabic	نحب نعرف تاريخ انتهاء الصلاحية للدفعة {lot}
+VERIFY_BATCH	mixed	chouf fiche GS1 de {gtin} stp
+VERIFY_BATCH	french	retrouver la référence et la validité du lot {lot}
+VERIFY_BATCH	english	look up the product identification number {gtin}
+REQUEST_TRANSFER	arabizi	lazem nwaslou {qty} 3alba mel {lot} {gtin} lel depot {region}
+REQUEST_TRANSFER	arabizi	nheb nab3ath {qty} boites mel {lot} {gtin} l {region}
+REQUEST_TRANSFER	arabizi	7awel {qty} unités mta3 {lot} {gtin} lel far3 {region}
+REQUEST_TRANSFER	latin	nheb nbadal el depot mtaa {lot}
+REQUEST_TRANSFER	arabic	نحب نوديو الدفعة {lot} للفرع في {region}
+REQUEST_TRANSFER	arabic	وصل {qty} علبة من {lot} {gtin} للمخزن في {region}
+REQUEST_TRANSFER	arabic	قدم مطلب إرسال {qty} وحدة من الدفعة {lot} {gtin} إلى {region}
+REQUEST_TRANSFER	mixed	organise envoi de {qty} unités {lot} {gtin} vers {region}
+REQUEST_TRANSFER	french	proposer une expédition de ce lot au dépôt de {region}
+REQUEST_TRANSFER	english	request reassignment of this batch to {region}
+UNKNOWN	arabizi	ma tab3ath 7atta 3alba lel {region}
+UNKNOWN	arabizi	manich bech nbadal blaset el dwa {lot}
+UNKNOWN	arabizi	mat7arekch el lot {lot}, khallih win howa
+UNKNOWN	latin	ma nheb ch nodi el dawa lel far3 {region}
+UNKNOWN	arabic	خلي الدفعة {lot} في نفس المخزن ما تنقلهاش
+UNKNOWN	arabic	نرفض إرسال الدوا إلى {region}
+UNKNOWN	arabic	عسلامة نحب نسألك على الطقس
+UNKNOWN	mixed	annule envoi mta3 {lot}, ma nhebouch
+UNKNOWN	french	je ne donne pas mon accord pour cette expédition
+UNKNOWN	english	leave the medicine where it is, no delivery
+AMBIGUOUS	arabizi	9olli ch7al 3andna w wa9tech youfa el lot {lot}
+AMBIGUOUS	arabizi	chouf el capteur w 9adech mazelt men 3alba
+AMBIGUOUS	arabizi	3andi mochkla ama ma na3refch chneya
+AMBIGUOUS	latin	thabbet date w chouf el frigo mtaa el dawa
+AMBIGUOUS	arabic	نحب نعرف قداش باقي والدفعة صالحة ولا لا
+AMBIGUOUS	arabic	شوفلي في التبريد وزيد اقترح نقل الدوا
+AMBIGUOUS	arabic	شنوة نعمل في الدفعة هذي ما فهمتش المشكل
+AMBIGUOUS	mixed	vérifie la date et chouf température mta3 {lot}
+AMBIGUOUS	french	contrôler les capteurs et consulter le stock en même temps
+AMBIGUOUS	english	forecast shortages and inspect this batch identifier

@@ -1,3 +1,9 @@
+# LEGACY TRACK 1 MODULE
+# Legacy Track 1 agricultural MCP server.
+# Retained temporarily for backward compatibility.
+# Not part of the pharmaceutical production pipeline.
+# Replace during Week 3 pharmaceutical integration.
+
 try:
     from mcp.server.fastmcp import FastMCP
 except ImportError:

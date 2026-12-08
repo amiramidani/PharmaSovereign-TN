@@ -1,3 +1,9 @@
+# LEGACY TRACK 1 MODULE
+# Legacy Track 1 agent demonstration.
+# Retained temporarily for backward compatibility.
+# Not part of the pharmaceutical production pipeline.
+# Replace during Week 3 pharmaceutical integration.
+
 import os
 import sys
 from typing import TypedDict, List

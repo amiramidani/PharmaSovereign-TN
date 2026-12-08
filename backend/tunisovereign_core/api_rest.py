@@ -142,6 +142,28 @@ class PharmacyNodeViewSet(viewsets.ModelViewSet):
         return qs
 
 
+class StructuredScanIntent:
+
+    def __init__(self, batch):
+        self.batch = batch
+
+    def parse(self, text):
+        return {
+            "intent": "VERIFY_BATCH",
+            "governorates": [
+                self.batch.current_node.governorate
+            ],
+            "gtin": self.batch.gtin,
+            "lot_number": self.batch.lot_number,
+            "quantity": None,
+            "requires_clarification": False,
+            "requires_human_review": False,
+            "provider": "structured_scan",
+            "model": None,
+            "action_executed": False,
+        }
+
+
 class MedicineBatchViewSet(viewsets.ModelViewSet):
     http_method_names = [
         "get", "post", "patch", "head", "options"
@@ -172,20 +194,35 @@ class MedicineBatchViewSet(viewsets.ModelViewSet):
 
     @action(
         detail=False,
-        methods=["get"],
+        methods=["get", "post"],
         url_path="scan",
         permission_classes=[IsAuthenticated],
     )
     def scan(self, request):
-        gtin = request.query_params.get("gtin", "")
-        lot = request.query_params.get("lot_number", "")
+        if request.method == "POST":
+            from collections.abc import Mapping
+
+            if (
+                not isinstance(request.data, Mapping)
+                or set(request.data) != {"gtin", "lot_number"}
+            ):
+                raise serializers.ValidationError(
+                    "Only gtin and lot_number are accepted."
+                )
+
+            source = request.data
+        else:
+            source = request.query_params
+
+        gtin = source.get("gtin", "")
+        lot = source.get("lot_number", "")
 
         if not valid_gtin14(gtin):
             raise serializers.ValidationError(
                 {"gtin": "Invalid GTIN checksum or format."}
             )
 
-        if not lot or len(lot) > 32:
+        if not isinstance(lot, str) or not lot or len(lot) > 32:
             raise serializers.ValidationError(
                 {"lot_number": "A valid lot number is required."}
             )
@@ -203,6 +240,34 @@ class MedicineBatchViewSet(viewsets.ModelViewSet):
 
         expired = batch.expiry_date <= date.today()
 
+        if request.method == "POST":
+
+            from .pharma_agent_api import execute_pharma_agent
+
+            response = execute_pharma_agent(
+                request,
+                {
+                    "text": (
+                        f"GS1 scan: GTIN {batch.gtin}, "
+                        f"lot {batch.lot_number}"
+                    ),
+                    "synthetic": False,
+                    "as_of": None,
+                    "enable_rebalancing": False,
+                },
+                llm=StructuredScanIntent(batch),
+                trigger_source="GS1_SCAN_REST",
+            )
+
+            if response.status_code == 201:
+                response.data.update({
+                    "registered": True,
+                    "expired": expired,
+                    "blockchain_verified": False,
+                })
+
+            return response
+
         return Response({
             "registered": True,
             "expired": expired,
@@ -217,7 +282,7 @@ class CustodyTransferViewSet(
     mixins.CreateModelMixin,
     viewsets.GenericViewSet,
 ):
-    """Transfers can be listed and created, never edited or deleted (audit trail)."""
+    """Custody audit history. Direct creation, modification and deletion are prohibited."""
 
     queryset = CustodyTransfer.objects.all().order_by("-timestamp")
     serializer_class = CustodyTransferSerializer
@@ -238,32 +303,13 @@ class CustodyTransferViewSet(
             qs = qs.filter(batch_id=batch)
         return qs
 
-    def perform_create(self, serializer):
-        with transaction.atomic():
-            data = serializer.validated_data
-            batch = MedicineBatch.objects.select_for_update().get(
-                pk=data["batch"].pk
-            )
+    def create(self, request, *args, **kwargs):
+        from rest_framework.exceptions import PermissionDenied
 
-            if batch.current_node_id != data["from_node"].pk:
-                raise serializers.ValidationError(
-                    "The sender is no longer the current batch holder."
-                )
-
-            user = self.request.user
-            if user.role == StakeholderUser.Role.PHARMACIST:
-                if user.pharmacy_node_id != batch.current_node_id:
-                    from rest_framework.exceptions import PermissionDenied
-                    raise PermissionDenied(
-                        "You cannot transfer a batch held by another pharmacy."
-                    )
-
-            transfer = serializer.save(batch=batch)
-            batch.current_node = transfer.to_node
-            batch.assigned_governorate = transfer.to_node.governorate
-            batch.save(update_fields=[
-                "current_node", "assigned_governorate"
-            ])
+        raise PermissionDenied(
+            "Direct custody transfers are prohibited. "
+            "Use the secured agent approval and blockchain workflow."
+        )
 
 
 class ColdChainReadingViewSet(viewsets.ReadOnlyModelViewSet):
@@ -280,4 +326,147 @@ class ColdChainReadingViewSet(viewsets.ReadOnlyModelViewSet):
         batch = self.request.query_params.get("batch")
         if batch:
             qs = qs.filter(batch_id=batch)
+        return qs
+
+
+# Pharmaceutical anomaly and blockchain audit endpoints.
+
+from .models import AnomalyAndForecastEvent, OnChainZKReceipt
+
+
+class CanReadZKReceipts(HasRole):
+    allowed_roles = (
+        StakeholderUser.Role.NATIONAL_ADMIN,
+        StakeholderUser.Role.AGENT_SERVICE,
+    )
+
+
+class AnomalyEventSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = AnomalyAndForecastEvent
+        fields = (
+            "id",
+            "batch",
+            "detected_at",
+            "anomaly_type",
+            "severity",
+            "isolation_forest_score",
+            "forecasted_deficit_24h",
+            "source_reading",
+            "rolling_zscore",
+            "thermal_excursion",
+            "ml_anomaly",
+            "detection_method",
+            "temperature_forecast_json",
+            "forecast_excursion_risk",
+            "diversion_evidence_json",
+        )
+        read_only_fields = fields
+
+
+class AnomalyEventViewSet(viewsets.ReadOnlyModelViewSet):
+
+    queryset = AnomalyAndForecastEvent.objects.all().order_by(
+        "-detected_at", "-pk"
+    )
+
+    serializer_class = AnomalyEventSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+
+        qs = scope_queryset(
+            super().get_queryset(),
+            self.request.user,
+            "batch__current_node_id",
+            "batch__current_node__governorate",
+        )
+
+        params = self.request.query_params
+
+        batch = params.get("batch")
+        severity = params.get("severity")
+        governorate = params.get("governorate")
+        anomaly_type = params.get("anomaly_type")
+
+        if batch:
+            if not batch.isascii() or not batch.isdigit():
+                raise serializers.ValidationError(
+                    {"batch": "Invalid batch identifier."}
+                )
+
+            if len(batch) > 18:
+                raise serializers.ValidationError(
+                    {"batch": "Invalid batch identifier."}
+                )
+
+            qs = qs.filter(batch_id=int(batch))
+
+        if severity:
+            if severity not in AnomalyAndForecastEvent.Severity.values:
+                raise serializers.ValidationError(
+                    {"severity": "Invalid severity."}
+                )
+
+            qs = qs.filter(severity=severity)
+
+        if governorate:
+            qs = qs.filter(
+                batch__current_node__governorate__iexact=governorate
+            )
+
+        if anomaly_type:
+            qs = qs.filter(anomaly_type=anomaly_type)
+
+        return qs
+
+
+class ZKReceiptSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = OnChainZKReceipt
+        fields = (
+            "id",
+            "agent_execution",
+            "zk_commitment_hash",
+            "public_inputs_json",
+            "tx_hash",
+            "block_number",
+            "network_name",
+            "is_verified_on_chain",
+        )
+        read_only_fields = fields
+
+
+class ZKReceiptViewSet(viewsets.ReadOnlyModelViewSet):
+
+    queryset = OnChainZKReceipt.objects.all().order_by(
+        "-block_number", "-pk"
+    )
+
+    serializer_class = ZKReceiptSerializer
+    permission_classes = [
+        IsAuthenticated,
+        CanReadZKReceipts,
+    ]
+
+    def get_queryset(self):
+
+        qs = super().get_queryset()
+        verified = self.request.query_params.get("verified")
+
+        if verified is not None:
+
+            value = verified.lower()
+
+            if value not in ("true", "false"):
+                raise serializers.ValidationError(
+                    {"verified": "Expected true or false."}
+                )
+
+            qs = qs.filter(
+                is_verified_on_chain=(value == "true")
+            )
+
         return qs

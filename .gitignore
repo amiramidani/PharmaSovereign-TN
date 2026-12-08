@@ -28,3 +28,8 @@ broadcast/
 .vscode/
 .idea/
 *.swp
+contracts/deployments/anvil.local.json
+contracts/deployments/anvil.local.tmp
+contracts/deployments/anvil.previous.local.json
+/contracts/deployments/*.local.json
+/.env

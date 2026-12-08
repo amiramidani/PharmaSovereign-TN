@@ -92,6 +92,35 @@ classDiagram
         +BooleanField is_synthetic
         +DateTimeField created_at
     }
+    class CustodyAnchorRequest {
+        +id
+        +OneToOneField transfer
+        +OneToOneField agent_execution
+        +ForeignKey approved_by
+        +CharField status
+        +CharField commitment_hash
+        +CharField tx_hash
+        +CharField contract_address
+        +IntegerField chain_id
+        +DateTimeField approved_at
+        +DateTimeField created_at
+        +DateTimeField updated_at
+    }
+    class CustodyAnchorAuditEvent {
+        +id
+        +UUIDField correlation_id
+        +PositiveBigIntegerField actor_id
+        +PositiveBigIntegerField request_id
+        +CharField operation
+        +CharField phase
+        +PositiveIntegerField http_status
+        +DateTimeField created_at
+    }
+    CustodyTransfer "1" -- "0..1" CustodyAnchorRequest : transfer
+    AgentLoopExecution "1" -- "0..1" CustodyAnchorRequest : execution
+    StakeholderUser "0..1" -- "0..*" CustodyAnchorRequest : approved_by
+    CustodyAnchorAuditEvent ..> CustodyAnchorRequest : request_id
+    CustodyAnchorAuditEvent ..> StakeholderUser : actor_id
     PharmacyNode "0..1" -- "0..*" StakeholderUser : pharmacy_node
     PharmacyNode "1" -- "0..*" MedicineBatch : current_node
     MedicineBatch "1" -- "0..*" ColdChainReading : batch
@@ -103,3 +132,14 @@ classDiagram
     AgentLoopExecution "1" -- "0..1" OnChainZKReceipt : agent_execution
     PharmacyNode "1" -- "0..*" MedicineInventorySnapshot : pharmacy_node
 ```
+
+
+## Week 3 integrity notes
+
+- CustodyAnchorRequest links one custody record to one agent execution.
+- Approval is restricted to an active national administrator.
+- Audit actor_id and request_id are scalar identifiers, not foreign keys.
+- STARTED and FINISHED audit events share a correlation identifier.
+- LangGraph checkpoints are stored in separate PostgreSQL tables.
+- The audit journal is not a cryptographically immutable ledger.
+- Digital custody tokens are demonstrated separately on isolated Anvil.

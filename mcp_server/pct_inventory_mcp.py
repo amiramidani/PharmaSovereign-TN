@@ -20,6 +20,35 @@ from tunisovereign_core.models import MedicineBatch, MedicineInventorySnapshot, 
 from tunisovereign_core.pharma_inventory_service import forecast_inventory
 mcp = FastMCP('PCTInventoryMCP')
 
+
+def restrict_nodes(queryset, field):
+    raw = os.environ.get("PHARMA_MCP_NODE_IDS")
+
+    if raw is None:
+        return queryset
+
+    values = json.loads(raw)
+
+    if not isinstance(values, list):
+        raise ValueError("Invalid MCP access scope")
+
+    node_ids = [UUID(value) for value in values]
+
+    return queryset.filter(
+        **{field + "__in": node_ids}
+    )
+
+
+def require_node_access(node_id):
+    raw = os.environ.get("PHARMA_MCP_NODE_IDS")
+
+    if raw is not None:
+        values = json.loads(raw)
+
+        if str(node_id) not in values:
+            raise PermissionError("Access denied")
+
+
 def validate_gtin(gtin):
     if len(gtin) != 14 or not gtin.isascii() or (not gtin.isdigit()):
         raise ValueError('Invalid GTIN format')
@@ -33,6 +62,9 @@ def _sync_get_medicine_stock(gtin: str, as_of: str, synthetic: bool=False) -> di
     validate_gtin(gtin)
     reference = date.fromisoformat(as_of)
     snapshots = MedicineInventorySnapshot.objects.filter(gtin=gtin, date=reference, is_synthetic=synthetic).select_related('pharmacy_node').order_by('pharmacy_node__name')
+    snapshots = restrict_nodes(
+        snapshots, "pharmacy_node_id"
+    )
     rows = [{'pharmacy_node_id': str(s.pharmacy_node_id), 'pharmacy': s.pharmacy_node.name, 'governorate': s.pharmacy_node.governorate, 'available_stock': s.closing_stock} for s in snapshots]
     return {'gtin': gtin, 'as_of': reference.isoformat(), 'is_synthetic': synthetic, 'stock_records': rows, 'reporting_nodes': len(rows), 'total_stock': sum((r['available_stock'] for r in rows)) if rows else None}
 
@@ -45,6 +77,7 @@ def _sync_forecast_medicine_shortage(pharmacy_node_id: str, gtin: str, as_of: st
     """Forecast medicine demand and shortage risk over 24 hours."""
     validate_gtin(gtin)
     node_id = UUID(pharmacy_node_id)
+    require_node_access(node_id)
     return forecast_inventory(node_id, gtin, date.fromisoformat(as_of), confirmed_replenishment=confirmed_replenishment, synthetic=synthetic)
 
 @mcp.tool()
@@ -58,10 +91,16 @@ def _sync_verify_medicine_batch(gtin: str, lot_number: str, as_of: str) -> dict:
     if not lot_number or len(lot_number) > 32:
         raise ValueError('Invalid lot number')
     reference = date.fromisoformat(as_of)
-    batch = MedicineBatch.objects.filter(gtin=gtin, lot_number=lot_number).select_related('current_node').first()
+    batch = restrict_nodes(
+        MedicineBatch.objects.filter(
+            gtin=gtin,
+            lot_number=lot_number,
+        ),
+        "current_node_id",
+    ).select_related("current_node").first()
     if batch is None:
         return {'registered': False, 'gtin_valid': True, 'gtin': gtin, 'lot_number': lot_number}
-    return {'registered': True, 'gtin_valid': True, 'batch_id': batch.pk, 'gtin': batch.gtin, 'lot_number': batch.lot_number, 'expiry_date': batch.expiry_date.isoformat(), 'expired': batch.expiry_date < reference, 'current_node': batch.current_node.name, 'governorate': batch.current_node.governorate, 'cryptographic_authenticity_verified': False}
+    return {'registered': True, 'gtin_valid': True, 'batch_id': batch.pk, 'gtin': batch.gtin, 'lot_number': batch.lot_number, 'expiry_date': batch.expiry_date.isoformat(), 'expired': batch.expiry_date <= reference, 'current_node': batch.current_node.name, 'governorate': batch.current_node.governorate, 'cryptographic_authenticity_verified': False}
 
 @mcp.tool()
 async def verify_medicine_batch(gtin: str, lot_number: str, as_of: str) -> dict:
@@ -74,7 +113,10 @@ def _sync_get_cold_chain_alerts(batch_id: int, limit: int=20) -> dict:
         raise ValueError('Invalid batch ID')
     if not 1 <= limit <= 100:
         raise ValueError('Limit must be between 1 and 100')
-    if not MedicineBatch.objects.filter(pk=batch_id).exists():
+    if not restrict_nodes(
+        MedicineBatch.objects.filter(pk=batch_id),
+        "current_node_id",
+    ).exists():
         raise ValueError('Unknown medicine batch')
     events = AnomalyAndForecastEvent.objects.filter(batch_id=batch_id, source_reading__isnull=False, anomaly_type__in=['THERMAL_EXCURSION', 'COLD_CHAIN_ANOMALY']).select_related('source_reading').order_by('-source_reading__timestamp')[:limit]
     rows = [{'event_id': event.pk, 'reading_id': event.source_reading_id, 'timestamp': event.source_reading.timestamp.isoformat(), 'temperature_c': event.source_reading.temperature_c, 'anomaly_type': event.anomaly_type, 'severity': event.severity, 'thermal_excursion': event.thermal_excursion, 'isolation_forest_score': event.isolation_forest_score, 'rolling_zscore': event.rolling_zscore, 'detection_method': event.detection_method} for event in events]
@@ -90,6 +132,10 @@ def collect_shortages(as_of, synthetic=False):
     rows = []
     unavailable = []
     analyzed = 0
+    snapshots = restrict_nodes(
+        snapshots, "pharmacy_node_id"
+    )
+
     for snapshot in snapshots.iterator():
         try:
             result = forecast_inventory(snapshot.pharmacy_node_id, snapshot.gtin, as_of, synthetic=synthetic)

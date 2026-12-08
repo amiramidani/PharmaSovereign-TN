@@ -1,0 +1,85 @@
+text,intent,split,language,family,source,negation,historical_parser,supervised
+please move 12 medicine units from this batch LOT-204 00000009000025 to Tozeur,REQUEST_TRANSFER,test,english,F129,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER
+svp mezel fama chwaya mel heparine walla lkol tbe3?,CHECK_STOCK,test,arabizi,F022,synthetic_template_v1,False,UNKNOWN,CHECK_SHORTAGE
+"bonjour, donne le niveau du stock restant dans Beja",CHECK_STOCK,test,french,F025,synthetic_template_v1,False,CHECK_STOCK,CHECK_SHORTAGE
+svp non surtout pas de transfert de LOT-561,UNKNOWN,test,mixed,F180,synthetic_template_v1,True,REQUEST_TRANSFER,UNKNOWN
+ما نيش متأكد من تاريخ الصلاحية متاع LOT-625,VERIFY_BATCH,test,arabic,F075,synthetic_template_v1,False,VERIFY_BATCH,CHECK_COLD_CHAIN
+bellehi je demande redistribution vers dépôt Gabes pour LOT-198,REQUEST_TRANSFER,test,mixed,F128,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER
+عيشك الناس قاعدة تطلب برشة والدوا قرب يوفى,CHECK_SHORTAGE,test,arabic,F049,synthetic_template_v1,False,UNKNOWN,CHECK_COLD_CHAIN
+aaychek nheb nechri amoxicilline est ce disponible?,CHECK_STOCK,test,latin,F024,synthetic_template_v1,False,CHECK_STOCK,CHECK_STOCK
+move 5 medicine units from this batch LOT-203 00000009000018 to Gafsa,REQUEST_TRANSFER,test,english,F129,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER
+svp khalli 12 unités yemchiw l Beja men LOT-183 00000009000025,REQUEST_TRANSFER,test,arabizi,F126,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER
+بالله يلزم نوديو 20 علبة للفرع في مهدية LOT-191 00000009000018,REQUEST_TRANSFER,test,arabic,F127,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER
+3aychek chrit dwa w nheb net2aked men originalité LOT-620,VERIFY_BATCH,test,arabizi,F074,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH
+"hello, was the batch LOT-823 exposed to freezing?",CHECK_COLD_CHAIN,test,english,F103,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH
+عيشك قداش عنا علبة في الرفوف توا؟,CHECK_STOCK,test,arabic,F023,synthetic_template_v1,False,CHECK_STOCK,CHECK_STOCK
+please was the batch LOT-822 exposed to freezing?,CHECK_COLD_CHAIN,test,english,F103,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH
+"bonjour, est-ce que cette référence 00000009000025 est enregistrée ?",VERIFY_BATCH,test,french,F077,synthetic_template_v1,False,UNKNOWN,UNKNOWN
+"hello, move 20 medicine units from this batch LOT-205 00000090000010 to Kebili",REQUEST_TRANSFER,test,english,F129,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER
+"bonjour, vérifie le lot et affiche aussi le stock disponible",AMBIGUOUS,test,french,F155,synthetic_template_v1,False,AMBIGUOUS,AMBIGUOUS
+svp est-ce que cette référence 00000009000018 est enregistrée ?,VERIFY_BATCH,test,french,F077,synthetic_template_v1,False,UNKNOWN,VERIFY_BATCH
+bellehi donne historique des capteurs frigorifiques LOT-816,CHECK_COLD_CHAIN,test,mixed,F102,synthetic_template_v1,False,VERIFY_BATCH,CHECK_COLD_CHAIN
+je demande redistribution vers dépôt Kasserine pour LOT-196,REQUEST_TRANSFER,test,mixed,F128,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER
+svp vérifie le lot et affiche aussi le stock disponible,AMBIGUOUS,test,french,F155,synthetic_template_v1,False,AMBIGUOUS,AMBIGUOUS
+khalli 5 unités yemchiw l Bizerte men LOT-182 00000009000018,REQUEST_TRANSFER,test,arabizi,F126,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER
+عيشك يلزم نوديو 12 علبة للفرع في منستير LOT-190 00000090000010,REQUEST_TRANSFER,test,arabic,F127,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER
+3aychek thabetli LOT-366 w 9olli ken bech youfa el stock ghodwa,AMBIGUOUS,test,arabizi,F152,synthetic_template_v1,False,AMBIGUOUS,CHECK_SHORTAGE
+"svp ken ma jetch livraison ghodwa, el dwa ykafi?",CHECK_SHORTAGE,test,arabizi,F048,synthetic_template_v1,False,UNKNOWN,CHECK_SHORTAGE
+svp nheb tableau des produits bientôt épuisés fi Sousse,CHECK_SHORTAGE,test,mixed,F050,synthetic_template_v1,False,UNKNOWN,CHECK_STOCK
+بالله نحب نحول الدوا ونتأكد من الحرارة زادة,AMBIGUOUS,test,arabic,F153,synthetic_template_v1,False,UNKNOWN,AMBIGUOUS
+mat7awelch el dwa lel depot Ben Arous,UNKNOWN,test,arabizi,F178,synthetic_template_v1,True,UNKNOWN,REQUEST_TRANSFER
+3aychek el courant t9atta3 w el vaccin 9a3ed barra LOT-802,CHECK_COLD_CHAIN,test,arabizi,F100,synthetic_template_v1,False,VERIFY_BATCH,CHECK_COLD_CHAIN
+j'ai un souci mais je sais pas si quantité ou date,AMBIGUOUS,test,mixed,F154,synthetic_template_v1,False,CHECK_STOCK,UNKNOWN
+bellehi nheb tableau des produits bientôt épuisés fi Monastir,CHECK_SHORTAGE,test,mixed,F050,synthetic_template_v1,False,UNKNOWN,CHECK_STOCK
+"hello, which medicines will run out soon?",CHECK_SHORTAGE,test,english,F051,synthetic_template_v1,False,UNKNOWN,CHECK_SHORTAGE
+svp thabetli LOT-365 w 9olli ken bech youfa el stock ghodwa,AMBIGUOUS,test,arabizi,F152,synthetic_template_v1,False,AMBIGUOUS,CHECK_SHORTAGE
+svp cherche la fiche d'identification de LOT-633,VERIFY_BATCH,test,mixed,F076,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH
+thabetli LOT-364 w 9olli ken bech youfa el stock ghodwa,AMBIGUOUS,test,arabizi,F152,synthetic_template_v1,False,AMBIGUOUS,CHECK_SHORTAGE
+donne historique des capteurs frigorifiques LOT-814,CHECK_COLD_CHAIN,test,mixed,F102,synthetic_template_v1,False,VERIFY_BATCH,CHECK_COLD_CHAIN
+svp j'ai un souci mais je sais pas si quantité ou date,AMBIGUOUS,test,mixed,F154,synthetic_template_v1,False,CHECK_STOCK,UNKNOWN
+mezel fama chwaya mel serum walla lkol tbe3?,CHECK_STOCK,test,arabizi,F022,synthetic_template_v1,False,UNKNOWN,CHECK_SHORTAGE
+عيشك ما نيش متأكد من تاريخ الصلاحية متاع LOT-626,VERIFY_BATCH,test,arabic,F075,synthetic_template_v1,False,VERIFY_BATCH,CHECK_COLD_CHAIN
+vérifie le lot et affiche aussi le stock disponible,AMBIGUOUS,test,french,F155,synthetic_template_v1,False,AMBIGUOUS,AMBIGUOUS
+nheb nechri insuline est ce disponible?,CHECK_STOCK,test,latin,F024,synthetic_template_v1,False,CHECK_STOCK,CHECK_STOCK
+"ken ma jetch livraison ghodwa, el dwa ykafi?",CHECK_SHORTAGE,test,arabizi,F048,synthetic_template_v1,False,UNKNOWN,CHECK_SHORTAGE
+يلزم نوديو 5 علبة للفرع في سوسة LOT-189 00000009000025,REQUEST_TRANSFER,test,arabic,F127,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER
+bellehi j'ai un souci mais je sais pas si quantité ou date,AMBIGUOUS,test,mixed,F154,synthetic_template_v1,False,CHECK_STOCK,UNKNOWN
+بالله الناس قاعدة تطلب برشة والدوا قرب يوفى,CHECK_SHORTAGE,test,arabic,F049,synthetic_template_v1,False,UNKNOWN,CHECK_COLD_CHAIN
+مانيش موافق على نقل الدفعة LOT-553,UNKNOWN,test,arabic,F179,synthetic_template_v1,True,REQUEST_TRANSFER,VERIFY_BATCH
+svp je demande redistribution vers dépôt Sidi Bouzid pour LOT-197,REQUEST_TRANSFER,test,mixed,F128,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER
+svp donne le niveau du stock restant dans Bizerte,CHECK_STOCK,test,french,F025,synthetic_template_v1,False,CHECK_STOCK,CHECK_SHORTAGE
+3aychek khalli 20 unités yemchiw l Jendouba men LOT-184 00000090000010,REQUEST_TRANSFER,test,arabizi,F126,synthetic_template_v1,False,VERIFY_BATCH,REQUEST_TRANSFER
+donne le niveau du stock restant dans Zaghouan,CHECK_STOCK,test,french,F025,synthetic_template_v1,False,CHECK_STOCK,CHECK_SHORTAGE
+bellehi cherche la fiche d'identification de LOT-634,VERIFY_BATCH,test,mixed,F076,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH
+قداش عنا علبة في الرفوف توا؟,CHECK_STOCK,test,arabic,F023,synthetic_template_v1,False,CHECK_STOCK,CHECK_STOCK
+نحب نحول الدوا ونتأكد من الحرارة زادة,AMBIGUOUS,test,arabic,F153,synthetic_template_v1,False,UNKNOWN,AMBIGUOUS
+el courant t9atta3 w el vaccin 9a3ed barra LOT-800,CHECK_COLD_CHAIN,test,arabizi,F100,synthetic_template_v1,False,VERIFY_BATCH,CHECK_COLD_CHAIN
+3aychek mezel fama chwaya mel insuline walla lkol tbe3?,CHECK_STOCK,test,arabizi,F022,synthetic_template_v1,False,UNKNOWN,CHECK_SHORTAGE
+cherche la fiche d'identification de LOT-632,VERIFY_BATCH,test,mixed,F076,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH
+chrit dwa w nheb net2aked men originalité LOT-618,VERIFY_BATCH,test,arabizi,F074,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH
+svp donne historique des capteurs frigorifiques LOT-815,CHECK_COLD_CHAIN,test,mixed,F102,synthetic_template_v1,False,VERIFY_BATCH,CHECK_COLD_CHAIN
+svp je refuse que le lot LOT-568 soit déplacé,UNKNOWN,test,french,F181,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH
+je refuse que le lot LOT-567 soit déplacé,UNKNOWN,test,french,F181,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH
+svp el courant t9atta3 w el vaccin 9a3ed barra LOT-801,CHECK_COLD_CHAIN,test,arabizi,F100,synthetic_template_v1,False,VERIFY_BATCH,CHECK_COLD_CHAIN
+was the batch LOT-821 exposed to freezing?,CHECK_COLD_CHAIN,test,english,F103,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH
+بالله ما نيش متأكد من تاريخ الصلاحية متاع LOT-627,VERIFY_BATCH,test,arabic,F075,synthetic_template_v1,False,VERIFY_BATCH,CHECK_COLD_CHAIN
+بالله فما خطر على الدوا خاطر ما تبردش مليح LOT-809,CHECK_COLD_CHAIN,test,arabic,F101,synthetic_template_v1,False,VERIFY_BATCH,UNKNOWN
+svp chrit dwa w nheb net2aked men originalité LOT-619,VERIFY_BATCH,test,arabizi,F074,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH
+عيشك نحب نحول الدوا ونتأكد من الحرارة زادة,AMBIGUOUS,test,arabic,F153,synthetic_template_v1,False,UNKNOWN,AMBIGUOUS
+فما خطر على الدوا خاطر ما تبردش مليح LOT-807,CHECK_COLD_CHAIN,test,arabic,F101,synthetic_template_v1,False,VERIFY_BATCH,UNKNOWN
+nheb tableau des produits bientôt épuisés fi Siliana,CHECK_SHORTAGE,test,mixed,F050,synthetic_template_v1,False,UNKNOWN,CHECK_STOCK
+"bonjour, je refuse que le lot LOT-569 soit déplacé",UNKNOWN,test,french,F181,synthetic_template_v1,False,VERIFY_BATCH,VERIFY_BATCH
+3aychek mat7awelch el dwa lel depot Nabeul,UNKNOWN,test,arabizi,F178,synthetic_template_v1,True,UNKNOWN,REQUEST_TRANSFER
+الناس قاعدة تطلب برشة والدوا قرب يوفى,CHECK_SHORTAGE,test,arabic,F049,synthetic_template_v1,False,UNKNOWN,CHECK_COLD_CHAIN
+non surtout pas de transfert de LOT-560,UNKNOWN,test,mixed,F180,synthetic_template_v1,True,REQUEST_TRANSFER,UNKNOWN
+svp mat7awelch el dwa lel depot Manouba,UNKNOWN,test,arabizi,F178,synthetic_template_v1,True,UNKNOWN,REQUEST_TRANSFER
+عيشك فما خطر على الدوا خاطر ما تبردش مليح LOT-808,CHECK_COLD_CHAIN,test,arabic,F101,synthetic_template_v1,False,VERIFY_BATCH,UNKNOWN
+please which medicines will run out soon?,CHECK_SHORTAGE,test,english,F051,synthetic_template_v1,False,UNKNOWN,CHECK_SHORTAGE
+bellehi non surtout pas de transfert de LOT-562,UNKNOWN,test,mixed,F180,synthetic_template_v1,True,REQUEST_TRANSFER,UNKNOWN
+which medicines will run out soon?,CHECK_SHORTAGE,test,english,F051,synthetic_template_v1,False,UNKNOWN,CHECK_SHORTAGE
+svp nheb nechri vaccin est ce disponible?,CHECK_STOCK,test,latin,F024,synthetic_template_v1,False,CHECK_STOCK,CHECK_STOCK
+بالله قداش عنا علبة في الرفوف توا؟,CHECK_STOCK,test,arabic,F023,synthetic_template_v1,False,CHECK_STOCK,CHECK_STOCK
+بالله مانيش موافق على نقل الدفعة LOT-555,UNKNOWN,test,arabic,F179,synthetic_template_v1,True,REQUEST_TRANSFER,VERIFY_BATCH
+"3aychek ken ma jetch livraison ghodwa, el dwa ykafi?",CHECK_SHORTAGE,test,arabizi,F048,synthetic_template_v1,False,UNKNOWN,CHECK_SHORTAGE
+عيشك مانيش موافق على نقل الدفعة LOT-554,UNKNOWN,test,arabic,F179,synthetic_template_v1,True,REQUEST_TRANSFER,VERIFY_BATCH
+est-ce que cette référence 00000090000010 est enregistrée ?,VERIFY_BATCH,test,french,F077,synthetic_template_v1,False,UNKNOWN,VERIFY_BATCH
